@@ -1,4 +1,4 @@
-﻿# Power BI Dashboards Portfolio
+# Power BI Dashboards Portfolio
 
 A curated showcase of production-grade **Power BI** dashboards structured in **PBIP** (Power BI Project) format with **TMDL** semantic models, **DAX**, and **Power Query (M)**.
 
