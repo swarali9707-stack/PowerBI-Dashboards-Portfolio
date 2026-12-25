@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "9f3f1e46bd1d9a23e506",
   "position": {
     "x": 922.15079203711571,
     "y": 56.025581782222133,
-    "z": 4000,
+    "z": 3000,
     "height": 62.08240143435426,
     "width": 165.04833552060035,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -111,7 +111,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'mars 26'"
+                                "Value": "'nov 26'"
                               }
                             }
                           ]

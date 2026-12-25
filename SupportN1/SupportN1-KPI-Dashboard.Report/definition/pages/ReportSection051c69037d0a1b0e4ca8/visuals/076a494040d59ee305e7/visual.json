@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "076a494040d59ee305e7",
   "position": {
     "x": 763.15927616864747,
     "y": 439.11942477957888,
-    "z": 9000,
+    "z": 8000,
     "height": 264.9858597807804,
     "width": 498.17341638786712,
-    "tabOrder": 9000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",

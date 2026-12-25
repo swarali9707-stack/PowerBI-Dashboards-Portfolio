@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "29 - Net TTR"
+                      "Entity": "01-Calendrier"
                     }
                   },
                   "Property": "YR Month"
                 }
               },
-              "queryRef": "29 - Net TTR.YR Month",
+              "queryRef": "01-Calendrier.YR Month",
               "nativeQueryRef": "YR Month",
               "active": true
             }

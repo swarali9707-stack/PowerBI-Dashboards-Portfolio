@@ -94,13 +94,6 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'mars 26'"
-                              }
-                            }
-                          ],
-                          [
-                            {
-                              "Literal": {
                                 "Value": "'nov 26'"
                               }
                             }

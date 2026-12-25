@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "28 - Gross TTR"
+                      "Entity": "01-Calendrier"
                     }
                   },
                   "Property": "YR Month"
                 }
               },
-              "queryRef": "28 - Gross TTR.YR Month",
+              "queryRef": "01-Calendrier.YR Month",
               "nativeQueryRef": "YR Month",
               "active": true
             }
@@ -525,7 +525,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "344.0150820542383D"
+                  "Value": "141.77527668341145D"
                 }
               }
             }
@@ -539,7 +539,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "414.02879853664865D"
+                  "Value": "120.78807647749488D"
                 }
               }
             }

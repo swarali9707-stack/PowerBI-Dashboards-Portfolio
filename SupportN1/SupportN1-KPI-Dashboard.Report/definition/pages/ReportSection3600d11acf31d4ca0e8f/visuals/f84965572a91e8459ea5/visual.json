@@ -4,10 +4,10 @@
   "position": {
     "x": 936.93160813308691,
     "y": 62.55083179297597,
-    "z": 7000,
+    "z": 6000,
     "height": 66.543438077634008,
     "width": 166.35859519408504,
-    "tabOrder": 6001
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -91,13 +91,6 @@
                           }
                         ],
                         "Values": [
-                          [
-                            {
-                              "Literal": {
-                                "Value": "'mars 26'"
-                              }
-                            }
-                          ],
                           [
                             {
                               "Literal": {

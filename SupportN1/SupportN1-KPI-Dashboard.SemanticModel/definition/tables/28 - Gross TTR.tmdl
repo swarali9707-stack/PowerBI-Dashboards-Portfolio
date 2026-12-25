@@ -81,6 +81,18 @@ table '28 - Gross TTR'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Sort = ```
+			IF('28 - Gross TTR'[Priority] = 1,1, 
+			IF('28 - Gross TTR'[Priority] = 2,2,
+			 IF('28 - Gross TTR'[Priority] = 3,3,
+			  IF('28 - Gross TTR'[Priority] = 4,4)))) 
+			```
+		formatString: 0
+		lineageTag: 52dd6a6e-c316-4e41-8494-95042f27c687
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
 	partition '28 - Gross TTR' = m
 		mode: import
 		source =

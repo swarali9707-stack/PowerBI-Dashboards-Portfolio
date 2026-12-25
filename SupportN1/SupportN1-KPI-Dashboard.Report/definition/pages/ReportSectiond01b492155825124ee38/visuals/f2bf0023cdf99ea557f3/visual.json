@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "f2bf0023cdf99ea557f3",
   "position": {
     "x": 0,
@@ -501,7 +501,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "128.822556105299D"
+                  "Value": "229.6316434276106D"
                 }
               }
             }
@@ -553,7 +553,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "123.97468950983087D"
+                  "Value": "231.82856954135906D"
                 }
               }
             }
@@ -864,6 +864,44 @@
               }
             ],
             "metadata": "Mesure.Tickets Résolus"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "186.32997627004966D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "02-JSDAT"
+                          }
+                        },
+                        "Property": "Echelle Résolution"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'B-entre 1 jour et 2 jours'"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "metadata": "Divide(Mesure.Tickets Résolus, ScopedEval(Mesure.Tickets Résolus, [Role.Rows]))"
           }
         }
       ],

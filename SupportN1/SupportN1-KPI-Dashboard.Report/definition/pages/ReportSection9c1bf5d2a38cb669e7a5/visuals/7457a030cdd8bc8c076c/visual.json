@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "7457a030cdd8bc8c076c",
   "position": {
     "x": 773.23475046210717,
     "y": 143.73382624768948,
-    "z": 7000,
+    "z": 6000,
     "height": 42.587800369685766,
     "width": 47.91127541589649,
-    "tabOrder": 7000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "actionButton",

@@ -279,15 +279,16 @@ table 01-Calendrier
 	column 'YR Month' = FORMAT('01-Calendrier'[Date],"mmm yy")
 		lineageTag: 2d6d8318-ea41-4470-965a-07631f4558e6
 		summarizeBy: none
-		sortByColumn: 'Sort Colmn'
+		sortByColumn: MonthYearSort
 
 		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Sort Colmn' = FORMAT('01-Calendrier'[Date],"yymm")
+	column MonthYearSort = YEAR('01-Calendrier'[Date]) * 100 + MONTH('01-Calendrier'[Date])
+		formatString: 0
 		lineageTag: 163babde-1add-4f75-a1fb-779493dedad0
-		summarizeBy: none
+		summarizeBy: sum
 
 		annotation SummarizationSetBy = Automatic
 

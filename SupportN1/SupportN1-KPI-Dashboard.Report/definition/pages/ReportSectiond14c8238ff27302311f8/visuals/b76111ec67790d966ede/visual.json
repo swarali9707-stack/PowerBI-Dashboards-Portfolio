@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "b76111ec67790d966ede",
   "position": {
     "x": 6.765962098139668,
@@ -828,7 +828,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "92.45300971176415D"
+                  "Value": "82.01715965082269D"
                 }
               }
             }
@@ -924,6 +924,20 @@
                 ]
               }
             ]
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "145.516854863058D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dim Time Stamp.Time Stamp"
           }
         }
       ],
