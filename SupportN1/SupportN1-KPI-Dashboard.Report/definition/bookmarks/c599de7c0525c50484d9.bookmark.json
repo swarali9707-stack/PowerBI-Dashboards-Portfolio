@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
   "displayName": "Extraction-Traites",
   "name": "c599de7c0525c50484d9",
   "options": {
@@ -338,12 +338,6 @@
             },
             "singleVisual": {
               "visualType": "advancedSlicerVisual",
-              "objects": {}
-            }
-          },
-          "2ca9da28eba0cea51e62": {
-            "singleVisual": {
-              "visualType": "image",
               "objects": {}
             }
           },

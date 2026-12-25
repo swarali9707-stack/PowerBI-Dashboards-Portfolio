@@ -1349,34 +1349,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "1f6ca1437808301d7db9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim Time Stamp"
-              }
-            },
-            "Property": "Time Stamp"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1f81989472a4562b0652",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "All Table Records"
-              }
-            },
-            "Property": "Count_Total"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

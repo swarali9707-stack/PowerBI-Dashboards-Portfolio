@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
   "displayName": "M-1",
   "name": "Bookmark858a894878b00ee980a4",
   "options": {
@@ -1927,12 +1927,6 @@
                   }
                 ]
               }
-            }
-          },
-          "401088574d6e522a8d40": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {}
             }
           },
           "1b06a1e0c495cde87b8e": {

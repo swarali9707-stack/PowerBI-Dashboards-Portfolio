@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "430858f05a4306330cbe",
   "position": {
     "x": 1021.9546878683618,
     "y": 306.86734020998972,
-    "z": 2000,
+    "z": 1000,
     "height": 71.866913123844739,
     "width": 242.2181146025878,
-    "tabOrder": 22000
+    "tabOrder": 21000
   },
   "visualGroup": {
     "displayName": "Taux d'escalade à tort",

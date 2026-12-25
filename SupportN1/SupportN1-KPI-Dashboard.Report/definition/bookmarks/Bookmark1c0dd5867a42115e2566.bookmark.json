@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
   "displayName": "Table Star",
   "name": "Bookmark1c0dd5867a42115e2566",
   "options": {
@@ -1641,12 +1641,6 @@
             },
             "singleVisual": {
               "visualType": "advanceCardE03760C5AB684758B56AA29F9E6C257B",
-              "objects": {}
-            }
-          },
-          "17d9664bb6472ed0874e": {
-            "singleVisual": {
-              "visualType": "image",
               "objects": {}
             }
           },

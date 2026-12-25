@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "cbb800fb31860daa53ee",
   "position": {
     "x": 1228.3918669131237,
     "y": 499.07578558225509,
-    "z": 28000,
+    "z": 25000,
     "height": 38.595194085027728,
     "width": 35.93345656192237,
-    "tabOrder": 25000
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "image",

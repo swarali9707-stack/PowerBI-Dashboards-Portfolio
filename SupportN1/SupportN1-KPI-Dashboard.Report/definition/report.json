@@ -169,6 +169,11 @@
           "type": "Image"
         },
         {
+          "name": "Demo_Logo.png",
+          "path": "Demo_Logo.png",
+          "type": "Image"
+        },
+        {
           "name": "icons8-_toile-484718177691959411.png",
           "path": "icons8-_toile-484718177691959411.png",
           "type": "Image"
@@ -181,11 +186,6 @@
         {
           "name": "Last_Page910645611701622.jpg",
           "path": "Last_Page910645611701622.jpg",
-          "type": "Image"
-        },
-        {
-          "name": "Demo_Logo.png",
-          "path": "Demo_Logo.png",
           "type": "Image"
         },
         {

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "15593453aed554670d8b",
   "position": {
     "x": 756.6160520607375,
     "y": 492.84164859002169,
-    "z": 3000,
+    "z": 2000,
     "height": 38.872017353579174,
     "width": 41.648590021691973,
-    "tabOrder": 17000
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "image",

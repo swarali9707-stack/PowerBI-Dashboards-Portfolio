@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
   "displayName": "Sous-categorie",
   "name": "f4938d592e7066b3af0a",
   "options": {
@@ -13,12 +13,6 @@
     "sections": {
       "ReportSectiond01b492155825124ee38": {
         "visualContainers": {
-          "a47e22ee9eb801b15445": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {}
-            }
-          },
           "717e97ad9b482c15573d": {
             "singleVisual": {
               "visualType": "pageNavigator",

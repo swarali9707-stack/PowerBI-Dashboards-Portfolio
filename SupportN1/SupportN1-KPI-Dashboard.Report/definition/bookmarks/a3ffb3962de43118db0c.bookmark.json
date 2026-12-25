@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
   "displayName": "Matrix - CM",
   "name": "a3ffb3962de43118db0c",
   "options": {
@@ -230,12 +230,6 @@
           "332c909007c061401d07": {
             "singleVisual": {
               "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "3a98e383ae1d07809d03": {
-            "singleVisual": {
-              "visualType": "image",
               "objects": {}
             }
           },
