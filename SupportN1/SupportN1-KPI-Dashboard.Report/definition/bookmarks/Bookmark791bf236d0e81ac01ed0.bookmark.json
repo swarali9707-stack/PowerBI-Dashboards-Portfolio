@@ -1,0 +1,938 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Evaluation Semaine",
+  "name": "Bookmark791bf236d0e81ac01ed0",
+  "options": {
+    "targetVisualNames": [
+      "904cd669a165800881c7"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection805346e3aec5b9ac3e17",
+    "sections": {
+      "ReportSection805346e3aec5b9ac3e17": {
+        "filters": {
+          "byExpr": [
+            {
+              "name": "Filter18af0901a936074461e6",
+              "type": "Categorical",
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "0",
+                    "Entity": "01-Calendrier",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Not": {
+                        "Expression": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "0"
+                                    }
+                                  },
+                                  "Property": "Année"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "null"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "01-Calendrier"
+                    }
+                  },
+                  "Property": "Année"
+                }
+              },
+              "howCreated": 1
+            }
+          ]
+        },
+        "visualContainers": {
+          "511ce30808b02a524307": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "f489c8f0323850931045": {
+            "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {}
+            }
+          },
+          "2a4aa9df85d1d5903ebd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter48e1a073e7a712072da5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Domaine d'origine"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        },
+                        "isInvertedSelectionMode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Domaine d'origine"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "904cd669a165800881c7": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "76026c1bea8b3c1d5196": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d1ed4bc0803050a1188d",
+                  "type": "Advanced",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "m",
+                        "Entity": "Mesure",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Measure": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Source": "m"
+                                      }
+                                    },
+                                    "Property": "Average analyse"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "null"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average analyse"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d00403959760828d9343",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average remplissage"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "265a54523619a4638eb0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average temps de réponse"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d7ba2f4a00d716c0a090",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Domaine d'origine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3f0794a4c1d7433609c3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Clé"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8ba5af9ddde0e8e5c074",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Nbr Tickets Evalués"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Domaine d'origine"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "409a3cf952912075c66b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "28a08c9d3795de082839",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Semaine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a1ea0f0ea4ce20489099",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average analyse"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "763eb60d6b59a7c1e0d3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average remplissage"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "99a89f0fd82801589261",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average temps de réponse"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "69fa08f834be9a5a4350",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Année"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Année"
+                    }
+                  }
+                },
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Semaine"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Année"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Semaine"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b5747692dd2dd6b822b5": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "b3d62875408930ded962": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter3c5d3bc058851243d70b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "05-Effectifs"
+                        }
+                      },
+                      "Property": "NOM"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "ad71ebd213ca54012c0c",
+                  "type": "Advanced",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "m",
+                        "Entity": "Mesure",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "Comparison": {
+                                "ComparisonKind": 0,
+                                "Left": {
+                                  "Measure": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Source": "m"
+                                      }
+                                    },
+                                    "Property": "Average analyse"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "null"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average analyse"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f4b860d068a066542b94",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average remplissage"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "921b0d97ac040c260b0c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average temps de réponse"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b66aae17ed84749335ca",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Domaine d'origine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "224a71d8750d8ea378ab",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Nbr Tickets Evalués"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "eb92645eb483197c738c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Clé"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "dc0d27289b648887dc7a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Agents.displayName"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Agents.displayName"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c0bb94f158359486918d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ca3721aad80a27e5d713",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average analyse"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e5469af721949e660cad",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average remplissage"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ad0b60d1ac90ab639acd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesure"
+                        }
+                      },
+                      "Property": "Average temps de réponse"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "349f61e4a09e009560d8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Nom du mois"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a097493605ed22a327de",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Année"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Année"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Nom du mois"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "38ef9762e294b11ae103": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter84e65108adafd45bc7d0",
+                  "type": "RelativeDate",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Date"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "a8c0766187996cbdeb49",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "Last 12 Months"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "2baafa3daab5bd064c84",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "YR Month"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "0",
+                                "Entity": "01-Calendrier",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "0"
+                                            }
+                                          },
+                                          "Property": "YR Month"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'août 25'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "YR Month"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "01-Calendrier"
+                        }
+                      },
+                      "Property": "YR Month"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

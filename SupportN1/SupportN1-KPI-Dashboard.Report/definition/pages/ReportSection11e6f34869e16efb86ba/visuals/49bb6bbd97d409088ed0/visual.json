@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "49bb6bbd97d409088ed0",
+  "position": {
+    "x": 229.05542508524326,
+    "y": 93.699449170112359,
+    "z": 6000,
+    "height": 625.916870415648,
+    "width": 1021.8092909535453,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Pro.Entree",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

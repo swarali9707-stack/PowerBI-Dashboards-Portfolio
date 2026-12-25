@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "2a2ca122d0b0c0174b7a",
+  "position": {
+    "x": 237.63097949886105,
+    "y": 88.929384965831431,
+    "z": 4000,
+    "height": 630.61124694376531,
+    "width": 1026.5036674816627,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Pro.Sortie",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

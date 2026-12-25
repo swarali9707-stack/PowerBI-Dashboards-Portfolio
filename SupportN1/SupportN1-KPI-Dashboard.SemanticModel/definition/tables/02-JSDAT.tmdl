@@ -1,0 +1,893 @@
+table 02-JSDAT
+	lineageTag: 0434ea89-30f9-40fb-936d-a00b1a29dc3f
+
+	measure 'tickets à plus de 4semaines' = calculate(count('02-JSDAT'[Clé]),or('02-JSDAT'[datediff jsdat]>=28,ISBLANK('02-JSDAT'[datediff jsdat])))
+		formatString: 0
+		lineageTag: e569f575-b64b-4853-a942-02a01602dd61
+
+		changedProperty = IsHidden
+
+	measure 'Age moyen' = AVERAGE('02-JSDAT'[datediff jsdat])
+		formatString: #,0
+		lineageTag: c807b064-fe94-4d36-bded-e49be60ba5fc
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Tickets 28jours' =
+			
+			TOTALYTD (
+			    CALCULATE (
+			        COUNT ( '02-JSDAT'[Clé] ),
+			        '02-JSDAT'[StatusCategory] <> "Done",
+			        DATEDIFF ( '02-JSDAT'[Date de création], TODAY (), DAY ) >= 28
+			    ),
+			    '01-Calendrier'[Date]
+			)
+		formatString: 0
+		lineageTag: a37e6e1b-cde5-4b36-b553-283467e7d6e6
+
+		changedProperty = IsHidden
+
+	measure Average = CALCULATE(AVERAGE('02-JSDAT'[datediff jsdat]),'02-JSDAT'[StatusCategory]<>"Done")
+		formatString: 0
+		lineageTag: 5e8ff29e-2297-4b60-998b-a0fc5879532b
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Backlog jsdt respon' =
+			
+			CALCULATE (
+			    COUNT ( '02-JSDAT'[Clé] ),
+			    '02-JSDAT'[Date de création] <= MAX ( '01-Calendrier'[Date] ),
+			    USERELATIONSHIP ('02-JSDAT'[Responsable Bis], '05-Effectifs'[SGID] ),
+			    OR (
+			        '02-JSDAT'[Date de résolution] > MAX ( '01-Calendrier'[Date] ),
+			        ISBLANK ( '02-JSDAT'[Date de résolution] )
+			    ),
+			    '01-Calendrier'[Date] <= '01-Calendrier'[Date]
+			)
+		formatString: 0
+		lineageTag: 31f5b185-4344-41a3-8a40-fa579132e63d
+
+		changedProperty = IsHidden
+
+	measure 'Backlog JSDT-1' = CALCULATE(COUNT('02-JSDAT'[Clé]),or('02-JSDAT'[Date de résolution]> MAX('01-Calendrier'[Date]),ISBLANK('02-JSDAT'[Date de résolution])),'01-Calendrier'[Date]<=max('01-Calendrier'[Date])) - CALCULATE(COUNT('02-JSDAT'[Clé]),'02-JSDAT'[Date de création]=max('01-Calendrier'[Date]),or('02-JSDAT'[Date de résolution]> MAX('01-Calendrier'[Date]),ISBLANK('02-JSDAT'[Date de résolution])))
+		formatString: 0
+		lineageTag: ad42b39a-5e91-4c06-a061-32ae1ab6cf67
+
+		changedProperty = IsHidden
+
+	measure 'Backlog  vieillisement' = CALCULATE(SUM('02-JSDAT'[datediff résolution]))
+		formatString: 0
+		lineageTag: 4cb1b14a-e962-45ee-a239-b04d6a18fe2e
+
+		changedProperty = IsHidden
+
+	measure 'Tickets traités JSDAT' = CALCULATE(DISTINCTCOUNT('02-JSDAT'[Clé]),('02-JSDAT'[Tickets JSDAT créé + résolu]="Résolu"),USERELATIONSHIP('02-JSDAT'[Date de résolution],'01-Calendrier'[Date]),USERELATIONSHIP('02-JSDAT'[SGID Responsable],'05-Effectifs'[SGID]))+CALCULATE(DISTINCTCOUNT('02-JSDAT'[Clé]),and('02-JSDAT'[Tickets JSDAT créé + résolu]="Créé",'02-JSDAT'[Membre du support jsdat]="Différent"),USERELATIONSHIP('02-JSDAT'[Date de résolution],'01-Calendrier'[Date]),USERELATIONSHIP('02-JSDAT'[SGID Responsable],'05-Effectifs'[SGID]))
+		formatString: 0
+		lineageTag: b77cc092-93b3-42e8-acae-822864aaaf0f
+
+	column StatusCategory
+		dataType: string
+		lineageTag: fc28c763-b238-4b7c-95d1-cb4548de2061
+		summarizeBy: none
+		sourceColumn: StatusCategory
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempsResol
+		dataType: string
+		lineageTag: 09a483ef-b88b-49f8-92e3-e6f185d0c683
+		summarizeBy: none
+		sourceColumn: TempsResol
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vieillissement
+		dataType: string
+		lineageTag: abdee761-9d63-4ea5-a051-e7338b71b114
+		summarizeBy: none
+		sourceColumn: Vieillissement
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Echelle age'
+		dataType: double
+		lineageTag: 93f88f46-2928-4b7d-8b0f-445dcd38e5b6
+		summarizeBy: sum
+		sourceColumn: Echelle age
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Echelle balance agée'
+		dataType: string
+		lineageTag: 74c280c5-9e3f-4a29-971b-49075c736d71
+		summarizeBy: none
+		sourceColumn: Echelle balance agée
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age = (TODAY()- '02-JSDAT'[Date de création])
+		formatString: Long Date
+		lineageTag: f40770f4-080f-4102-94bc-357682cc01ae
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: d333c6a4-b872-4b6f-95b0-f58de749e6cf
+			defaultHierarchy: LocalDateTable_3c448c9f-7f3c-45fc-ad35-7c3e07336373.'Hiérarchie de dates'
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'datediff jsdat' = '02-JSDAT'[Date de création]-28
+		formatString: Short Date
+		lineageTag: daed0a79-97f2-44ce-a7e1-89cc4cb2d45b
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 0f2ae4ed-a9ff-4df7-8a11-4ff1e30ae9ce
+			defaultHierarchy: LocalDateTable_ca7f01be-9336-4378-948d-e45a66521650.'Hiérarchie de dates'
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Colonne = ```
+			if('02-JSDAT'[datediff jsdat]>=28, 
+			            DATEDIFF('02-JSDAT'[Date de création],MAX('01-Calendrier'[Date]),DAY),
+			            0)
+			```
+		formatString: 0
+		lineageTag: a7b6b792-77eb-449a-b44b-35a23f739f18
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date et heure de création'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 71990eb3-363c-436c-bc90-c994b01d0551
+		summarizeBy: none
+		sourceColumn: Date et heure de création
+
+		variation Variation
+			isDefault
+			relationship: 73273c90-875f-4faf-815f-2f6c149a8a26
+			defaultHierarchy: LocalDateTable_373b20ec-678b-453b-99ca-0fe95f1a79e5.'Hiérarchie de dates'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date et heure de résolution'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b24915c3-25de-4707-bfda-1cc52d1df302
+		summarizeBy: none
+		sourceColumn: Date et heure de résolution
+
+		variation Variation
+			isDefault
+			relationship: 95cf040a-9818-4bdb-a085-b647713176b8
+			defaultHierarchy: LocalDateTable_9a6d16af-8b9a-4fd0-88ea-bd665c297678.'Hiérarchie de dates'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps de résolution JSDAT en minute' = ```
+			
+			
+			VAR WorkDayStartWeekday = TIME(6,30,0)  -- Start time for Monday to Friday
+			VAR WorkDayEndWeekday = TIME(18,0,0)  -- End time for Monday to Friday
+			VAR WorkDayStartSaturday = TIME(8,0,0)  -- Start time for Saturday
+			VAR WorkDayEndSaturday = TIME(18,0,0)  -- End time for Saturday
+			VAR PreviousDate = DATEVALUE('02-JSDAT'[Date et heure de création])
+			VAR PreviousTime = TIMEVALUE('02-JSDAT'[Date et heure de création])
+			VAR CurrentDate = DATEVALUE('02-JSDAT'[Heure et date de résolution])
+			VAR CurrentTime = TIMEVALUE('02-JSDAT'[Heure et date de résolution])
+			
+			-- Determine working time for weekdays (Monday to Friday) and Saturday
+			VAR DayWorkingTimeWeekday = DATEDIFF(WorkDayStartWeekday, WorkDayEndWeekday, HOUR)
+			VAR DayWorkingTimeSaturday = DATEDIFF(WorkDayStartSaturday, WorkDayEndSaturday, HOUR)
+			
+			-- Create a calendar of days between start and finish, with a column for the day of the week (1 = Monday, 7 = Sunday)
+			VAR DaysBetweenStartFinish = ADDCOLUMNS(CALENDAR(PreviousDate, CurrentDate), "DayN", WEEKDAY([Date], 2))
+			
+			-- Count working days between start and finish (Monday to Friday), excluding Saturday
+			VAR WorkingDateBetweenStartFinishWeekday = COUNTX(FILTER(DaysBetweenStartFinish, [Date] > PreviousDate && [Date] < CurrentDate && [DayN] < 6), [DayN])
+			
+			-- Count Saturday between start and finish
+			VAR WorkingDateBetweenStartFinishSaturday = COUNTX(FILTER(DaysBetweenStartFinish, [Date] > PreviousDate && [Date] < CurrentDate && [DayN] = 6), [DayN])
+			
+			-- Calculate working hours for the first day
+			VAR Day1WorkingHour = IF(
+			    WEEKDAY(PreviousDate, 2) < 6, 
+			    (MAX(WorkDayEndWeekday, PreviousTime) - MAX(PreviousTime, WorkDayStartWeekday)) * 24, 
+			    IF(WEEKDAY(PreviousDate, 2) = 6, 
+			       (MAX(WorkDayEndSaturday, PreviousTime) - MAX(PreviousTime, WorkDayStartSaturday)) * 24, 
+			       0)
+			)
+			
+			-- Calculate working hours for the last day
+			VAR LastDayWorkingHour = IF(
+			    WEEKDAY(CurrentDate, 2) < 6, 
+			    (MIN(WorkDayEndWeekday, CurrentTime) - MIN(CurrentTime, WorkDayStartWeekday)) * 24, 
+			    IF(WEEKDAY(CurrentDate, 2) = 6, 
+			       (MIN(WorkDayEndSaturday, CurrentTime) - MIN(CurrentTime, WorkDayStartSaturday)) * 24, 
+			       0)
+			)
+			
+			-- Calculate total duration, considering the first day, last day, weekdays, and Saturday
+			VAR _Duration = IF(
+			    PreviousDate = CurrentDate && WEEKDAY(PreviousDate, 2) < 6, 
+			    MAX((MIN(WorkDayEndWeekday, CurrentTime) - MAX(WorkDayStartWeekday, PreviousTime)) * 24, 0), 
+			    IF(
+			        PreviousDate = CurrentDate && WEEKDAY(PreviousDate, 2) = 6, 
+			        MAX((MIN(WorkDayEndSaturday, CurrentTime) - MAX(WorkDayStartSaturday, PreviousTime)) * 24, 0),
+			        WorkingDateBetweenStartFinishWeekday * DayWorkingTimeWeekday + 
+			        WorkingDateBetweenStartFinishSaturday * DayWorkingTimeSaturday + 
+			        Day1WorkingHour + 
+			        LastDayWorkingHour
+			    )
+			)
+			
+			RETURN 
+			_Duration * 60
+			
+			
+			
+			
+			// VAR WorkDayStart = TIME(6,30,0)  -- Updated to 6:30 AM
+			// VAR WorkDayEnd = TIME(18,0,0)  -- End time remains 6:00 PM
+			// VAR BusinessHoursPerDay = VALUE(WorkDayEnd - WorkDayStart) * 24
+			// VAR PreviousDate = DATEVALUE('02-JSDAT'[Date et heure de création])
+			// VAR PreviousTime = TIMEVALUE('02-JSDAT'[Date et heure de création])
+			// VAR CurrentDate = DATEVALUE('02-JSDAT'[Heure et date de résolution])
+			// VAR CurrentTime = TIMEVALUE('02-JSDAT'[Heure et date de résolution])
+			// VAR DayWorkingTime = DATEDIFF(WorkDayStart, WorkDayEnd, HOUR)
+			// VAR DaysBetweenStartFinish = ADDCOLUMNS(CALENDAR(PreviousDate, CurrentDate), "DayN", WEEKDAY([Date], 2))
+			// VAR WorkingDateBetweenStartFinish = COUNTX(FILTER(DaysBetweenStartFinish, [Date] > PreviousDate && [Date] < CurrentDate && [DayN] < 6), [DayN])
+			
+			// VAR Day1WorkingHour = IF(WEEKDAY(PreviousDate, 2) < 6, (MAX(WorkDayEnd, PreviousTime) - MAX(PreviousTime, WorkDayStart)) * 24, 0)
+			// VAR LastDayWorkingHour = IF(WEEKDAY(CurrentDate, 2) < 6, (MIN(WorkDayEnd, CurrentTime) - MIN(CurrentTime, WorkDayStart)) * 24, 0)
+			// VAR _Duration = IF(PreviousDate = CurrentDate && WEEKDAY(PreviousDate, 2) < 6, 
+			//                    MAX((MIN(WorkDayEnd, CurrentTime) - MAX(WorkDayStart, PreviousTime)) * 24, 0), 
+			//                    WorkingDateBetweenStartFinish * DayWorkingTime + Day1WorkingHour + LastDayWorkingHour)
+			
+			// RETURN 
+			// _Duration * 60
+			
+			
+			
+			
+			```
+		formatString: 0
+		lineageTag: cd22f60d-4a04-488e-8090-df2496094097
+		summarizeBy: sum
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Heure et date de résolution' = if(ISBLANK('02-JSDAT'[Date et heure de résolution]),TODAY(),'02-JSDAT'[Date et heure de résolution])
+		formatString: General Date
+		lineageTag: 49b1f712-4a37-4e5c-83a1-2f4db574cab2
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: d6e4a983-17d3-4f73-8858-7b188a3ca57a
+			defaultHierarchy: LocalDateTable_665fdc51-9a70-438c-b887-406cc2ded43d.'Hiérarchie de dates'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'date soustraction' = if(ISBLANK(DATEDIFF('02-JSDAT'[Date de création],'02-JSDAT'[Date de résolution],day)),1,0)
+		formatString: 0
+		lineageTag: 18a605c3-6e75-4a71-acfc-c88f17a6fef4
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'datediff résolution' = DATEDIFF('02-JSDAT'[Date de création],'02-JSDAT'[Date de résolution],DAY)
+		formatString: 0
+		lineageTag: b6f452d2-03cf-4859-ade8-9f54607545ac
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tickets JSDAT créé + résolu' =
+			if( '02-JSDAT'[Date de création]='02-JSDAT'[Date de résolution],"Créé","Résolu"
+			            )
+		lineageTag: aa8c03c0-8916-4ead-b5e7-02139e5f348a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Membre du support jsdat' = if('02-JSDAT'[SGID Responsable]='02-JSDAT'[Rapporteur-SGID],"Identique","Différent")
+		lineageTag: 57449eab-deec-4dd9-ae8c-4d6645acad9e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responsable Bis'
+		dataType: string
+		lineageTag: 62ee9dcd-d705-4ff6-ac23-ccac6ebc6b64
+		summarizeBy: none
+		sourceColumn: Responsable Bis
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agents.name'
+		dataType: string
+		lineageTag: 78c8d0fb-703c-4339-b6f9-4c7b3b0ae35f
+		summarizeBy: none
+		sourceColumn: Agents.name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agents.displayName'
+		dataType: string
+		lineageTag: 169081d1-19ef-46b5-a2b2-a3d2258157ed
+		summarizeBy: none
+		sourceColumn: Agents.displayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal = IF(LOOKUPVALUE('04-Tickets Portail'[Clé],'04-Tickets Portail'[Clé],'02-JSDAT'[Clé]) <> BLANK(),"Portail","JIRA")
+		lineageTag: fec0f055-9a93-4368-80f6-11c1125790ea
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps de résolution' = ```
+			
+			
+			IF('02-JSDAT'[Updated priority] = "Blocker" , '02-JSDAT'[P1_TimeCategory],
+			IF('02-JSDAT'[Updated priority] = "High" , '02-JSDAT'[P2_TimeCategory],
+			IF('02-JSDAT'[Updated priority] = "Medium" , '02-JSDAT'[P3_TimeCategory],
+			IF('02-JSDAT'[Updated priority] = "Low" , '02-JSDAT'[P4_TimeCategory]))))
+			
+			// SWITCH(TRUE(), ----Old code
+			
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] <= 60 , "<= 1h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 60 && [TTR Total] <= 75 , "> 1h et <= 1h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 75 && [TTR Total] <= 90 , "> 1h 15 et <= 1h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 90 && [TTR Total] <= 105 , "> 1h 30 et <= 1h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 105 && [TTR Total] <= 120 , "> 1h 45 et <= 2h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 120 && [TTR Total] <= 135 , "> 2h et <= 2h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 135 && [TTR Total] <= 150 , "> 2h 15 et <= 2h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 150 && [TTR Total] <= 165 , "> 2h 30 et <= 2h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 165 && [TTR Total] <= 180 , "> 2h 45 et <= 3h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 180 && [TTR Total] <= 195 , "> 3h et <= 3h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 195 && [TTR Total] <= 210 , "> 3h 15 et <= 3h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 210 && [TTR Total] <= 225 , "> 3h 30 et <= 3h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 225 && [TTR Total] <= 240 , "> 3h 45 et <= 4h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 240 && [TTR Total] <= 255 , "> 4h et <= 4h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 255 && [TTR Total] <= 270 , "> 4h 15 et <= 4h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 270 && [TTR Total] <= 285 , "> 4h 30 et <= 4h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 285 && [TTR Total] <= 300 , "> 4h 45 et <= 5h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 300 && [TTR Total] <= 315 , "> 5h et <= 5h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 315 && [TTR Total] <= 330 , "> 5h 15 et <= 5h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 330 && [TTR Total] <= 345 , "> 5h 30 et <= 5h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 345 && [TTR Total] <= 360 , "> 5h 45 et <= 6h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 360 && [TTR Total] <= 375 , "> 6h et <= 6h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 375 && [TTR Total] <= 390 , "> 6h 15 et <= 6h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 390 && [TTR Total] <= 405 , "> 6h 30 et <= 6h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 405 && [TTR Total] <= 420 , "> 6h 45 et <= 7h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 420 && [TTR Total] <= 435 , "> 7h et <= 7h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 435 && [TTR Total] <= 450 , "> 7h 15 et <= 7h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 450 && [TTR Total] <= 465 , "> 7h 30 et <= 7h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 465 && [TTR Total] <= 480 , "> 7h 45 et <= 8h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 480 && [TTR Total] <= 495 , "> 8h et <= 8h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 495 && [TTR Total] <= 510 , "> 8h 15 et <= 8h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 510 && [TTR Total] <= 525 , "> 8h 30 et <= 8h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 525 && [TTR Total] <= 540 , "> 8h 45 et <= 9h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 540 && [TTR Total] <= 555 , "> 9h et <= 9h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 555 && [TTR Total] <= 570 , "> 9h 15 et <= 9h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 570 && [TTR Total] <= 585 , "> 9h 30 et <= 9h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 585 && [TTR Total] <= 600 , "> 9h 45 et <= 10h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 600 && [TTR Total] <= 615 , "> 10h et <= 10h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 615 && [TTR Total] <= 630 , "> 10h 15 et <= 10h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 630 && [TTR Total] <= 645 , "> 10h 30 et <= 10h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 645 && [TTR Total] <= 660 , "> 10h 45 et <= 11h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 660 && [TTR Total] <= 675 , "> 11h et <= 11h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 675 && [TTR Total] <= 690 , "> 11h 15 et <= 11h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 690 && [TTR Total] <= 705 , "> 11h 30 et <= 11h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 705 && [TTR Total] <= 720 , "> 11h 45 et <= 12h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 720 && [TTR Total] <= 735 , "> 12h et <= 12h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 735 && [TTR Total] <= 750 , "> 12h 15 et <= 12h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 750 && [TTR Total] <= 765 , "> 12h 30 et <= 12h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 765 && [TTR Total] <= 780 , "> 12h 45 et <= 13h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 780 && [TTR Total] <= 795 , "> 13h et <= 13h15",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 795 && [TTR Total] <= 810 , "> 13h 15 et <= 13h30",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 810 && [TTR Total] <= 825 , "> 13h 30 et <= 13h45",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 825 && [TTR Total] <= 840 , "> 13h 45 et <= 14h",
+			//     '02-JSDAT'[Priorité] = "Blocker" && [TTR Total] > 841 , "> 14h",
+			
+			//     '02-JSDAT'[Priorité] = "High" && [TTR Total] <= 690, "<= 11h 30",
+			//     '02-JSDAT'[Priorité] = "High" && [TTR Total] > 690 && [TTR Total] <= 810, "> 11h 30 et <= 13h30",
+			//     '02-JSDAT'[Priorité] = "High" && [TTR Total] > 810 && [Ttr Total] <= 930, "> 13h 30 et <= 15h30",
+			//     '02-JSDAT'[Priorité] = "High" && [Ttr Total] > 930 && [Ttr Total] <= 1050, "> 15h 30 et <= 17h30",
+			//     '02-JSDAT'[Priorité] = "High" && [Ttr Total] > 1050 && [Ttr Total] <= 1170, "> 17h 30 et <= 19h30",
+			//     '02-JSDAT'[Priorité] = "High" && [Ttr Total] > 1170 && [Ttr Total] <= 1290, "> 19h 30 et <= 21h30",
+			//     '02-JSDAT'[Priorité] = "High" && [Ttr Total] > 1290 && [Ttr Total] < 1380, "> 21h 30 et < 23h",
+			
+			
+			//     '02-JSDAT'[Priorité] = "Medium" && [Ttr Total] <=1380 , "<= 23h",
+			//     '02-JSDAT'[Priorité] = "Medium" && [TTR Total] > 1380 && [TTR Total] <= 1560, "> 23h et <= 26h",
+			//     '02-JSDAT'[Priorité] = "Medium" && [TTR Total] > 1560 && [TTR Total] <= 1740, "> 26h et <= 29h",
+			//     '02-JSDAT'[Priorité] = "Medium" && [TTR Total] > 1740 && [TTR Total] <= 1920, "> 29h et <= 32h",
+			//     '02-JSDAT'[Priorité] = "Medium" && [TTR Total] > 1920 && [TTR Total] <= 2100, "> 32h et <= 35h",
+			//     '02-JSDAT'[Priorité] = "Medium" && [TTR Total] > 2100 && [TTR Total] <= 2280, "> 35h et <= 38h",
+			//     '02-JSDAT'[Priorité] = "Medium" && [TTR Total] > 2280 && [TTR Total] <= 2460, "> 38h et <= 41h",
+			//     '02-JSDAT'[Priorité] = "Medium" && [TTR Total] > 2460 && [TTR Total] <= 2640, "> 41h et <= 44h",
+			
+			// //     [TTR Total] > 2640 && [TTR Total] <= 2820, "> 44h et <= 47h",
+			// //     [TTR Total] > 2820 && [TTR Total] <= 3000, "> 47h et <= 50h",
+			// //     [TTR Total] > 3000 && [TTR Total] <= 3180, "> 50h et <= 53h",
+			// //     [TTR Total] > 3180 && [TTR Total] < 3420, "> 53h et < 57h",
+			
+			
+			//     '02-JSDAT'[Priorité] = "Low" && [TTR Total] <=3450 , "<= 57h 30",
+			//     '02-JSDAT'[Priorité] = "Low" && [TTR Total] > 3450 && [TTR Total] < 3690, "> 57h 30 et <= 61h30",
+			//     '02-JSDAT'[Priorité] = "Low" && [TTR Total] > 3690 && [TTR Total] < 3920, "> 61h 30 et <= 65h30",
+			//     '02-JSDAT'[Priorité] = "Low" && [TTR Total] > 3920 && [TTR Total] < 4160, "> 65h 30 et <= 69h30",
+			//     '02-JSDAT'[Priorité] = "Low" && [TTR Total] > 4160 && [TTR Total] < 4400, "> 69h 30 et <= 73h30",
+			//     '02-JSDAT'[Priorité] = "Low" && [TTR Total] > 4400 && [TTR Total] < 4640, "> 73h 30 et <= 77h30",
+			//     '02-JSDAT'[Priorité] = "Low" && [TTR Total] > 4640 && [TTR Total] < 4880, "> 77h 30 et <= 81h30")
+			    
+			    // [TTR Total] >= 6600 && [TTR Total] < 7200, "> 81h et <= 85h",
+			    // [TTR Total] >= 7200 && [TTR Total] < 7800, "> 85h et <= 89h",
+			//     [TTR Total] >= 7800 && [TTR Total] < 8400, "> 89h et <= 93h",
+			//     [TTR Total] >= 8400 && [TTR Total] < 9000, "> 93h et <= 97h",
+			//     [TTR Total] >= 9000 && [TTR Total] < 9600, "> 97h et <= 101h",
+			//     "> 101h"
+			// )
+			
+			
+			
+			
+			
+			```
+		lineageTag: 88f942db-9fbb-4df8-bb69-7121bd585439
+		summarizeBy: none
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TTR Total'
+		dataType: double
+		lineageTag: c1ec18e6-f30e-411b-af1e-8cb8653b466e
+		summarizeBy: sum
+		sourceColumn: TTR Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'TTA Complété'
+		dataType: double
+		formatString: 0.00
+		lineageTag: bf340ed5-3b7e-42c5-a209-71a1e5b06a2d
+		summarizeBy: sum
+		sourceColumn: TTA Complété
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TTA En Cours'
+		dataType: double
+		lineageTag: 1513d091-2928-4ed1-a808-8b92af65e37a
+		summarizeBy: sum
+		sourceColumn: TTA En Cours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Clé
+		dataType: string
+		lineageTag: 5ba22e17-3e12-43d7-90ef-e37eda403514
+		summarizeBy: none
+		sourceColumn: Clé
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 719e7602-3da5-464b-a888-3c104b534174
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Rapporteur-SGID
+		dataType: string
+		lineageTag: 5cd706cf-e90f-4593-9ad0-dcd4e3d51859
+		summarizeBy: none
+		sourceColumn: Rapporteur-SGID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rapporteur
+		dataType: string
+		lineageTag: 5680dbb4-d82b-4aa4-ac72-4cabbec1507a
+		summarizeBy: none
+		sourceColumn: Rapporteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Thème
+		dataType: string
+		lineageTag: 1649575a-eee4-42e5-864f-92cab756cb5a
+		summarizeBy: none
+		sourceColumn: Thème
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priorité
+		dataType: string
+		lineageTag: 276f9df1-e9f8-41f7-a759-c468e7066702
+		summarizeBy: none
+		sourceColumn: Priorité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sous-catégorie
+		dataType: string
+		lineageTag: 358e442c-8123-4c70-a288-4bf2ac5870b3
+		summarizeBy: none
+		sourceColumn: Sous-catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Société
+		dataType: string
+		lineageTag: d6ccaa71-f61e-4a07-a641-6e19b51f9074
+		summarizeBy: none
+		sourceColumn: Société
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de résolution'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f5715523-1a8b-4a0a-ad1f-9855e1d40e2f
+		summarizeBy: none
+		sourceColumn: Date de résolution
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'SGID Responsable'
+		dataType: string
+		lineageTag: a2a0b466-d6ee-4121-95ce-c26d2adaeed9
+		summarizeBy: none
+		sourceColumn: SGID Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsable
+		dataType: string
+		lineageTag: d33f463d-42b5-4a28-b525-c47d973aa78e
+		summarizeBy: none
+		sourceColumn: Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Groupe d''affectation'
+		dataType: string
+		lineageTag: f664b7aa-2471-43a5-8140-57feec8e4637
+		summarizeBy: none
+		sourceColumn: Groupe d'affectation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catégorie
+		dataType: string
+		lineageTag: bcd860a4-a86f-42f4-820a-dc4bee3fb33e
+		summarizeBy: none
+		sourceColumn: Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etat
+		dataType: string
+		lineageTag: aa78bfd2-4d3e-43b6-89a2-a20732589d68
+		summarizeBy: none
+		sourceColumn: Etat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Echelle Résolution' =
+			
+			SWITCH (
+			         TRUE(),
+			         INT('02-JSDAT'[Temps de Résolution_])<=1,"A-moins de 1 jour",
+			         INT('02-JSDAT'[Temps de Résolution_])<=2 && INT('02-JSDAT'[Temps de Résolution_])>1, "B-entre 1 jour et 2 jours",
+			         INT('02-JSDAT'[Temps de Résolution_])<=5 && INT('02-JSDAT'[Temps de Résolution_])>2, "C-entre 2 jours et 5 jours",
+			        "D-plus de 5 jours"
+			        )
+		lineageTag: 5baa7b84-4421-46b5-8ce9-a7ea5b2f93cf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps de Résolution_' =
+			
+			IF (
+			    '02-JSDAT'[Date et heure de résolution] = BLANK (),
+			    BLANK (),
+			    ROUNDUP (
+			        DATEDIFF (
+			            '02-JSDAT'[Date et heure de création],
+			            '02-JSDAT'[Date et heure de résolution],
+			            DAY
+			        ),
+			        3
+			    )
+			)
+		formatString: 0
+		lineageTag: 5db741bb-4049-4014-8a59-2ce799137461
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column TTR_EnCours
+		dataType: string
+		lineageTag: 30c707cc-0014-474a-ae68-9d485381d070
+		summarizeBy: none
+		sourceColumn: TTR_EnCours
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TTA Total' = CALCULATE(SUM('02-JSDAT'[TTA Complété]) + SUM('02-JSDAT'[TTA En Cours]))
+		lineageTag: efb5f585-faa4-4662-83c8-44ec1bb2a41c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Difference =
+			
+			//DATEDIFF('02-JSDAT'[Date et heure de résolution], '02-JSDAT'[Date et heure de création], MINUTE) / 60
+			
+			DATEDIFF('02-JSDAT'[Date et heure de résolution],'02-JSDAT'[Date et heure de création],MINUTE)
+		formatString: 0
+		lineageTag: 52533450-4476-4c48-892b-2caa19493e3e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Hours = INT(TotalMinutes / 60)
+			VAR Minutes = MOD(TotalMinutes, 60)
+			VAR FifteenMinuteIntervals = FLOOR((TotalMinutes - 1) / 15, 1)
+			VAR StartHour = INT(FifteenMinuteIntervals / 4)
+			VAR EndHour = INT((FifteenMinuteIntervals + 1) / 4)
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 60,
+			        "<=1h",
+			        IF(
+			             TotalMinutes <= 7200,
+			            ">" & StartHour & "h" & 
+			            IF((FifteenMinuteIntervals / 4 - StartHour) * 60 = 0, "", " " & (FifteenMinuteIntervals / 4 - StartHour) * 60 & "m") & 
+			            " et <=" & 
+			            EndHour & "h" & 
+			            IF(((FifteenMinuteIntervals + 1) / 4 - EndHour) * 60 = 0, "", " " & ((FifteenMinuteIntervals + 1) / 4 - EndHour) * 60 & "m"),
+			            ">120h"
+			        )
+			    )
+			
+			```
+		lineageTag: 6d72cca8-70de-4cea-aa64-16ddc95d80d9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TTR Rounded' = ROUNDUP('02-JSDAT'[TTR Total],0)
+		dataType: int64
+		formatString: 0
+		lineageTag: e92206c8-d91f-4a0f-83b1-ab7deb9f2d8e
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = INT((TotalMinutes - 691) / 120)
+			VAR StartHour = 11 + 2 * Interval
+			VAR EndHour = 13 + 2 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 690,
+			        "<=11h 30m",
+			        IF(
+			            TotalMinutes <= 12690,
+			            ">" & StartHour & "h 30m et <=" & EndHour & "h 30m",
+			            ">211h 30m"
+			        )
+			    )
+			
+			```
+		lineageTag: 0f78a0d5-4aa0-408e-8e36-40e1515e5746
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P3_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = FLOOR((TotalMinutes - 1381) / 180, 1)
+			VAR StartHour = 23 + 3 * Interval
+			VAR EndHour = 26 + 3 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 1380,
+			        "<=23h",
+			        IF(
+			            TotalMinutes > 17940,
+			            ">299h",
+			            ">" & StartHour & "h et <=" & EndHour & "h"
+			        )
+			    )
+			
+			```
+		lineageTag: 96dd52f7-1765-4dfc-bd8c-b5866c20a373
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated priority' =
+			
+			IF('02-JSDAT'[Priorité] = "Medium","P3",
+			IF('02-JSDAT'[Priorité] = "High","P2",
+			IF('02-JSDAT'[Priorité] = "P3","P3",
+			IF('02-JSDAT'[Priorité] = "P2","P2",
+			IF('02-JSDAT'[Priorité] = "P1","P1",
+			IF('02-JSDAT'[Priorité] = "P4","P4",
+			IF('02-JSDAT'[Priorité] = "Low","P4",
+			IF('02-JSDAT'[Priorité] = "Blocker","P1"))))))))
+		lineageTag: 26e98982-2463-42a5-a757-8ff7681cc30f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P4_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = FLOOR((TotalMinutes - 3451) / 240, 1)
+			VAR StartHour = 57 + 4 * Interval
+			VAR EndHour = 61 + 4 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 3450,
+			        "<=57h 30m",
+			        IF(
+			            TotalMinutes > 25260,
+			            ">421h 30m",
+			            ">" & StartHour & "h 30m et <=" & EndHour & "h 30m"
+			        )
+			    )
+			
+			```
+		lineageTag: e6d1d518-f2b0-4bd5-b153-16b8fe716c9d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Domaine d''origine'
+		dataType: string
+		lineageTag: 7b7bf3f8-6426-49de-9377-cc34babaf7f5
+		summarizeBy: none
+		sourceColumn: Domaine d'origine
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scope Reporting SLA'
+		dataType: string
+		lineageTag: 5d796132-451f-404e-9f33-d5b3f93712f1
+		summarizeBy: none
+		sourceColumn: Scope Reporting SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FormattedTime = ```
+			
+			FORMAT ( TIME ( 0, '02-JSDAT'[TTR Rounded], 0 ), "h\h m\m" )
+			
+			```
+		lineageTag: 9b986fbd-f892-48f9-9b33-52b1e0a29fc6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Summary
+		dataType: string
+		lineageTag: fb781b02-fed8-4a6e-99b5-a63dda4fe5dd
+		summarizeBy: none
+		sourceColumn: Summary
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Age Hierarchy'
+		lineageTag: 554e8f25-1794-4c2c-a9ad-c9dcc9ce1ec2
+
+		level Age
+			lineageTag: 9589d4d2-e7b5-4bd9-a790-2a91e513829a
+			column: Age
+
+	partition 02-JSDAT-e19c98f3-2e0a-4bb1-9d3a-f8aaf934bb7c = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "jsdat.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"StatusCategory", "TempsResol", "Vieillissement", "Echelle age", "Echelle balance agée", "Date et heure de création", "Date et heure de résolution", "Responsable Bis", "Agents.name", "Agents.displayName", "TTR Total", "TTA Complété", "TTA En Cours", "Clé", "Date de création", "Rapporteur-SGID", "Rapporteur", "Thème", "Priorité", "Sous-catégorie", "Société", "Date de résolution", "SGID Responsable", "Responsable", "Groupe d'affectation", "Catégorie", "Etat", "TTR_EnCours", "Domaine d'origine", "Scope Reporting SLA", "Summary"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"StatusCategory", type text}, {"TempsResol", type text}, {"Vieillissement", type text}, {"Echelle age", type number}, {"Echelle balance agée", type text}, {"Date et heure de création", type datetime}, {"Date et heure de résolution", type datetime}, {"Responsable Bis", type text}, {"Agents.name", type text}, {"Agents.displayName", type text}, {"TTR Total", type number}, {"TTA Complété", type number}, {"TTA En Cours", type number}, {"Clé", type text}, {"Date de création", type date}, {"Rapporteur-SGID", type text}, {"Rapporteur", type text}, {"Thème", type text}, {"Priorité", type text}, {"Sous-catégorie", type text}, {"Société", type text}, {"Date de résolution", type date}, {"SGID Responsable", type text}, {"Responsable", type text}, {"Groupe d'affectation", type text}, {"Catégorie", type text}, {"Etat", type text}, {"TTR_EnCours", type text}, {"Domaine d'origine", type text}, {"Scope Reporting SLA", type text}, {"Summary", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

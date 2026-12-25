@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "1bd75d69118ad68a1c21",
+  "position": {
+    "x": 18.047722342733188,
+    "y": 72.190889370932751,
+    "z": 4000,
+    "height": 633.058568329718,
+    "width": 1249.4577006507593,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Semaine",
+    "groupMode": "ScaleMode"
+  }
+}

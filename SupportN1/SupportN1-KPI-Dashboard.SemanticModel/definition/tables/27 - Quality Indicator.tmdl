@@ -1,0 +1,53 @@
+table '27 - Quality Indicator'
+	lineageTag: 1d02e46b-52f8-4f0d-9e6a-c74670a8cc30
+
+	column Mois
+		dataType: string
+		lineageTag: 241f3caa-bd67-4567-82da-1a1141c072fd
+		summarizeBy: none
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Complétude
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3b23fa8a-e8ac-456e-ad78-1668c33a69f0
+		summarizeBy: none
+		sourceColumn: Complétude
+
+		annotation SummarizationSetBy = Automatic
+
+	column Traitement
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 72568f45-3c2b-4127-947f-86fa349bbedb
+		summarizeBy: none
+		sourceColumn: Traitement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Résolution
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 43ff52f1-edd9-4899-ab69-f83b6a7397af
+		summarizeBy: none
+		sourceColumn: Résolution
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '27 - Quality Indicator' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "quality_indicator.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Mois", "Complétude", "Traitement", "Résolution"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Mois", type text}, {"Complétude", type number}, {"Traitement", type number}, {"Résolution", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "85a881bc2b5746ed03b8",
+  "position": {
+    "x": 225.61653204192157,
+    "y": 83.2812702168167,
+    "z": 6000,
+    "height": 98.423319347147,
+    "width": 227.13073695495461,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Taux de décroché",
+    "groupMode": "ScaleMode"
+  }
+}

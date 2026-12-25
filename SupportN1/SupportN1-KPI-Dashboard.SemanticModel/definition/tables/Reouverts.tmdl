@@ -1,0 +1,60 @@
+table Reouverts
+	lineageTag: a888fbed-7fac-46d3-b2ef-8186c9cf2a68
+
+	measure 'Total Reouverts' = COUNT(Reouverts[key])
+		formatString: 0
+		lineageTag: 52481f64-650a-4169-8cc3-3d4db1bb00b2
+
+	measure 'Total Reouverts_KPI 8' = CALCULATE(COUNT(Reouverts[key]),FILTER(Reouverts,Reouverts[Scope Reporting SLA] = "Oui"))
+		formatString: 0
+		lineageTag: ff1e9afe-143c-43b5-9c83-e0faf55bfec3
+
+	column key
+		lineageTag: 397f4b6b-2218-44de-aa0b-7af95f80e297
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reouverts_CM[key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_
+		formatString: Short Date
+		lineageTag: edc2f8d6-a0ae-4e9b-8d29-a9aeaee8e114
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reouverts_CM[Date_]
+
+		variation Variation
+			isDefault
+			relationship: b4437246-0103-4640-a7fb-f5b85784d807
+			defaultHierarchy: LocalDateTable_d9578806-9340-4d04-a044-ac54e33e8f4c.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date
+		formatString: Short Date
+		lineageTag: d7f15b3c-2e5f-4743-9c0e-f67ae703bf28
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reouverts_CM[Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Scope Reporting SLA'
+		lineageTag: b835df6f-92e0-4fe7-9082-0f45b20b4df4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Reouverts_CM[Scope Reporting SLA]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reouverts = calculated
+		mode: import
+		source = UNION(Reouverts_CM,Reouverts_PM)
+
+	annotation PBI_Id = 82c84aa801ba41aba50ac9e48be09c15
+

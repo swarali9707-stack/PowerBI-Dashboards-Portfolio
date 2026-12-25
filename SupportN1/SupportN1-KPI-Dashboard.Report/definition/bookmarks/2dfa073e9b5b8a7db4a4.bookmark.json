@@ -1,0 +1,1441 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Ex.Curr.mnth-Total",
+  "name": "2dfa073e9b5b8a7db4a4",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "07a21d4bc9e4ec2be06d",
+    "sections": {
+      "07a21d4bc9e4ec2be06d": {
+        "visualContainers": {
+          "29a427d5ea4cea9e0b30": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "f7c77dce8081170d3798": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a824d972651a172a6ba4",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "2",
+                        "Entity": "25- TTR M_Test",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "2"
+                                    }
+                                  },
+                                  "Property": "Mapping"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'22- A tort Vendor'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Mapping"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "61dc8cae826c5b760261",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "Dim Categories",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "d"
+                                        }
+                                      },
+                                      "Property": "Categories"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Categories"
+                        }
+                      },
+                      "Property": "Categories"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f2e4067022386c313217",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Time Stamp"
+                        }
+                      },
+                      "Property": "Time Stamp"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3c557a942030493a5e3c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "issues.key"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "99328d2509040d765078",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Updated Priority"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5c0237e66abaeea1e0e0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Created Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "646150b5098e609055b0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Resolution Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b73ad2c21e01e734b760",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Groupe d'affectation"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "46b4fc9106a2c3687073",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Domaine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8f4c20377860b300aa13",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "FormattedTime"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bd6188ef6c1e7950a3eb",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4013c46ac2974e43d60a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Summary"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "eaca8830ce0e78ce6994": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ec6837bf000d0437e3e6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Updated Priority"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "advancedSlicerVisual",
+              "objects": {}
+            }
+          },
+          "1cc65480d361a9007512": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "d2610c87084430b88368": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a824d972651a172a6ba4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Mapping"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "61dc8cae826c5b760261",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Categories"
+                        }
+                      },
+                      "Property": "Categories"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3436a9ab200d0ec873d1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Time Stamp"
+                        }
+                      },
+                      "Property": "Time Stamp"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c593743707bda08852c3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "issues.key"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8a7822733080000982cd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Updated Priority"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7f6b34ba95d5b04b9610",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Created Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "236fa04270d67031c297",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Resolution Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "693b6990004a323a4c1b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Groupe d'affectation"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "237957f6babe07bc4571",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Domaine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e9e86b0e7da12eb06c34",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "FormattedTime"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fdf858514916737b707d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1cfb6012d010b798593d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Summary"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "079adb072c295b05dd70": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a824d972651a172a6ba4",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "2",
+                        "Entity": "25- TTR M_Test",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "2"
+                                    }
+                                  },
+                                  "Property": "Mapping"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'20-Traités Vendor'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Mapping"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "61dc8cae826c5b760261",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "Dim Categories",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "d"
+                                        }
+                                      },
+                                      "Property": "Categories"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Categories"
+                        }
+                      },
+                      "Property": "Categories"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "36c7977d7c8d10890587",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Time Stamp"
+                        }
+                      },
+                      "Property": "Time Stamp"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "51fbc3e9b4e820d6b579",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "issues.key"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a31465c1ce7475573606",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Updated Priority"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "718ecd111010705be111",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Created Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "85224a3608805c449407",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Resolution Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1d071be3909c1626635c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Groupe d'affectation"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ff9425dd880501263ae7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Domaine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ea301450a37a790d3bcc",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "FormattedTime"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a68205094cb62d4619da",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0e5fecb3a25b4530992b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Summary"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3452170d40051aac2a9c": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a824d972651a172a6ba4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Mapping"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "61dc8cae826c5b760261",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "Dim Categories",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "d"
+                                        }
+                                      },
+                                      "Property": "Categories"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Categories"
+                        }
+                      },
+                      "Property": "Categories"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "126e08570102ad061d5e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Time Stamp"
+                        }
+                      },
+                      "Property": "Time Stamp"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "02db744008c9c6a3a383",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "issues.key"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "098c946bd5090beee95d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Updated Priority"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8d924e8ba77ab0c88606",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Created Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b1c9d013344218d14ae4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Groupe d'affectation"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bf7cab65cba965cc24cd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Domaine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6a48738085680ca480b2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "FormattedTime"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7e9cf57eaa0d943d59e6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "29be3c0a851eb0024203",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Summary"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "02-JSDAT"
+                        }
+                      },
+                      "Property": "Groupe d'affectation"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "cfa1d22e46b4283a844b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a824d972651a172a6ba4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Mapping"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "61dc8cae826c5b760261",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Categories"
+                        }
+                      },
+                      "Property": "Categories"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8e73272059b049ab1c04",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Time Stamp"
+                        }
+                      },
+                      "Property": "Time Stamp"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "987fbd2e71e9bd2b0d06",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "issues.key"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e4dfae519e7aa0b9040e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Updated Priority"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "286b9dc04dc759b703ae",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Created Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3e6555720379c31568d0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Resolution Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e5358036711e0697ed37",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Groupe d'affectation"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "efdde54083bd1a262b42",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Domaine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4f3e592d3306eca05805",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "FormattedTime"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "62f7b6d342da78b20de3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f011f7eba0566580a459",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Summary"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e349f4c7274e3733ce23": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a824d972651a172a6ba4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Mapping"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "61dc8cae826c5b760261",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Categories"
+                        }
+                      },
+                      "Property": "Categories"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "45294fea14056e1c8e17",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Time Stamp"
+                        }
+                      },
+                      "Property": "Time Stamp"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a020e9d9d2dce8910c37",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "issues.key"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5f715f527e4711007dc2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Updated Priority"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "09b14b17bc060b3d8ec7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Created Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "06b6bcc73c3100a037d4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Resolution Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d90064a46531a404e55b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Groupe d'affectation"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "244dfdd165ac002217d6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Domaine"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "76947391e874d5a46019",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "FormattedTime"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "99c1e6bd1a34abb9a177",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "412fae604305e3610ce5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "25- TTR M_Test"
+                        }
+                      },
+                      "Property": "Summary"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+table 'Escalades Vendor'
+	lineageTag: 696a99f2-bf99-4ba0-8751-bd35d326e6e0
+
+	column 'issues.key'
+		lineageTag: b0b8349e-017b-4d29-9b44-d6b03a0f5438
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 21-Escaladés Vendor_PM[issues.key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_
+		formatString: General Date
+		lineageTag: 2e8561fa-2f4e-4b2b-83a0-e5c0fba02f2a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 21-Escaladés Vendor_PM[Date_]
+
+		variation Variation
+			isDefault
+			relationship: be13daa2-9105-4abf-82f4-b499fd860e9e
+			defaultHierarchy: LocalDateTable_93e98d64-fe32-4bfb-8b87-8356a1a0dd5b.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		formatString: Short Date
+		lineageTag: df2b0978-7b36-459c-8a44-c0739791b83a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 21-Escaladés Vendor_PM[Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Scope Reporting SLA'
+		lineageTag: bdb49ec6-de2e-4480-8004-b03f022789a3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 21-Escaladés Vendor_PM[Scope Reporting SLA]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: e165967b-359a-45f7-b8fb-051347fa762f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 21-Escaladés Vendor_PM[Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		lineageTag: 1096e2f3-a626-4a9f-acc5-b62b735bf116
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 21-Escaladés Vendor_PM[Created Date]
+
+		variation Variation
+			isDefault
+			relationship: 490574ea-dfd1-4555-8ed5-a15473d53615
+			defaultHierarchy: LocalDateTable_d521ce14-044e-4152-9b37-af54235a616b.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolution Date'
+		lineageTag: a983e2d6-80ef-4c03-9785-95d9e2279f8c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 21-Escaladés Vendor_PM[Resolution Date]
+
+		variation Variation
+			isDefault
+			relationship: f0483e4d-a19c-49c0-9461-04a8c85cd380
+			defaultHierarchy: LocalDateTable_9012fff7-2dbc-4b7e-8b26-9aab5a699993.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Category'
+		lineageTag: 36623253-6dc2-410f-ae56-a76c6832c469
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 21-Escaladés Vendor_PM[Updated Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Escalades Vendor' = calculated
+		mode: import
+		source = UNION('21-Escaladés Vendor_PM','21-Escaladés Vendor_CM')
+
+	annotation PBI_Id = 0c3c2b10c9e94325ad58b060c5d6549b
+

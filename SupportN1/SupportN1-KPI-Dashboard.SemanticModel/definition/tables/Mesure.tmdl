@@ -1,0 +1,1071 @@
+table Mesure
+	lineageTag: 8dce1d99-42c0-4f46-877b-c09c183ae2f5
+
+	measure 'Nombre de tickets JSDAT' = COUNTROWS('02-JSDAT')
+		formatString: #,0
+		displayFolder: JSDAT
+		lineageTag: f8c032a1-ff7b-437a-8d72-3746a1b5d453
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Répartition cumulée JSDAT' = ```
+			
+			DIVIDE (
+			    CALCULATE (
+			        CALCULATE(COUNTROWS('02-JSDAT'),'02-JSDAT'[StatusCategory]<>"Done"),
+			        FILTER(ALLSELECTED('01-Calendrier'),'01-Calendrier'[Date]<=MAX('01-Calendrier'[Date])),
+			            '02-JSDAT'[Echelle balance agée]<=SELECTEDVALUE('02-JSDAT'[Echelle balance agée])
+			        
+			    ),
+			    CALCULATE (
+			        CALCULATE(COUNTROWS('02-JSDAT'),'02-JSDAT'[StatusCategory]<>"Done"),
+			         FILTER(ALLSELECTED('01-Calendrier'),'01-Calendrier'[Date]<=MAX('01-Calendrier'[Date])),ALLSELECTED('02-JSDAT'[Echelle balance agée])
+			    ),0
+			)
+			```
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: JSDAT
+		lineageTag: 19ddcae5-56cb-4226-a822-0c72a6c2ecb4
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'nombre de tickets JSDAT echelle agée' = CALCULATE(COUNTROWS('02-JSDAT'),'02-JSDAT'[StatusCategory]<>"Done")
+		formatString: 0
+		displayFolder: JSDAT
+		lineageTag: 4de77a6f-7272-4baf-b24d-b7033145dc2b
+
+		changedProperty = IsHidden
+
+	measure 'Nombre de ticket crées' = CALCULATE(COUNT('02-JSDAT'[Clé]),USERELATIONSHIP('02-JSDAT'[SGID Responsable],'05-Effectifs'[SGID]))
+		formatString: #,0
+		displayFolder: JSDAT
+		lineageTag: fd60b8ba-9d29-496e-a758-6f168513a35c
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Nombre de tickets Résolus jsdat' = CALCULATE(COUNT('02-JSDAT'[Clé]),USERELATIONSHIP('02-JSDAT'[Date de résolution],'01-Calendrier'[Date]),USERELATIONSHIP('02-JSDAT'[SGID Responsable],'05-Effectifs'[SGID]))
+		formatString: 0
+		displayFolder: JSDAT
+		lineageTag: f08176f1-18fb-4af7-865a-56c99ad23535
+
+		changedProperty = IsHidden
+
+	measure 'Nombre d''appel total' = CALCULATE(DISTINCTCOUNT('06-RingCentral'[Identifiant de session]))
+		formatString: #,0
+		displayFolder: RingCentral
+		lineageTag: de437b31-76b2-417b-bbb6-fd0b0cf28e7e
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Nombre d''appels pris' = CALCULATE(DISTINCTCOUNT('06-RingCentral'[Identifiant de session]),or('06-RingCentral'[Résultat]="Répondu",'06-RingCentral'[Résultat]="SVI/Répondu"))
+		formatString: 0
+		displayFolder: RingCentral
+		lineageTag: d69979e7-0ab6-4082-9919-276a44592164
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Taux de décroché' = CALCULATE(DIVIDE([Nombre d'appel total 0],[Nombre d'appel total],0),'06-RingCentral'[Statut]="Inclure")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: RingCentral
+		lineageTag: d9b101c1-43eb-4de5-bb89-dd7fe2ad3250
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'last date ringcentral' = LASTDATE('06-RingCentral'[Date de l'appel])
+		formatString: mmmm yyyy
+		displayFolder: RingCentral
+		lineageTag: 135bb8cc-d1a2-49d7-84b9-aa2c8a7ba1f2
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Nombre d''appels perdu' = CALCULATE(DISTINCTCOUNT('06-RingCentral'[Identifiant de session]),'06-RingCentral'[Résultat]="Manqué")
+		formatString: 0
+		displayFolder: RingCentral
+		lineageTag: e94a0abb-4b9a-445c-8b5f-f7f9b1a35c72
+
+		changedProperty = IsHidden
+
+	measure objectif = 0.9
+		formatString: 0\ %;-0\ %;0\ %
+		displayFolder: RingCentral
+		lineageTag: 965dd06f-031c-42f4-9a71-20028159af64
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Backlog global' = [Nombre de ticket crées]+0
+		formatString: #,0
+		lineageTag: 0aa2c82c-6140-482e-8555-1b3334a4a021
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Taux de décroché global' = DIVIDE([Nombre d'appel total 0],[Nombre d'appel total],0)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 4ca92cf7-4b44-4e14-8074-fe090724281e
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Productivité J-1' =
+			
+			IF (
+			    WEEKDAY ( [Date selectionnée], 2 ) = 7,
+			    CALCULATE (
+			        COUNT ( '02-JSDAT'[Clé] ),
+			        ( PREVIOUSDAY ( '01-Calendrier'[Date] ) )
+			    ),
+			    IF (
+			        WEEKDAY ( [Date selectionnée], 2 ) = 1,
+			        CALCULATE (
+			            COUNT ( '02-JSDAT'[Clé] ),
+			            ( PREVIOUSDAY ( PREVIOUSDAY ( '01-Calendrier'[Date] ) ) )
+			        ),
+			        CALCULATE ( COUNT ( '02-JSDAT'[Clé] ) )
+			    )
+			)
+		formatString: 0
+		lineageTag: cf6997e7-36df-4832-95e7-d41f03c03c4e
+
+		changedProperty = IsHidden
+
+	measure 'Productivité Mois' = ```
+			
+			 Var debut = STARTOFMONTH('01-Calendrier'[Date])
+			 Var fin = ENDOFMONTH('01-Calendrier'[Date])
+			 Return 
+			 CALCULATE(COUNT('02-JSDAT'[Clé]),DATESBETWEEN('01-Calendrier'[Date],debut,fin ))
+			```
+		formatString: #,0
+		lineageTag: a32b2de3-205f-4250-a42a-7ef878c7acf8
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Productivité Mois -1' = ```
+			
+			 Var debut = STARTOFMONTH(PREVIOUSMONTH('01-Calendrier'[Date]))
+			 Var fin = ENDOFMONTH(PREVIOUSMONTH('01-Calendrier'[Date]))
+			 Return 
+			 CALCULATE(COUNT('02-JSDAT'[Clé]),DATESBETWEEN('01-Calendrier'[Date],debut,fin ))
+			```
+		formatString: #,0
+		lineageTag: 9c2783e3-cf7f-471d-ab48-e056f4965dbf
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Date selectionnée' =
+			SELECTEDVALUE('01-Calendrier'[Date])+1
+			// CALCULATE([Last Date],REMOVEFILTERS(Calendrier))
+		formatString: Short Date
+		lineageTag: 8b990cab-8ae9-4ea6-a8e5-533363349690
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'clôturés J-1' =
+			
+			IF (
+			    WEEKDAY ( [Date selectionnée], 2 ) = 7,
+			    CALCULATE (
+			        COUNT ( '02-JSDAT'[Clé] ),
+			        USERELATIONSHIP ( '02-JSDAT'[Date de résolution], '01-Calendrier'[Date] ),
+			        USERELATIONSHIP ( '02-JSDAT'[SGID Responsable], '05-Effectifs'[SGID] ),
+			        PREVIOUSDAY ( '01-Calendrier'[Date] )
+			    ),
+			    IF (
+			        WEEKDAY ( [Date selectionnée], 2 ) = 1,
+			        CALCULATE (
+			            COUNT ( '02-JSDAT'[Clé] ),
+			            USERELATIONSHIP ( '02-JSDAT'[Date de résolution], '01-Calendrier'[Date] ),
+			            USERELATIONSHIP ( '02-JSDAT'[SGID Responsable], '05-Effectifs'[SGID] ),
+			            PREVIOUSDAY ( PREVIOUSDAY ( '01-Calendrier'[Date] ) )
+			        ),
+			        CALCULATE (
+			            COUNT ( '02-JSDAT'[Clé] ),
+			            USERELATIONSHIP ( '02-JSDAT'[Date de résolution], '01-Calendrier'[Date] ),
+			            USERELATIONSHIP ( '02-JSDAT'[SGID Responsable], '05-Effectifs'[SGID] )
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 430bb498-25d2-4639-95c7-3c8cfecf6419
+
+		changedProperty = IsHidden
+
+	measure 'créés J-1' =
+			
+			IF (
+			    WEEKDAY ( [Date selectionnée], 2 ) = 7,
+			    CALCULATE (
+			        COUNT('02-JSDAT'[Clé]),
+			        PREVIOUSDAY ( '01-Calendrier'[Date] )
+			    ),
+			    IF (
+			        WEEKDAY ( [Date selectionnée], 2 ) = 1,
+			        CALCULATE (
+			            COUNT('02-JSDAT'[Clé]),
+			            PREVIOUSDAY ( PREVIOUSDAY ( '01-Calendrier'[Date] ) )
+			        ),
+			        COUNT('02-JSDAT'[Clé])
+			    )
+			)
+		formatString: 0
+		lineageTag: 1b23efaf-1222-4a2d-8360-b6731d707ff5
+
+		changedProperty = IsHidden
+
+	measure DAX_Dates =
+			
+			CALCULATE(COUNT('01-Calendrier'[Date]) --Counts number of records
+			    ,KEEPFILTERS( --Allows the filter context of the visuals to dynamically evaluate the calculation
+			        DATESBETWEEN('01-Calendrier'[Date] --Defines a range of dates to apply the calculation
+			            ,DATE(YEAR(TODAY())-1,MONTH(TODAY()),DAY(TODAY())) --Start Date
+			            ,TODAY() --End Date
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: c0996b26-1718-43cc-8bc6-554dc908f643
+
+		changedProperty = IsHidden
+
+	measure Titre = "Productivité du "& [Date selectionnée]
+		lineageTag: 3d82736c-4244-44e9-a786-3fc87d09aa81
+
+		changedProperty = IsHidden
+
+	measure 'Regle 24 sollicitations' = if([Productivité J-1]>=24,1,0)
+		formatString: 0
+		lineageTag: c59b1cbf-6f4c-4c95-b934-ea83f1df8605
+
+		changedProperty = IsHidden
+
+	measure 'Balance agée jsdat' = CALCULATE(count('02-JSDAT'[Clé]),USERELATIONSHIP('02-JSDAT'[SGID Responsable],'05-Effectifs'[SGID]),DATESBETWEEN('01-Calendrier'[Date],MIN('01-Calendrier'[Date])-28,MAX('01-Calendrier'[Date])),or('02-JSDAT'[Date de résolution]>MAX('01-Calendrier'[Date]),ISBLANK('02-JSDAT'[Date de résolution])))
+		formatString: 0
+		lineageTag: 9703fd9e-245f-4557-b66a-78695b9d034a
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Mesure 2' = PREVIOUSMONTH('01-Calendrier'[Date])
+		formatString: General Date
+		lineageTag: e6a233b7-1733-44cf-b55f-17c40e8a32c6
+
+		changedProperty = IsHidden
+
+	measure 'Date d''actualisation' = LASTDATE('01-Calendrier'[Date])
+		formatString: Short Date
+		lineageTag: ae125098-7014-48ae-b80c-1981914649d8
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'Nombre d''appels pris exclus' = CALCULATE(DISTINCTCOUNT('06-RingCentral'[Identifiant de session]),'06-RingCentral'[File d’attente]="",'06-RingCentral'[Résultat]="Manqué")
+		formatString: 0
+		lineageTag: aa29b53b-ad41-45f5-bb0e-89f7237bb4bf
+
+	measure 'Nombre d''appel total 0' = [Nombre d'appels pris]+[Nombre d'appels pris exclus]
+		formatString: 0
+		lineageTag: 125085d1-e056-4c26-b334-a9fbec88ad0d
+
+	measure 'KPI-3 Ecart SLA' = IF([durée Moyenne d'attente en décimal]<=TIME(0,0,50),0,ROUNDUP(DIVIDE([durée Moyenne d'attente en décimal]-TIME(0,0,50),TIME(0,0,10)),0))
+		formatString: 0
+		lineageTag: 2ec0401b-f301-486d-8402-e54663fc1efa
+
+	measure 'KPI-4 Nb d''appel écart' = CALCULATE(COUNTROWS('06-RingCentral'),TIMEVALUE('06-RingCentral'[Temps d'attente  format H])>TIME(0,2,0))
+		formatString: 0
+		lineageTag: ed7d7f88-12b2-483d-b39e-3e4f9699fdeb
+
+	measure 'KPI-7 Ecart SLA' = IF([Durée moyenne de prose en chage décimal]<=TIME(0,10,0),0,ROUNDUP(DIVIDE([Durée moyenne de prose en chage décimal]-TIME(0,10,0),TIME(0,0,30)),0))
+		formatString: #,0
+		lineageTag: 481628bc-3a0b-4323-b40c-f1c7786fcbf0
+
+	measure 'Taux de décroché global 2' = CALCULATE(DIVIDE([Nombre d'appel total 0 global],[Nombre d'appel total global],0),'06-RingCentral Global'[Statut]="Inclure")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 39ebb84c-8ded-4eea-9cdc-91374ef960bd
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Nombre d''appel total global' = CALCULATE(DISTINCTCOUNT('06-RingCentral Global'[Identifiant de session]))
+		formatString: 0
+		lineageTag: 75807dee-1ffb-4438-8a80-59c661843053
+
+	measure 'Nombre d''appels pris global' = CALCULATE(DISTINCTCOUNT('06-RingCentral Global'[Identifiant de session]),or('06-RingCentral Global'[Résultat]="Répondu",'06-RingCentral Global'[Résultat]="SVI/Répondu"))
+		formatString: 0
+		lineageTag: 75f467fa-c842-44ab-bcec-190896c7ed06
+
+	measure 'Nombre d''appels pris exclus global' = CALCULATE(DISTINCTCOUNT('06-RingCentral Global'[Identifiant de session]),'06-RingCentral Global'[File d’attente]="",'06-RingCentral Global'[Résultat]="Manqué")
+		formatString: 0
+		lineageTag: db188b34-5e97-439a-b783-abfc4a48f77a
+
+	measure 'Nombre d''appel total 0 global' = [Nombre d'appels pris global]+[Nombre d'appels pris exclus global]
+		formatString: 0
+		lineageTag: eee773f9-8b23-47f8-af98-f1bf0fd07a06
+
+	measure 'KPI-4 Nb d''appel écart Global' = ```
+			
+			    CALCULATE(
+			        COUNTROWS('06-RingCentral Global'),
+			        '06-RingCentral Global'[Temps d'attente format H Global] >= FORMAT(TIME(0,5,0), "HH:MM:SS")
+			    )
+			
+			```
+		formatString: #,0
+		lineageTag: d1bd115d-2369-455f-99be-295b90c9049d
+
+	measure 'KPI-3 Ecart SLA Global' = ```
+			
+			    IF(
+			        [durée Moyenne d'attente en décimal Global] <= TIME(0,1,0),
+			        0,
+			        ROUNDUP(
+			            DIVIDE(
+			                [durée Moyenne d'attente en décimal Global] - TIME(0,1,0),
+			                TIME(0,0,10)
+			            ),
+			            0
+			        )
+			    )
+			
+			
+			    // IF([durée Moyenne d'attente en décimal Global] <=TIME(0,0,50),0,ROUNDUP(DIVIDE([durée Moyenne d'attente en décimal Global]-TIME(0,0,50),TIME(0,0,10)),0))
+			
+			
+			```
+		lineageTag: d8baaa55-218f-4913-8515-6dbd7a09fec5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Nbre Issue' =
+			VAR NbCategoryIssue = CALCULATE(COUNT('25- TTR M'[issues.key]),REMOVEFILTERS('25- TTR M'[Temps de résolution]))
+			
+			RETURN
+			
+			DIVIDE(COUNT('25- TTR M'[issues.key]),NbCategoryIssue)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: cca7f680-11b3-4db9-b3fa-bcf53625546b
+
+	measure 'Count-Traités (M-1)' = COUNT('20-Traités Vendor'[issues.key])
+		formatString: 0
+		lineageTag: 8d7735a2-aa78-4ca3-88ce-184b466fa4cd
+
+	measure 'Count-Escaladés (M-1)' = COUNT('21-Escaladés Vendor'[issues.key])
+		formatString: 0
+		lineageTag: 7f1e963b-c2a2-44ca-afe2-05bd9596110e
+
+	measure 'Count- A tort (M-1)' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[From] = "Traitement N2"||
+			    '09-JSDAT HIST'[From]="Transition N2"||
+			    '09-JSDAT HIST'[From]="En étude",
+			    '09-JSDAT HIST'[To] = "Traitement N1",
+			    MONTH('09-JSDAT HIST'[Date de création_His]) = MONTH(EOMONTH(TODAY(),-1)),
+			    // NOT('09-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"}),
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+			//COUNTROWS('22- A tort Vendor')
+		formatString: 0
+		lineageTag: 9a99b006-6ef0-49c3-9716-81964c0633f3
+
+	measure Count-transférés(M-1) = COUNT('23- Transférés Vendor'[issues.key])
+		formatString: 0
+		lineageTag: 36631afc-5c82-4549-a9ca-b67f203a5f77
+
+	measure 'Nbre Issue' = COUNT('25- TTR M'[issues.key])
+		formatString: #,0
+		lineageTag: 4c92fd83-e40a-4af4-8159-6243143de28a
+
+	measure 'Count-Escaladés (M)' = DISTINCTCOUNT('21-Escaladés Vendor_M'[issues.key])
+		formatString: 0
+		lineageTag: 6c1efa35-70dd-4861-8a75-3b24e83f644d
+
+	measure 'Count- A tort (M)' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[From] = "Traitement N2"||
+			    '09-JSDAT HIST'[From]="Transition N2"||
+			    '09-JSDAT HIST'[From]="En étude",
+			    '09-JSDAT HIST'[To] = "Traitement N1",
+			    MONTH('09-JSDAT HIST'[Date de création_His]) = MONTH(TODAY()),
+			    // NOT('09-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"}),
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+			//COUNTROWS('22- A tort Vendor_M')
+		formatString: 0
+		lineageTag: 673be7ae-c9de-4dec-87d0-abd1408bf58f
+
+	measure 'Count-Traités (M)' = DISTINCTCOUNT('20-Traités Vendor_M'[issues.key])
+		formatString: #,0
+		lineageTag: de8cbecb-13a1-40cd-90dc-3bb05ccb7a53
+
+	measure 'Nbre Issue_M' = COUNT('25- TTR M -1'[issues.key])
+		formatString: 0
+		lineageTag: cda29728-809e-4229-87d4-be098f3eb99d
+
+	measure '% Nbre Issue_M' =
+			VAR NbCategoryIssue = CALCULATE(COUNT('25- TTR M -1'[issues.key]),REMOVEFILTERS('25- TTR M -1'[Temps de résolution]))
+			
+			RETURN
+			
+			DIVIDE(COUNT('25- TTR M -1'[issues.key]),NbCategoryIssue)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: c3b5414f-304e-481a-bcff-c8171e4f57c6
+
+	measure Count-transférés(M) = COUNTROWS('23- Transférés Vendor_M')
+		formatString: 0
+		lineageTag: c92ffbf2-ba0f-4d2f-986d-6b6ba0694f8e
+
+	measure 'Tickets JSDAT traités N1' = ```
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[To] = "Résolu N1",
+			     USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+			    // '09-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"},
+			   
+			```
+		formatString: 0
+		lineageTag: 46f23e6d-ebc3-420f-a29e-274609734849
+
+	measure 'Tickets JSDAT escaladés N1' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    OR('09-JSDAT HIST'[From] = "Traitement N1", '09-JSDAT HIST'[From]="Nouveau"),
+			    OR('09-JSDAT HIST'[To] = "Transition N2",'09-JSDAT HIST'[To] = "En étude"),
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+		formatString: 0
+		lineageTag: 6150bb23-3639-4d91-b92d-2f726ec5043b
+
+	measure 'Tickets JSDAT transférés N1' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs]="Groupes d'affectation",
+			    '09-JSDAT HIST'[From]="DEMO-SUPPORT-N1",
+			    '09-JSDAT HIST'[To] <> "DEMO-SUPPORT-N2",
+			    '09-JSDAT HIST'[To] <> "DEMO-SUPPORT-EVOL",
+			    '09-JSDAT HIST'[To] <> "DEMO-SUPPORT-INT",
+			    '09-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"},
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+		formatString: 0
+		lineageTag: 58c84aaf-ac72-4769-ab8a-4f650d57fdb1
+
+	measure 'Tickets créés portail' = DISTINCTCOUNT('04-Tickets Portail'[Clé])
+		formatString: 0
+		lineageTag: 64aa08f1-5c35-49db-88f5-5d67a0a04fc4
+
+	measure 'tickets créés appels' = CALCULATE( DISTINCTCOUNT('02-JSDAT'[Clé]), '02-JSDAT'[Canal]="Jira")
+		formatString: 0
+		lineageTag: 03b3393e-50fc-4f58-8e68-2a6fec79c07b
+
+	measure 'Tickets créés_' = [tickets créés appels]+[Tickets créés portail]
+		formatString: 0
+		lineageTag: 45474cba-610b-4d74-bc87-7e11c491af9c
+
+	measure 'tickets traités_escaladés_transférés' = [Tickets JSDAT escaladés N1]+[Tickets JSDAT traités N1]+[Tickets JSDAT transférés N1]
+		formatString: 0
+		lineageTag: 56cce3cc-67f4-4832-bbef-959ed744248b
+
+	measure 'Nbr JSDAT crées' = DISTINCTCOUNT('09-JSDAT HIST'[Clé])
+		formatString: 0
+		lineageTag: 3dcf48bb-3a9d-4ba4-96f7-fb23280ac5ca
+
+	measure 'Tickets portail affectés' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( '02-JSDAT'[Clé]),
+			    '02-JSDAT'[Canal] = "Portail",
+			    '09-JSDAT HIST'[Champs] = "assignee",
+			    '09-JSDAT HIST'[From] = "",
+			    '09-JSDAT HIST'[To] <> ""
+			)
+		formatString: 0
+		lineageTag: e13b752a-543c-4f16-9545-158dca45ce06
+
+	measure 'Tickets JSDAT escaladés à tort N1' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[From] = "Traitement N2"||
+			    '09-JSDAT HIST'[From]="Transition N2"||
+			    '09-JSDAT HIST'[From]="En étude",
+			    '09-JSDAT HIST'[To] = "Traitement N1",
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+		formatString: 0
+		lineageTag: 2f853154-47e9-40d6-874f-1def997630f5
+
+	measure 'Taux de tickets escaladés à tort_' =
+			DIVIDE([Count of Table 22],[Count of table 21_])
+			//[tickets traités_escaladés_transférés]
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b77ed7b0-84c8-4de5-ab27-d9995633c5ff
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Tickets Réouverts N1' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[From] = "Résolu N1",
+			    '09-JSDAT HIST'[To] = "Réouvert",
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+		formatString: 0
+		lineageTag: 1cc4da13-3a59-41ff-873b-06544c85b62c
+
+	measure 'Taux de tickets réouvert N1' =
+			
+			DIVIDE (
+			    [Tickets Réouverts N1],
+			    [Tickets JSDAT traités N1],
+			     //[Tickets Résolus N1],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 7e854213-7fbd-4bc3-8d69-5b3c48b72670
+
+	measure 'Tickets Résolus N1' =
+			CALCULATE (
+			    DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '02-JSDAT'[Etat]="Terminé N1",
+			    '09-JSDAT HIST'[To] = "Résolu N1",
+			    '09-JSDAT HIST'[Auteur_ID]
+			        IN {
+			            "AG000001",
+			            "AG000002",
+			            "AG000003",
+			            "AG000004",
+			            "AG000005",
+			            "AG000006",
+			            "AG000007",
+			            "AG000008",
+			            "AG000009",
+			            "AG000010",
+			            "AG000011",
+			            "AG000012",
+			            "AG000013",
+			            "AG000014",
+			            "AG000015",
+			            "AG000016",
+			            "AG000017",
+			            "AG000018",
+			            "AG000019",
+			            "AG000020"
+			        },
+			    USERELATIONSHIP ( '01-Calendrier'[Date], '09-JSDAT HIST'[Date de création_His] )
+			)
+		formatString: 0
+		lineageTag: a25ca763-3fcc-442a-9d7c-8051026c72a8
+
+	measure 'Tickets JSDAT portail' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( '02-JSDAT'[Clé] ),
+			    // '02-JSDAT'[Type] = "Incident",
+			    '02-JSDAT'[Canal]="Portail"
+			)
+		formatString: 0
+		lineageTag: 00464725-4f12-4647-81d3-acd3410207f3
+
+	measure 'Taux du TTA' =
+			
+			DIVIDE([TTA Tickets],[Tickets Portail count])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: c57695d2-ab7f-4410-b2b6-81a51d147709
+
+	measure 'Ecart SLA' = IF([Taux du TTA]>=0.98,0,98-100*([Taux du TTA]))
+		lineageTag: 1317ad83-adb6-4a81-8c7a-94eba0aa2b37
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ecart SLA (Tickets Réouverts)' = ```
+			
+			
+			    VAR TotalClosedTickets = 
+			        CALCULATE (
+			            DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			            '09-JSDAT HIST'[Champs] = "status",
+			            '09-JSDAT HIST'[To] = "Résolu N1",
+			            USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			        )
+			    VAR ReopenedTickets = 
+			        CALCULATE (
+			            DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			            '09-JSDAT HIST'[Champs] = "status",
+			            '09-JSDAT HIST'[From] = "Résolu N1",
+			            '09-JSDAT HIST'[To] = "Réouvert",
+			            USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			        )
+			    VAR Threshold = 0.02 * TotalClosedTickets  -- 2% of total closed tickets
+			    VAR ExcessTickets = ReopenedTickets - Threshold  -- Calculate reopened tickets exceeding the threshold
+			    RETURN
+			    IF(ExcessTickets <= 0, 0, ROUNDUP(ExcessTickets, 0))
+			
+			
+			//IF([Taux de tickets réouvert N1]<=0.02,0,ROUNDUP(DIVIDE([Taux de tickets réouvert N1]-0.02,0.005),0))
+			```
+		lineageTag: 551bb129-c949-4729-8a69-4b4be499296f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ecart SLA (Escaladés à tort)' = ```
+			
+			
+			[Count of Table 22] - [Count of Table 21]
+			
+			```
+		lineageTag: c979eddb-8289-48b7-a27e-1a20668a46b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Backlog JSDAT N1' =
+			
+			CALCULATE (
+			    COUNT ( '02-JSDAT'[Clé] ),
+			    OR (
+			        '02-JSDAT'[Date de résolution] > MAX ( '01-Calendrier'[Date] ),
+			        ISBLANK ( '02-JSDAT'[Date de résolution] )
+			    ),
+			    '01-Calendrier'[Date] <= MAX ( '01-Calendrier'[Date] )
+			)
+		formatString: 0
+		lineageTag: fcba999b-85e8-4d45-a69d-0f932d255b3a
+
+	measure 'Tickets JSDAT traités N1 (SLA)' = ```
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[To] = "Résolu N1",
+			    '09-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"},
+			    DATESINPERIOD('01-Calendrier'[Date],MAX('09-JSDAT HIST'[Date de création_His]),2,MONTH),
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+			+ CALCULATE(DISTINCTCOUNT('09-JSDAT HIST'[Clé]),     
+			'02-JSDAT'[Etat]="Terminé N1",
+			DATESINPERIOD('01-Calendrier'[Date],MAX('02-JSDAT'[Date de résolution]),1,MONTH),
+			USERELATIONSHIP('02-JSDAT'[Clé],'09-JSDAT HIST'[Clé])
+			)
+			```
+		formatString: 0
+		lineageTag: beff4900-729b-4c98-99f8-07088e15ca84
+
+	measure 'Tickets JSDAT escaladés N1 (SLA)' = ```
+			
+			CALCULATE (
+			    DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    OR('09-JSDAT HIST'[From] = "Traitement N1", '09-JSDAT HIST'[From]="Nouveau"),
+			    OR('09-JSDAT HIST'[To] = "Transition N2",'09-JSDAT HIST'[To] = "En étude"),
+			    '09-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"},
+			    DATESINPERIOD (
+			        '01-Calendrier'[Date],
+			        MAX ( '09-JSDAT HIST'[Date de création_His] ),
+			        1,
+			        MONTH
+			    ),   
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+			+ CALCULATE(
+			    DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs]="status",
+			    '09-JSDAT HIST'[From] = "Traitement N1",
+			    '09-JSDAT HIST'[To] = "Transition N2",
+			    '09-JSDAT HIST'[Auteur_ID] IN {"AG000021","AG000022", "AG000023", "AG000024", "AG000025"},
+			    DATESINPERIOD (
+			        '01-Calendrier'[Date],
+			        MAX ( '09-JSDAT HIST'[Date de création_His] ),
+			        1,
+			        MONTH
+			    ),
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+			```
+		formatString: 0
+		lineageTag: c1c41293-1eb5-40d3-b902-153fa71dfb72
+
+	measure 'Tickets JSDAT escaladés à tort N1 (SLA)' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[From] = "Traitement N2"||
+			    '09-JSDAT HIST'[From]="Transition N2",
+			    '09-JSDAT HIST'[To] = "Traitement N1",
+			    NOT('09-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"}),
+			    DATESINPERIOD (
+			        '01-Calendrier'[Date],
+			        MAX ( '09-JSDAT HIST'[Date de création_His] ),
+			        1,
+			        MONTH
+			    ),
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+		formatString: 0
+		lineageTag: facb1e73-534e-4d9b-9ce1-418a07d60459
+
+	measure 'Tickets JSDAT transférés N1 (SLA)' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			    // '25-JSDAT HIST'[Champs]="Groupes d'affectation",
+			    // '25-JSDAT HIST'[From]="DEMO-SUPPORT-N1",
+			    // '25-JSDAT HIST'[To] <> "DEMO-SUPPORT-N2",
+			    // '25-JSDAT HIST'[To] <> "DEMO-SUPPORT-EVOL",
+			    // '25-JSDAT HIST'[To] <> "DEMO-SUPPORT-INT",
+			    // '25-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"},
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+		formatString: 0
+		lineageTag: b920c465-4199-42a4-ad43-0a0f525dbef7
+
+	measure 'Backlog test' =
+			//DISTINCTCOUNT(Backlog[Clé])
+			//DF = CALCULATE(count(employee[Id]),filter(employee, NOT(employee[Id] IN VALUES(employee_status[id])))) +0
+			CALCULATE(
+			    DISTINCTCOUNT('Backlog Final'[Clé]),
+			    'Backlog Final'[Date de création]<SELECTEDVALUE('01-Calendrier'[Date]),
+			    OR('Backlog Final'[Date résolution]>=SELECTEDVALUE('01-Calendrier'[Date]),'Backlog Final'[Date résolution]=BLANK()),
+			    OR(('Backlog Final'[From] = SELECTEDVALUE('02-JSDAT'[Groupe d'affectation]) && 'Backlog Final'[Date de historique] >= SELECTEDVALUE('01-Calendrier'[Date]))|| ('Backlog Final'[To] = SELECTEDVALUE('02-JSDAT'[Groupe d'affectation]) && 'Backlog Final'[Date de historique] <= SELECTEDVALUE('01-Calendrier'[Date])), ('Backlog Final'[From] = "N/A" && 'Backlog Final'[To] = "N/A")))
+		formatString: 0
+		lineageTag: 9d69ce98-6f30-415c-bd86-c220fba78854
+
+	measure Analyse = calculate(SUM('09-JSDAT HIST'[Valeur]),'09-JSDAT HIST'[Attribut]="Analyse")
+		formatString: 0
+		lineageTag: dec1eeec-ef0d-4772-b069-862d874125d4
+
+	measure Remplissage = calculate(SUM('09-JSDAT HIST'[Valeur]),'09-JSDAT HIST'[Attribut]="Remplisage")
+		formatString: 0
+		lineageTag: 1c33a848-17bc-4a19-93e2-83c2949c184d
+
+	measure 'Temps de réponse' = calculate(SUM('09-JSDAT HIST'[Valeur]),'09-JSDAT HIST'[Attribut]="Temps de Réponse")
+		formatString: 0
+		lineageTag: eb01073c-3a77-452a-81bd-be3b9455cb85
+
+	measure 'Average analyse' = ```
+			
+			CALCULATE (
+			    AVERAGE ( '09-JSDAT HIST'[Valeur] ),
+			    '09-JSDAT HIST'[Attribut] = "Analyse", 
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[From] = "Résolu N1" || '09-JSDAT HIST'[From] = "Terminé N1" || '09-JSDAT HIST'[From] = "Réouvert",
+			    '09-JSDAT HIST'[To] = "Evaluation N1",
+			    //DEMO-000001 21/02/2023
+			    USERELATIONSHIP ( '02-JSDAT'[Responsable Bis], '05-Effectifs'[SGID] ),
+			    //USERELATIONSHIP ( '02-JSDAT'[Agents.name], '05-Effectifs'[SGID] ),
+			    USERELATIONSHIP ( '09-JSDAT HIST'[Date de création_His], '01-Calendrier'[Date] )
+			)
+			```
+		lineageTag: 6ca5cbb2-95ed-4106-95e8-6d85cf48bf06
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average remplissage' =
+			
+			CALCULATE (
+			    AVERAGE ( '09-JSDAT HIST'[Valeur] ),
+			    '09-JSDAT HIST'[Attribut] = "Remplissage",
+			    '09-JSDAT HIST'[Champs] = "status",
+			        '09-JSDAT HIST'[From] = "Résolu N1" || '09-JSDAT HIST'[From] = "Terminé N1" || '09-JSDAT HIST'[From] = "Réouvert",
+			    '09-JSDAT HIST'[To] = "Evaluation N1",
+			    //DEMO-000001 21/02/2023
+			    USERELATIONSHIP ( '02-JSDAT'[Responsable Bis], '05-Effectifs'[SGID] ),
+			    //USERELATIONSHIP ( '02-JSDAT'[Agents.name], '05-Effectifs'[SGID] ),
+			    USERELATIONSHIP ( '09-JSDAT HIST'[Date de création_His], '01-Calendrier'[Date] )
+			)
+		formatString: 0.0
+		lineageTag: be7e82fb-608c-49ed-80c9-a3506f22af45
+
+		changedProperty = FormatString
+
+	measure 'Average temps de réponse' =
+			
+			CALCULATE (
+			    AVERAGE ( '09-JSDAT HIST'[Valeur] ),
+			    '09-JSDAT HIST'[Attribut] = "Temps de Réponse",
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[From] = "Résolu N1" || '09-JSDAT HIST'[From] = "Terminé N1" || '09-JSDAT HIST'[From] = "Réouvert",
+			    '09-JSDAT HIST'[To] = "Evaluation N1",
+			    //DEMO-000001 21/02/2023
+			    USERELATIONSHIP ( '02-JSDAT'[Responsable Bis], '05-Effectifs'[SGID] ),
+			    //USERELATIONSHIP ( '02-JSDAT'[Agents.name], '05-Effectifs'[SGID] ),
+			    USERELATIONSHIP ( '09-JSDAT HIST'[Date de création_His], '01-Calendrier'[Date] )
+			)
+		formatString: 0.0
+		lineageTag: 5d0d2224-dfcb-43aa-9926-6c854bf2cc5f
+
+		changedProperty = FormatString
+
+	measure 'Average par tickets' = ([Average analyse]+[Average remplissage]+[Average temps de réponse])/3
+		formatString: 0.0
+		lineageTag: 95f03799-4b12-44b9-a04f-c1abbc13caf6
+
+		changedProperty = FormatString
+
+	measure 'unicode analyse' = if ([Average analyse]=5,rept(UNICHAR(9733),[Average analyse]),(rept(UNICHAR(9733),[Average analyse])&rept(UNICHAR(9734),5-[Average analyse])))
+		lineageTag: 4099a857-23a1-4022-b784-ac2d59ed9031
+
+	measure 'unicode Remplissage' = if([Average remplissage]=5,rept(UNICHAR(9733),[Average remplissage]),(rept(UNICHAR(9733),[Average remplissage])&(rept(UNICHAR(9734),5-[Average remplissage]))))
+		lineageTag: 989904a2-db2f-4a70-8459-d6a15c0e32c8
+
+	measure 'unicode temps de réponse' = if([Average temps de réponse]=5,rept(UNICHAR(9733),[Average temps de réponse]),(rept(UNICHAR(9733),[Average temps de réponse])&rept(UNICHAR(9734),5-[Average temps de réponse])))
+		lineageTag: 6eb9a66f-a41c-4171-bd45-25e357b3ff40
+
+	measure 'Nbr Tickets Evalués' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT('09-JSDAT HIST'[Clé]),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[From] = "Résolu N1" || '09-JSDAT HIST'[From] = "Terminé N1" || '09-JSDAT HIST'[From] = "Réouvert",
+			    '09-JSDAT HIST'[To] = "Evaluation N1",
+			    //DEMO-000001 21/02/2023
+			    //USERELATIONSHIP ( '02-JSDAT'[Responsable Bis], '05-Effectifs'[SGID] ),
+			    USERELATIONSHIP ( '02-JSDAT'[Agents.name], '05-Effectifs'[SGID] ),
+			    USERELATIONSHIP ( '09-JSDAT HIST'[Date de création_His], '01-Calendrier'[Date] )
+			)
+		formatString: 0
+		lineageTag: 731986e8-1dd5-4759-a8e6-7431905a33e3
+
+	measure 'Tickets Résolus N2' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '02-JSDAT'[Etat]="Terminé N2",
+			    '09-JSDAT HIST'[To] = "Résolu N2",
+			    USERELATIONSHIP ( '01-Calendrier'[Date], '09-JSDAT HIST'[Date de création_His] )
+			)
+		formatString: 0
+		lineageTag: 63120e33-c2c1-4e6f-baca-9974c80241a7
+
+	measure 'Tickets Résolus' =
+			
+			// [Tickets Résolus N1]+[Tickets Résolus N2]
+			CALCULATE (
+			    DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '02-JSDAT'[Etat]="Terminé N1" || '02-JSDAT'[Etat]="Terminé N2",
+			    '09-JSDAT HIST'[To] = "Résolu N1" || '09-JSDAT HIST'[To] = "Résolu N2",
+			    USERELATIONSHIP ( '01-Calendrier'[Date], '09-JSDAT HIST'[Date de création_His] )
+			)
+		formatString: 0
+		lineageTag: dc295309-1656-4248-9b93-497218d1206e
+
+	measure 'Total Escalades vendor' =
+			CALCULATE(DISTINCTCOUNT('21-Escaladés Vendor'[issues.key]),USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+		formatString: 0
+		lineageTag: 15d65a0d-3946-467b-bf61-bea893f59c88
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total A Tort vendor' =
+			CALCULATE(DISTINCTCOUNT('22- A tort Vendor'[issues.key]),
+			USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+		formatString: 0
+		lineageTag: 5538fded-ec70-4ad5-b406-45178f6f748f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% escalade and Atort' = DIVIDE([Total Escalades vendor], [Total A Tort vendor], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9ceb18a6-e5e3-443f-ad28-24763cabf5a5
+
+	measure 'Count-Transferes (M)' = DISTINCTCOUNT('23- Transférés Vendor_M'[issues.key])
+		formatString: 0
+		lineageTag: f6917e39-6685-49cd-9cb0-3afbdaf59748
+
+	measure 'Table 20 + 21 + 23 - 22' = ```
+			COUNT('25- TTR M -1'[issues.key]) 
+			//- DISTINCTCOUNT('22- A tort Vendor'[issues.key])
+			```
+		formatString: #,0
+		lineageTag: fb012599-0ac0-4967-9275-4923ef06a6d9
+
+	measure 'Portal tickets' = CALCULATE(DISTINCTCOUNT('02-JSDAT'[Clé]),FILTER('02-JSDAT','02-JSDAT'[Canal] = "Portail"))
+		formatString: 0
+		displayFolder: RingCentral
+		lineageTag: 2e469d48-66b7-47eb-8888-10b0b2c433ef
+
+	measure 'TTA Right Tickets' = CALCULATE(DISTINCTCOUNT('02-JSDAT'[Clé]),FILTER('02-JSDAT','02-JSDAT'[TTA Total] <15 && '02-JSDAT'[TTA Total] <> BLANK() && '02-JSDAT'[Canal] = "Portail"))
+		formatString: 0
+		displayFolder: RingCentral
+		lineageTag: 40929436-2fe6-45ca-bb00-6e8e5613bda8
+
+	measure 'Total portail Tickets' = CALCULATE(COUNT('02-JSDAT'[Clé]),FILTER('02-JSDAT','02-JSDAT'[Canal] = "Portail"))
+		formatString: 0
+		displayFolder: RingCentral
+		lineageTag: 1585bdfc-d535-4e8d-9010-db65958916aa
+
+	measure 'Portail Tickets_15' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('02-JSDAT'[Clé]),
+			    FILTER(
+			        '02-JSDAT',
+			        '02-JSDAT'[Canal] = "Portail" && 
+			        '02-JSDAT'[TTA Total] <= 30
+			        && 
+			        NOT(ISBLANK('02-JSDAT'[TTA Total]))
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: RingCentral
+		lineageTag: 140c0590-eb2c-4784-879e-f3631d2cfa0a
+
+	measure 'Traites Vendor KPI_8' =
+			
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( '09-JSDAT HIST'[Clé] ),
+			    '09-JSDAT HIST'[Champs] = "status",
+			    '09-JSDAT HIST'[To] = "Résolu N1",
+			    // '09-JSDAT HIST'[Auteur_ID] IN {"AG000001", "AG000002", "AG000003", "AG000004", "AG000005", "AG000006", "AG000007", "AG000008", "AG000009", "AG000010", "AG000011", "AG000012", "AG000013", "AG000014", "AG000015", "AG000016", "AG000017", "AG000018", "AG000019", "AG000020"},
+			    USERELATIONSHIP('01-Calendrier'[Date],'09-JSDAT HIST'[Date de création_His])
+			)
+			
+			//  CALCULATE(DISTINCTCOUNT('20-Traités Vendor'[issues.key])
+			// ,ALL('01-Calendrier'[YR Month]))
+		formatString: 0
+		lineageTag: c1123cf9-e602-4682-9e60-a3a5295176ce
+
+	measure 'Taux de Reouverture_Final' = ```
+			
+			//DIVIDE([Total Reouverts],[Count])
+			DIVIDE([Tickets Réouverts N1],[Count])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 35be1239-0799-40bd-9cc0-81087bd6b7de
+
+	measure 'Balance Jee JSDAT Final' = CONCATENATE("Total Tickets : ", DISTINCTCOUNT('Balance Agee JSDAT_Per day data'[Ticket]))
+		lineageTag: 01f05a4d-31ad-4601-a392-f665a737a571
+
+	measure 'Table 22_Counts_KPI9' = CALCULATE(COUNT('22- A tort Vendor'[issues.key]),USERELATIONSHIP('01-Calendrier'[Date],'22- A tort Vendor'[Updated Priority]))
+		formatString: 0
+		lineageTag: 60059f19-ef1d-41c7-96b0-169fb7b72eec
+
+	measure 'Table 22 count' = COUNT('22- A tort Vendor'[issues.key])
+		formatString: 0
+		lineageTag: 710ac4e6-89ba-41c2-8da2-eab8a488efdb
+
+	measure 'Table 20_M' = COUNT('20-Traités Vendor_M'[issues.key])
+		formatString: 0
+		lineageTag: 7cb0dfdd-d5af-4b9e-82b5-f073ca597319
+
+	measure '% Nbre Issue_M_Test' =
+			VAR NbCategoryIssue = CALCULATE(COUNT('25- TTR M -1_Test'[issues.key]),REMOVEFILTERS('25- TTR M -1_Test'[Temps de résolution]))
+			
+			RETURN
+			
+			DIVIDE(COUNT('25- TTR M -1_Test'[issues.key]),NbCategoryIssue)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 396ed2f8-68d2-4fef-b517-d12e5ff01e75
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure '% Nbre Issue_Test' =
+			VAR NbCategoryIssue = CALCULATE(COUNT('25- TTR M_Test'[issues.key]),REMOVEFILTERS('25- TTR M_Test'[Temps de résolution]))
+			
+			RETURN
+			
+			DIVIDE(COUNT('25- TTR M_Test'[issues.key]),NbCategoryIssue)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 071225a1-fed8-416d-83c4-e90412c7df4f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'KPI2 Ecart' = [Tickets Portail count] - [TTA Tickets]
+		formatString: 0
+		lineageTag: 7af10f29-f090-49f2-8215-b77a01a2c961
+
+	measure '2%of Traites vendor count' = [Count_KPI 8] * 0.02
+		formatString: 0
+		lineageTag: de7d72cb-cfbd-4c41-a4fc-5844466cb147
+
+	measure 'KPI 8 Ecart final' =
+			
+			[Total Reouverts] - [2%of Traites vendor count]
+			//[Tickets Réouverts N1] - [2%of Traites vendor count]
+		lineageTag: 1dde08a9-bc28-47a3-bfb2-3f41cbe5a1ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Count of Table 22' = COUNT('A-Tort Vendor'[issues.key])
+		formatString: 0
+		lineageTag: 167fd958-e910-451e-a14a-110dee120769
+
+	measure 'Count of table 21_' = DISTINCTCOUNT( 'Escalades Vendor'[issues.key])
+		formatString: 0
+		displayFolder: RingCentral
+		lineageTag: 4a43c7f6-1b77-4a06-be8e-72530b303a50
+
+	measure 'Total counts' = [Count_] + [Count_M]
+		formatString: 0
+		lineageTag: 8b8c8929-584b-40b0-911e-10a4f6062cac
+
+	column Colonne
+		formatString: 0
+		lineageTag: 08c5c766-efdd-46c4-a593-6a2e8cfd173c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Colonne]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mesure-8cd9f31a-7ea5-422e-a877-125465163ea3 = calculated
+		mode: import
+		source = Row("Colonne", BLANK())
+
+	annotation PBI_Id = 036b413c7f2b4eba883960d2eb17dfd8
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

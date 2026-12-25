@@ -1,0 +1,46 @@
+table '24 - Tickets Portail (CM & PM)'
+	lineageTag: 21433866-93f6-441e-a0ef-33d80de9ea45
+
+	measure 'Tickets Portail count' = CALCULATE(COUNT('24 - Tickets Portail (CM & PM)'[issues.key]),USERELATIONSHIP('01-Calendrier'[Date],'24 - Tickets Portail (CM & PM)'[Date]))
+		formatString: 0
+		lineageTag: 8a0d3f17-7a0d-4b04-bd2b-c818041b70d9
+
+	column 'issues.key'
+		dataType: string
+		lineageTag: 360ad1f1-3e10-4408-8945-91723dded7d9
+		summarizeBy: none
+		sourceColumn: issues.key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1130235e-60b6-476c-a0a5-aa4fb977fe6a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'SLA Reporting Scope'
+		dataType: string
+		lineageTag: c161fc75-1e12-4824-91d9-04026364320f
+		summarizeBy: none
+		sourceColumn: SLA Reporting Scope
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '24 - Tickets Portail (CM & PM)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.Combine({#"Tickets Portail_PM", #"Tickets Portail_CM"})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

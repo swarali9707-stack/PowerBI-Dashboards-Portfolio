@@ -1,0 +1,364 @@
+table 01-Calendrier
+	lineageTag: ea4f0521-b747-46f0-bfc7-bc686b1cd543
+
+	measure 'Last Date' = LASTDATE('01-Calendrier'[Date])
+		formatString: d mmmm yyyy
+		lineageTag: 327740df-ac37-4239-a5f5-cbde20a06bac
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Current Day' = ```
+			
+			 VAR result =FORMAT(TODAY(),"dd Mmm yyyy")
+			RETURN
+			"Date : " & result
+			```
+		lineageTag: 263b30a2-fc85-46ec-afc1-64ed5985fbfc
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 36426179-e310-45a6-9afe-b1ceba63ca67
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 2fd45a7d-a23d-48e0-9c44-b9c34e13de10
+			defaultHierarchy: LocalDateTable_0f9d1b91-565d-4cf0-a9ff-1ef6736faadb.'Hiérarchie de dates'
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Année
+		dataType: string
+		lineageTag: ab8d147d-0543-4af4-bb2d-fc24a3ee259f
+		summarizeBy: none
+		sourceColumn: Année
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom du mois'
+		dataType: string
+		lineageTag: 23c4c303-2410-4354-8c06-d6196d4786f9
+		summarizeBy: none
+		sourceColumn: Nom du mois
+		sortByColumn: Mois
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a52501b-0215-4284-98fd-1eec2e614405
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 50e74a3f-8fdb-44c2-b421-39d1d79f5e29
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semaine de l''année'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bf3ff36-1887-4cb2-ae21-baea9336c25b
+		summarizeBy: sum
+		sourceColumn: Semaine de l'année
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Période
+		dataType: string
+		lineageTag: f08324ab-cf1e-49f6-bb83-7ff90d15a293
+		summarizeBy: none
+		sourceColumn: Période
+		sortByColumn: Mois
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jour
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c8a4fb2-f73c-418d-bbae-82c886c57087
+		summarizeBy: sum
+		sourceColumn: Jour
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom du jour'
+		dataType: string
+		lineageTag: 279a2fa1-cf0f-4172-8ff8-d4b864d75ebf
+		summarizeBy: none
+		sourceColumn: Nom du jour
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAX_Dates = IF('01-Calendrier'[Date] = TODAY(), "Aujourd'hui",FORMAT('01-Calendrier'[Date], "DD MMM YY"))
+		lineageTag: c0237a78-9c63-4d77-8ede-ed1bae884c31
+		summarizeBy: none
+		sortByColumn: Mois
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'lun paques' =
+			
+			DATE(1900,1,1)+(ROUND(DATE(VALUE('01-Calendrier'[Année]),4,MOD(234-11*MOD(VALUE('01-Calendrier'[Année]),19),30))/7,0)*7-6)-1
+		formatString: General Date
+		lineageTag: 54266d85-692b-46a1-9c2d-36db0b523c5a
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 5d3983fb-e049-47cc-8d46-45c85ff5f759
+			defaultHierarchy: LocalDateTable_3072e0ec-ae01-428f-92de-8199a3d85804.'Hiérarchie de dates'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Lundi Pentecote' = ```
+			'01-Calendrier'[lun paques]+49
+			
+			```
+		formatString: General Date
+		lineageTag: 55ba29d9-7983-4ab9-9671-139c9755e5eb
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 7087a1d1-a28a-453b-9a26-f7395e879d78
+			defaultHierarchy: LocalDateTable_01809cc1-0a0b-4292-9569-28da387627f9.'Hiérarchie de dates'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jeu Ascension' = '01-Calendrier'[lun paques]+38
+		formatString: General Date
+		lineageTag: 1f7cd4ca-f045-4627-834d-26ed5051966b
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: b1e91ae5-9523-421d-82d4-5220a820c88f
+			defaultHierarchy: LocalDateTable_c06d889a-a255-4d00-aad2-29a4f3f31e47.'Hiérarchie de dates'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 71c50d59-70b6-40f6-9d2d-fee8c9d2e4aa
+		summarizeBy: none
+		sourceColumn: Weekend
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'date -28' = '01-Calendrier'[Date]+28
+		formatString: General Date
+		lineageTag: c0540ea1-c103-419d-8918-82b67be91e8b
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: a28028b1-f2ef-49be-a458-5f59e997f7f6
+			defaultHierarchy: LocalDateTable_c2e0471b-f689-402c-b985-1f770396bbf3.'Hiérarchie de dates'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Offset' = DATEDIFF ( TODAY(), '01-Calendrier'[Date], MONTH )
+		formatString: 0
+		lineageTag: b1ed95f1-8adf-4911-af83-c849e82d756c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DAX_Dates homepage' =
+			IF('01-Calendrier'[Date complete]=[Last Date], "Aujourd'hui",
+			                            IF('01-Calendrier'[Date complete]=[Last Date]-1,"Hier", FORMAT('01-Calendrier'[Date complete], "DD MMM YY")))
+		lineageTag: b2f917ee-6528-4595-a0cb-bec519846fc7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date complete' = FORMAT('01-Calendrier'[Date],"DD mmmm YYYY")
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 15b03a68-0b50-41d2-8737-70c422027174
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 269f87ca-4f8d-4259-9dc6-b608f9145935
+			defaultHierarchy: LocalDateTable_3ade0755-a1d3-4093-9c45-3e1654f39647.'Hiérarchie de dates'
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Semaine
+		dataType: string
+		lineageTag: 6ea0431e-6a5d-4627-a867-a88ea157e245
+		summarizeBy: none
+		sourceColumn: Semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'semaine année'
+		dataType: string
+		lineageTag: 4de05f71-bb43-4bb2-b929-5121b1cc5074
+		summarizeBy: none
+		sourceColumn: semaine année
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last 12 Months' =
+			
+			IF(
+			    '01-Calendrier'[Date] >= EDATE(TODAY(), -11) &&
+			    '01-Calendrier'[Date] <= TODAY(),
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: bc3e1d4c-1df1-4c14-b53f-75b012f19cac
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YR Month' = FORMAT('01-Calendrier'[Date],"mmm yy")
+		lineageTag: 2d6d8318-ea41-4470-965a-07631f4558e6
+		summarizeBy: none
+		sortByColumn: 'Sort Colmn'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Colmn' = FORMAT('01-Calendrier'[Date],"yymm")
+		lineageTag: 163babde-1add-4f75-a1fb-779493dedad0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 01-Calendrier-c355c40b-b7b5-49c6-9e1b-85408220eedd = m
+		mode: import
+		source = ```
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMjDUByIjAwNzpdhYAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Date de début" = _t]),
+				    #"Personnalisée ajoutée" = Table.AddColumn(Source, "Date de fin", each Date.From(DateTime.LocalNow())),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Personnalisée ajoutée",{{"Date de fin", type date}, {"Date de début", type date}}),
+				    #"Personnalisée ajoutée1" = Table.AddColumn(#"Type modifié1", "Date", each {Number.From([Date de début])..Number.From([Date de fin])}),
+				    #"Date développé" = Table.ExpandListColumn(#"Personnalisée ajoutée1", "Date"),
+				    #"Type modifié" = Table.TransformColumnTypes(#"Date développé",{{"Date", type date}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"Date de fin", "Date de début"}),
+				    #"Année insérée" = Table.AddColumn(#"Colonnes supprimées", "Année", each Date.Year([Date]), type text),
+				    #"Nom du mois inséré" = Table.AddColumn(#"Année insérée", "Nom du mois", each Date.MonthName([Date]), type text),
+				    #"Mois inséré" = Table.AddColumn(#"Nom du mois inséré", "Mois", each Date.Month([Date]), Int64.Type),
+				    #"Trimestre inséré" = Table.AddColumn(#"Mois inséré", "Trimestre", each Date.QuarterOfYear([Date]), Int64.Type),
+				    #"Personnalisée ajoutée5" = Table.AddColumn(#"Trimestre inséré", "Semaine de l'année", each if
+				Number.RoundDown((Date.DayOfYear([Date])-(Date.DayOfWeek([Date], Day.Monday)+1)+10)/7)=0
+				
+				then 
+				Number.RoundDown((Date.DayOfYear(#date(Date.Year([Date])-1,12,31))-(Date.DayOfWeek(#date(Date.Year([Date])-1,12,31), Day.Monday)+1)+10)/7)
+				
+				else if
+				(Number.RoundDown((Date.DayOfYear([Date])-(Date.DayOfWeek([Date], Day.Monday)+1)+10)/7)=53
+				and (Date.DayOfWeek(#date(Date.Year([Date]),12,31), Day.Monday)+1<4))
+				
+				then
+				1
+				
+				else 
+				Number.RoundDown((Date.DayOfYear([Date])-(Date.DayOfWeek([Date], Day.Monday)+1)+10)/7)),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Personnalisée ajoutée5",{{"Semaine de l'année", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Semaine", each "S"&[#"Semaine de l'année"]),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"Added Custom",{{"Année", type text}}),
+				    #"Personnalisée ajoutée2" = Table.AddColumn(#"Type modifié2", "Période", each [Nom du mois]&"-"&[Année]),
+				    #"Type modifié3" = Table.TransformColumnTypes(#"Personnalisée ajoutée2",{{"Période", type text}}),
+				    #"Majuscule à chaque mot" = Table.TransformColumns(#"Type modifié3",{{"Nom du mois", Text.Proper, type text}}),
+				    #"Jour inséré" = Table.AddColumn(#"Majuscule à chaque mot", "Jour", each Date.Day([Date]), Int64.Type),
+				    #"Type modifié4" = Table.TransformColumnTypes(#"Jour inséré",{{"Semaine de l'année", type text}, {"Année", type text}}),
+				    #"Personnalisée ajoutée3" = Table.AddColumn(#"Type modifié4", "semaine année", each [#"Semaine de l'année"]&"-"&[Année],type text),
+				    #"Type modifié5" = Table.TransformColumnTypes(#"Personnalisée ajoutée3",{{"Semaine de l'année", Int64.Type}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Type modifié5", each [Date] >= #date(2017, 1, 1)),
+				    #"Nom du jour inséré" = Table.AddColumn(#"Filtered Rows1", "Nom du jour", each Date.DayOfWeekName([Date]), type text),
+				    #"Personnalisée ajoutée4" = Table.AddColumn(#"Nom du jour inséré", "Weekend", each if [Nom du jour]= "samedi" then false
+				else if [Nom du jour]="dimanche" then false 
+				else true),
+				    #"Type modifié6" = Table.TransformColumnTypes(#"Personnalisée ajoutée4",{{"Weekend", type logical}}),
+				    #"Fractionner la colonne par délimiteur" = Table.SplitColumn(#"Type modifié6", "semaine année", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"semaine année.1", "semaine année.2"}),
+				    #"Type modifié7" = Table.TransformColumnTypes(#"Fractionner la colonne par délimiteur",{{"semaine année.1", Int64.Type}, {"semaine année.2", Int64.Type}}),
+				    #"Colonnes permutées" = Table.ReorderColumns(#"Type modifié7",{"Date", "Année", "Nom du mois", "Mois", "Trimestre", "Semaine de l'année", "Semaine", "Période", "Jour", "semaine année.2", "semaine année.1", "Nom du jour", "Weekend"}),
+				    #"Type modifié8" = Table.TransformColumnTypes(#"Colonnes permutées",{{"semaine année.1", type text}, {"semaine année.2", type text}}),
+				    #"Valeur remplacée" = Table.ReplaceValue(#"Type modifié8","1","01",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Valeur remplacée1" = Table.ReplaceValue(#"Valeur remplacée","2","02",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Valeur remplacée2" = Table.ReplaceValue(#"Valeur remplacée1","3","03",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Valeur remplacée3" = Table.ReplaceValue(#"Valeur remplacée2","4","04",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Valeur remplacée4" = Table.ReplaceValue(#"Valeur remplacée3","5","05",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Valeur remplacée5" = Table.ReplaceValue(#"Valeur remplacée4","6","06",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Valeur remplacée6" = Table.ReplaceValue(#"Valeur remplacée5","7","07",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Valeur remplacée7" = Table.ReplaceValue(#"Valeur remplacée6","8","08",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Valeur remplacée8" = Table.ReplaceValue(#"Valeur remplacée7","9","09",Replacer.ReplaceValue,{"semaine année.1"}),
+				    #"Colonnes fusionnées" = Table.CombineColumns(#"Valeur remplacée8",{"semaine année.2", "semaine année.1"},Combiner.CombineTextByDelimiter("-", QuoteStyle.None),"Fusionné"),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Colonnes fusionnées",{{"Fusionné", "semaine année"}}),
+				    #"Lignes filtrées" = Table.SelectRows(#"Colonnes renommées", each ([Année] = Number.ToText(Date.Year(Date.AddYears(DateTime.LocalNow(), -1))) or [Année] = Number.ToText(Date.Year(DateTime.LocalNow())))),
+				    #"Lignes filtrées1" = Table.SelectRows(#"Lignes filtrées", each true)
+				in
+				    #"Lignes filtrées1"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "718a186c702a6a5db52d",
+  "position": {
+    "x": 808.58542355963834,
+    "y": 582.00038011179277,
+    "z": 8000,
+    "height": 125.48088720938341,
+    "width": 452.06888652881014,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Indicateur de qualité",
+    "groupMode": "ScaleMode"
+  }
+}

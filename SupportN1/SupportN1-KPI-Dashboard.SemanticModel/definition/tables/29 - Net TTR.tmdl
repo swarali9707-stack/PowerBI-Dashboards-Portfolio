@@ -1,0 +1,88 @@
+table '29 - Net TTR'
+	lineageTag: 80cad6c2-209d-4935-848d-c1d6ddc3853a
+
+	measure 'Nb of Net TTR' = DISTINCTCOUNT('29 - Net TTR'[key])
+		formatString: #,0
+		lineageTag: bc1a0ade-1171-432d-8796-ea9341bb5394
+
+	column key
+		dataType: string
+		lineageTag: 1fe55885-16d7-4bfd-84b1-209df9b5e534
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column summary
+		dataType: string
+		lineageTag: e4466b9c-1d9b-4cb4-a7d9-03963ebd8ed6
+		summarizeBy: none
+		sourceColumn: summary
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de Resolution'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9ae2e824-436e-44cc-af99-330b40af54cd
+		summarizeBy: none
+		sourceColumn: Date de Resolution
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date de Creation'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c58a3350-5743-400b-b766-cbb5c128757a
+		summarizeBy: none
+		sourceColumn: Date de Creation
+
+		variation Variation
+			isDefault
+			relationship: 9bcb82bc-13ff-462a-a8e9-70e90da47f41
+			defaultHierarchy: LocalDateTable_3039b3f4-eab0-4cd9-a202-b9eb8f412f87.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column timeoriginalestimate
+		dataType: string
+		lineageTag: e59245d6-828a-4c36-85c1-08a50fe7bd97
+		summarizeBy: none
+		sourceColumn: timeoriginalestimate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a55082d-35b3-41c3-9958-06a4f262c658
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YR Month' = FORMAT('29 - Net TTR'[Date de Resolution],"mmm yy")
+		lineageTag: 11bc6214-1779-4afa-b14c-95acb9f5b566
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '29 - Net TTR' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "net_ttr.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "summary", "Date de Resolution", "Date de Creation", "timeoriginalestimate", "Priority"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"summary", type text}, {"Date de Resolution", type date}, {"Date de Creation", type date}, {"timeoriginalestimate", type text}, {"Priority", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

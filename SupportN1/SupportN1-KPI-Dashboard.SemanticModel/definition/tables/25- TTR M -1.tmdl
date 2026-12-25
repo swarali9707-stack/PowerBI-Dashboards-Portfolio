@@ -1,0 +1,189 @@
+table '25- TTR M -1'
+	lineageTag: f9513725-8f61-4e3c-b029-63f8ef601b78
+
+	column 'issues.key'
+		lineageTag: bd3a0a87-f984-42f0-a9b4-dbe6f6cb1127
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[issues.key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TTR_Total
+		lineageTag: 3734f407-4f2c-41cc-9697-dff73a938094
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[TTR_Total]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Mapping
+		lineageTag: 909d73e1-7475-4e58-a9f0-c44052ffeca5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Mapping]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Priority'
+		lineageTag: 674a757d-1053-43b3-8556-1c4c845004dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Updated Priority]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TTR Rounded'
+		lineageTag: 9ea782d7-b1fb-4d88-b6b6-bad369f61098
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[TTR Rounded]
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1_TimeCategory
+		lineageTag: 8f56828b-94fd-4886-9f7c-d32835e8d807
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[P1_TimeCategory]
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_TimeCategory
+		lineageTag: 520c182a-2ebf-43b5-b30f-4084512e54fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[P2_TimeCategory]
+
+		annotation SummarizationSetBy = Automatic
+
+	column P3_TimeCategory
+		lineageTag: c529fd36-b3ff-4d2c-99a6-c15033e4e364
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[P3_TimeCategory]
+
+		annotation SummarizationSetBy = Automatic
+
+	column P4_TimeCategory
+		lineageTag: 40238b8e-adce-4eda-8ecd-91b53277cb40
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[P4_TimeCategory]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps de résolution'
+		lineageTag: 2305b787-a207-4ac2-a0d4-8b554f42b6f3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Temps de résolution]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		lineageTag: 49ec2982-e991-4ce4-b8bb-e52a108b342b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Index]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scope Reporting SLA'
+		lineageTag: 6542a9af-f04f-434d-952f-cb720f83ab3e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Scope Reporting SLA]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: 269eb8ac-7f47-4812-b900-656e76abb588
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		lineageTag: b8c5862c-f63c-493b-abe6-0122e0730a32
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Created Date]
+
+		variation Variation
+			isDefault
+			relationship: b4417782-eb8b-4018-b627-dbcba3069f3d
+			defaultHierarchy: LocalDateTable_d07b5cbc-e03e-46e6-8f86-088e6b2a76d9.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolution Date'
+		lineageTag: eabd8936-c43f-4563-a464-8fc9071475b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Resolution Date]
+
+		variation Variation
+			isDefault
+			relationship: f623d79f-2221-41d3-b427-0bf9826e43e5
+			defaultHierarchy: LocalDateTable_93722e11-dde2-4da1-b1a6-f414412568c0.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Groupe d''affectation'
+		lineageTag: be2e754d-745c-4785-806b-279efd2d73d0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Groupe d'affectation]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domaine
+		lineageTag: 24125ba7-fed6-4dbf-944d-0e1d8fb67577
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Domaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Summary
+		lineageTag: b43c521b-33f9-4e31-a1b4-8a0d1957c46b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Summary]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		lineageTag: c0dcdbc0-e6b3-41ee-9c71-122e540aecf1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FormattedTime
+		lineageTag: cae40e7f-26f7-4a83-a6f6-bd8878e5a163
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[FormattedTime]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Category'
+		lineageTag: 303b3975-8dd8-4cee-9144-a9201f1dd2c0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_M[Updated Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '25- TTR M -1' = calculated
+		mode: import
+		source = UNION('20-Traités Vendor_M', '21-Escaladés Vendor_M' , '23- Transférés Vendor_M')
+
+	annotation PBI_Id = b3be7939a1a34700bee5182512d804b1
+

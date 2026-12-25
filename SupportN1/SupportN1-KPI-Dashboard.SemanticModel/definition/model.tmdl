@@ -1,0 +1,194 @@
+model Model
+	defaultMode: directQuery
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	maxParallelismPerRefresh: 1
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["SampleDataPath","01-Calendrier","02-JSDAT","06-RingCentral","RingCentral(avec noms)","05-Effectifs","03-Evaluation","04-Tickets Portail","06-RingCentral Global","20-Traités Vendor","21-Escaladés Vendor","22- A tort Vendor","23- Transférés Vendor","22- A tort Vendor_M","21-Escaladés Vendor_M","20-Traités Vendor_M","23- Transférés Vendor_M","Mnth","Balance Agee JSDAT_Per day data","09-JSDAT HIST","22- A tort Vendor_M_Test","22- A tort Vendor_Test","Dim Time Stamp","20-Traités Vendor_CM","20-Traités Vendor_PM","22- A tort Vendor_CM","22- A tort Vendor_PM","21-Escaladés Vendor_PM","21-Escaladés Vendor_CM","23- Transférés Vendor_PM","23- Transférés Vendor_CM","Reouverts_PM","Reouverts_CM","TTA_PM","TTA_CM","25 - TTA (CM & PM)","Tickets Portail_CM","Tickets Portail_PM","24 - Tickets Portail (CM & PM)","26- Transférés à tort_M","26- Transférés à tort_M-1","Dim Categories","27 - Quality Indicator","28 - Gross TTR","29 - Net TTR"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_2a489a8e-d83a-4b09-84e9-a592036374b5
+ref table 01-Calendrier
+ref table Mesure
+ref table 02-JSDAT
+ref table 06-RingCentral
+ref table LocalDateTable_ce3f7035-809f-468f-96cc-c34de218d92c
+ref table 05-Effectifs
+ref table LocalDateTable_3072e0ec-ae01-428f-92de-8199a3d85804
+ref table LocalDateTable_01809cc1-0a0b-4292-9569-28da387627f9
+ref table LocalDateTable_c06d889a-a255-4d00-aad2-29a4f3f31e47
+ref table LocalDateTable_c2e0471b-f689-402c-b985-1f770396bbf3
+ref table LocalDateTable_3c448c9f-7f3c-45fc-ad35-7c3e07336373
+ref table LocalDateTable_373b20ec-678b-453b-99ca-0fe95f1a79e5
+ref table LocalDateTable_9a6d16af-8b9a-4fd0-88ea-bd665c297678
+ref table LocalDateTable_665fdc51-9a70-438c-b887-406cc2ded43d
+ref table LocalDateTable_ca7f01be-9336-4378-948d-e45a66521650
+ref table 03-Evaluation
+ref table '04-Tickets Portail'
+ref table LocalDateTable_0f9d1b91-565d-4cf0-a9ff-1ef6736faadb
+ref table LocalDateTable_3ade0755-a1d3-4093-9c45-3e1654f39647
+ref table '06-RingCentral Global'
+ref table LocalDateTable_8cd8c466-95ce-4d6e-a0ae-f081e63c2b60
+ref table '20-Traités Vendor'
+ref table '21-Escaladés Vendor'
+ref table '22- A tort Vendor'
+ref table '23- Transférés Vendor'
+ref table LocalDateTable_1e8ff122-a375-4a8b-8056-cc1c4d209af3
+ref table '21-Escaladés Vendor_M'
+ref table '22- A tort Vendor_M'
+ref table '20-Traités Vendor_M'
+ref table '23- Transférés Vendor_M'
+ref table '09-JSDAT HIST'
+ref table LocalDateTable_010c2dcf-ec8d-4031-a38c-4710af03f938
+ref table '25- TTR M -1'
+ref table '25- TTR M'
+ref table LocalDateTable_745aee56-b866-41cd-910b-cf1448628eba
+ref table 'Backlog JSDAT'
+ref table 'Backlog HIST'
+ref table LocalDateTable_4ad64635-5d95-4e0a-9571-a47033ef5514
+ref table LocalDateTable_a96e5131-aea9-478c-9d54-627f589b466c
+ref table LocalDateTable_91413f8e-d05a-4751-8896-485a0b655fba
+ref table LocalDateTable_2293922a-f51e-4227-b485-309ef136adc7
+ref table 'Backlog Final'
+ref table 'Backlog JSDAT N2'
+ref table 'Backlog HIST N2'
+ref table LocalDateTable_8abdb07e-8ff8-4320-8376-e9311148a87a
+ref table LocalDateTable_2b8c60a1-c53d-4d45-91df-bc5bcb834e01
+ref table LocalDateTable_789a7c28-5e09-47fc-b028-49f234a76b82
+ref table LocalDateTable_91463be8-bba9-4cdb-9859-fc74c8120535
+ref table LocalDateTable_f0942521-e99d-498b-870b-f2a93e2320fe
+ref table LocalDateTable_774c0b32-a6bc-4e1c-8787-dfe22823255d
+ref table LocalDateTable_fbd197a3-fd63-4ad3-ab2d-9ff48314e3b4
+ref table LocalDateTable_92d292fc-6fef-47c2-90d7-7ac6a3ed17c0
+ref table LocalDateTable_a2d64918-9ce3-4792-902e-ca04fb730154
+ref table LocalDateTable_9ffcb894-e198-4ff3-8ae8-5d616fdc1183
+ref table LocalDateTable_22681f33-b76d-4c83-9df6-dc358135a7db
+ref table LocalDateTable_d6f4e0e2-aed2-4e21-b004-0daf2ed3be71
+ref table LocalDateTable_99d896ec-cec7-4e6f-af91-f34320d259c6
+ref table LocalDateTable_5e469dd3-fde1-4915-8bfc-3baceead8d33
+ref table LocalDateTable_ea259404-d7b7-4574-8c29-f0460547c9a8
+ref table LocalDateTable_2b10b619-2e5a-4f20-af70-ea1190c66e9e
+ref table LocalDateTable_98b3d075-fd1c-4822-8e98-2c601355bb57
+ref table Mnth
+ref table 'Balance Agee JSDAT_Per day data'
+ref table LocalDateTable_9055269c-bac6-4e91-be53-983984748759
+ref table LocalDateTable_5f057ca9-be16-4b9b-8e73-17a97f861e9a
+ref table '25- TTR M -1_Test'
+ref table '22- A tort Vendor_M_Test'
+ref table '22- A tort Vendor_Test'
+ref table 'Dim Time Stamp'
+ref table LocalDateTable_2ddc59fd-0481-475f-b644-71e2d7d2240e
+ref table LocalDateTable_82b331cc-a000-49d0-a3ce-22a999e8fce7
+ref table '20-Traités Vendor_CM'
+ref table '20-Traités Vendor_PM'
+ref table LocalDateTable_73cb25c5-b983-4b05-a2cf-47f8753d7e10
+ref table LocalDateTable_b80e9f76-8527-42b1-bea1-7667b1e02bf1
+ref table 'Traites Vendor'
+ref table LocalDateTable_fafb9cdf-8df6-4c88-9f1f-4b6f62997e4b
+ref table LocalDateTable_b805a67d-174b-4194-86ff-90a3849f0e70
+ref table LocalDateTable_ed5fb355-5afa-4a2c-a550-ff5aa5e3f2eb
+ref table '22- A tort Vendor_CM'
+ref table LocalDateTable_e7701b1e-46fb-4fab-8ba5-efabe2651865
+ref table '22- A tort Vendor_PM'
+ref table LocalDateTable_e866b94d-34d5-4677-8b6a-5992003c1bdd
+ref table '21-Escaladés Vendor_PM'
+ref table '21-Escaladés Vendor_CM'
+ref table LocalDateTable_b5fcd64c-d10d-4dbf-b031-91416d6a8cf9
+ref table LocalDateTable_fcefd8ae-05e2-4a22-9c07-6dbaa0af5bd2
+ref table LocalDateTable_34dcc810-4a8a-4a53-b55d-085f08e024a2
+ref table LocalDateTable_7d34c73a-bd6e-4c20-a69d-643c3d4175d0
+ref table LocalDateTable_33b62b7b-ab79-4e3f-8f50-698af90ff330
+ref table LocalDateTable_4501f143-bd6d-453c-b5cf-afafab8106d0
+ref table 'Escalades Vendor'
+ref table LocalDateTable_93e98d64-fe32-4bfb-8b87-8356a1a0dd5b
+ref table 'A-Tort Vendor'
+ref table LocalDateTable_e61cdee0-c3ae-40c1-82da-34fa89aa3eeb
+ref table '25- TTR M_Test'
+ref table '23- Transférés Vendor_PM'
+ref table '23- Transférés Vendor_CM'
+ref table LocalDateTable_0d3e0956-2159-4cdf-9aec-c525e6f6ea4e
+ref table LocalDateTable_5885626e-3a0e-4d17-b587-bf82a3297705
+ref table LocalDateTable_590ae63a-d150-4618-b320-36c5357be54e
+ref table LocalDateTable_28f0a67e-c448-42a6-96d5-c3036e0f4c1b
+ref table 'Transferes Vendor'
+ref table LocalDateTable_793ad6cd-3dd7-4821-bdc2-e588b806ee7b
+ref table 'All Table Records'
+ref table LocalDateTable_6bd02c4d-d577-42d9-953f-91e2396d23c5
+ref table LocalDateTable_e52e7935-85e1-43d4-bce5-7f90fc8cca2d
+ref table LocalDateTable_df3bee90-6756-4ae4-9166-f5b6908e5e3d
+ref table Reouverts_PM
+ref table Reouverts_CM
+ref table LocalDateTable_37b65d40-2be5-4cfd-afd9-92015a02d208
+ref table LocalDateTable_5da41779-62bd-4a47-8c4f-071e33025ff2
+ref table Reouverts
+ref table LocalDateTable_d9578806-9340-4d04-a044-ac54e33e8f4c
+ref table '25 - TTA (CM & PM)'
+ref table '24 - Tickets Portail (CM & PM)'
+ref table '26- Transférés à tort_M'
+ref table '26- Transférés à tort_M-1'
+ref table LocalDateTable_1e1b5f79-e368-4cfb-b296-e803b7b1b690
+ref table LocalDateTable_db4cce88-620f-41a1-86e5-e94c03f1e490
+ref table 'Dim Categories'
+ref table LocalDateTable_3d17849d-b239-422d-8fa7-5af57d60fe11
+ref table LocalDateTable_4747792c-9681-40c1-9eb5-6bde606ed58a
+ref table LocalDateTable_52986094-af66-40d0-b9ff-c5e95222ba16
+ref table LocalDateTable_c394042c-aab2-4e45-b293-43f1537b4f81
+ref table LocalDateTable_7da32c14-32e5-4487-8991-754ce7bef444
+ref table LocalDateTable_1b031924-5aee-4f83-b231-8f13412fc549
+ref table LocalDateTable_b4d022ec-be2a-4da8-b76e-5ab675f89170
+ref table LocalDateTable_8e607f47-5f07-4951-a3d0-6fadda011786
+ref table LocalDateTable_66e42d82-dfbe-4009-9ae5-5d43bdfd4995
+ref table LocalDateTable_35e18a5f-9ade-4411-a582-6ded758a7736
+ref table LocalDateTable_b87bd543-f58e-4a70-934c-0766c2e0f80a
+ref table LocalDateTable_ae690e35-cd85-446c-8db7-4cf20c39127f
+ref table LocalDateTable_e6e94fa5-0de7-429a-b937-52859e47f047
+ref table LocalDateTable_304f22ae-41d4-438f-859f-1598c48e54aa
+ref table LocalDateTable_d54735ce-17d6-49e4-b011-dca222c34a93
+ref table LocalDateTable_8f47ecde-b1d5-44bd-a97f-323f6add4080
+ref table LocalDateTable_61b290eb-8605-4ab0-9121-2eaee9362cf1
+ref table LocalDateTable_f39c6310-130e-4d92-9ce1-7b96db6b4ff3
+ref table LocalDateTable_ae1bcc22-d646-4a78-a99b-cb3c6777c929
+ref table LocalDateTable_039255c8-02ac-412d-8e63-d05b47f85618
+ref table LocalDateTable_d6341ddc-662f-417f-a664-f0ef737c31d8
+ref table LocalDateTable_f321f6c8-e189-4386-a89d-eb62309f1cd5
+ref table LocalDateTable_85b3d260-7727-4c6d-b263-af2e4b119e18
+ref table LocalDateTable_466f46f0-ba5c-47fb-ad78-f8a40d3f3aa6
+ref table LocalDateTable_14c8c96b-e81c-4739-a210-b1419ac08c4a
+ref table LocalDateTable_96c33b33-1e72-4bd1-a282-7a47e8e0d1b9
+ref table LocalDateTable_6977560b-eef0-456e-a93e-1e0770f5706a
+ref table LocalDateTable_2fc3b27f-e0b9-4ed5-af9f-6214f75b10a3
+ref table LocalDateTable_eb053e95-f7ae-4eda-9621-13c410047599
+ref table LocalDateTable_5c8a387d-4482-425f-a42b-2a305a84956f
+ref table LocalDateTable_450c384a-b7af-46fa-b4c7-1f1e01af2b88
+ref table LocalDateTable_1f6ce9b5-7622-4e4c-830f-a6b2e6d91352
+ref table LocalDateTable_894c2013-c5b5-44f4-9cda-e1f386dbb548
+ref table '27 - Quality Indicator'
+ref table LocalDateTable_d07b5cbc-e03e-46e6-8f86-088e6b2a76d9
+ref table LocalDateTable_93722e11-dde2-4da1-b1a6-f414412568c0
+ref table LocalDateTable_b50a4c8b-a1de-4cdb-b4f3-bbf7f7476793
+ref table LocalDateTable_f80f93ed-5511-4526-ac26-a98555ef6143
+ref table LocalDateTable_2d94a7c6-f9b2-47b9-9721-bda2783ded8e
+ref table LocalDateTable_ed26a697-9d26-4fc5-aab3-ef0b3164d13f
+ref table LocalDateTable_68d58282-e56c-477b-908a-889164fa6167
+ref table LocalDateTable_d521ce14-044e-4152-9b37-af54235a616b
+ref table LocalDateTable_9012fff7-2dbc-4b7e-8b26-9aab5a699993
+ref table LocalDateTable_0ac71a43-fc57-4a13-ab6b-737ef7997ac8
+ref table LocalDateTable_143bc05c-fbbb-45b9-99c1-edbf69160e97
+ref table LocalDateTable_df70e33f-23ed-4c9d-8622-2205a0817c91
+ref table LocalDateTable_08f34255-245a-4a26-a9a8-db967b22c575
+ref table LocalDateTable_1ac3fb82-7479-48fa-a0b8-252ad15bae3d
+ref table LocalDateTable_4d57d1f9-5cd9-4312-bbfc-c5562f4da04b
+ref table '28 - Gross TTR'
+ref table LocalDateTable_6352d6ca-a56e-4e0e-a179-b2bf3790bc43
+ref table '29 - Net TTR'
+ref table LocalDateTable_3039b3f4-eab0-4cd9-a202-b9eb8f412f87
+
+ref cultureInfo fr-FR
+

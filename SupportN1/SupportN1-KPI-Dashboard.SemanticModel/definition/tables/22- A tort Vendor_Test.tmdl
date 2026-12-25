@@ -1,0 +1,288 @@
+table '22- A tort Vendor_Test'
+	lineageTag: c707da9d-dc3f-4711-9f51-f58985bf0052
+
+	column 'issues.key'
+		dataType: string
+		lineageTag: a989e955-7318-49e5-a3d7-9ad01b0a822a
+		summarizeBy: none
+		sourceColumn: issues.key
+
+		annotation SummarizationSetBy = Automatic
+
+	column TTR_Total
+		dataType: double
+		lineageTag: f3339e18-f02b-4a4e-a278-e0a64227ab79
+		summarizeBy: sum
+		sourceColumn: TTR_Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Mapping = "22- A tort Vendor"
+		lineageTag: e3a27845-bdaa-415d-a233-0c854aa0b79c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Priority' = IF(ISBLANK(RELATED('02-JSDAT'[Updated priority])),"P3",RELATED('02-JSDAT'[Updated priority]))
+		lineageTag: 13cb1c25-7d08-4cc4-8e5e-82c7dda827c8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TTR Rounded' = ROUNDUP('22- A tort Vendor_Test'[TTR_Total],0)
+		lineageTag: b1424172-eaf9-4919-9865-006bbb747934
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column P1_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Hours = INT(TotalMinutes / 60)
+			VAR Minutes = MOD(TotalMinutes, 60)
+			VAR FifteenMinuteIntervals = FLOOR((TotalMinutes - 1) / 15, 1)
+			VAR StartHour = INT(FifteenMinuteIntervals / 4)
+			VAR EndHour = INT((FifteenMinuteIntervals + 1) / 4)
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 60,
+			        "<=1h",
+			        IF(
+			             TotalMinutes <= 7200,
+			            ">" & StartHour & "h" & 
+			            IF((FifteenMinuteIntervals / 4 - StartHour) * 60 = 0, "", " " & (FifteenMinuteIntervals / 4 - StartHour) * 60 & "m") & 
+			            " et <=" & 
+			            EndHour & "h" & 
+			            IF(((FifteenMinuteIntervals + 1) / 4 - EndHour) * 60 = 0, "", " " & ((FifteenMinuteIntervals + 1) / 4 - EndHour) * 60 & "m"),
+			            ">120h"
+			        )
+			    )
+			
+			```
+		lineageTag: 8ad7f96c-a2ec-4d22-b466-232aef5235c5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = INT((TotalMinutes - 691) / 120)
+			VAR StartHour = 11 + 2 * Interval
+			VAR EndHour = 13 + 2 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 690,
+			        "<=11h 30m",
+			        IF(
+			            TotalMinutes <= 12690,
+			            ">" & StartHour & "h 30m et <=" & EndHour & "h 30m",
+			            ">211h 30m"
+			        )
+			    )
+			
+			```
+		lineageTag: 1fc69801-985d-4d25-968d-bdfac4521421
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P3_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = FLOOR((TotalMinutes - 1381) / 180, 1)
+			VAR StartHour = 23 + 3 * Interval
+			VAR EndHour = 26 + 3 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 1380,
+			        "<=23h",
+			        IF(
+			            TotalMinutes > 17940,
+			            ">299h",
+			            ">" & StartHour & "h et <=" & EndHour & "h"
+			        )
+			    )
+			
+			```
+		lineageTag: c59e27db-8249-4dc8-ae5d-58eb2b5ee874
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P4_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = FLOOR((TotalMinutes - 3451) / 240, 1)
+			VAR StartHour = 57 + 4 * Interval
+			VAR EndHour = 61 + 4 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 3450,
+			        "<=57h 30m",
+			        IF(
+			            TotalMinutes > 25260,
+			            ">421h 30m",
+			            ">" & StartHour & "h 30m et <=" & EndHour & "h 30m"
+			        )
+			    )
+			
+			```
+		lineageTag: 0010efe3-b57f-45fd-8a0f-5d30b568f529
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps de résolution' =
+			
+			
+			IF('22- A tort Vendor_Test'[Updated priority] = "P1" , '22- A tort Vendor_Test'[P1_TimeCategory],
+			IF('22- A tort Vendor_Test'[Updated priority] = "P2" , '22- A tort Vendor_Test'[P2_TimeCategory],
+			IF('22- A tort Vendor_Test'[Updated priority] = "P3" , '22- A tort Vendor_Test'[P3_TimeCategory],
+			IF('22- A tort Vendor_Test'[Updated priority] = "P4" , '22- A tort Vendor_Test'[P4_TimeCategory]))))
+		lineageTag: ecd09e35-8d8a-4dcb-ac4e-746e1cbbd451
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index =
+			
+			LOOKUPVALUE(
+			    'Dim Time Stamp'[Index],    -- Column to return (similar to VLOOKUP result)
+			    'Dim Time Stamp'[Time stamp],       -- The column to match on in Table2
+			    '22- A tort Vendor_Test'[Temps de résolution]       -- The matching value in Table1
+			)
+		formatString: 0
+		lineageTag: 1aa126e9-9f4a-4824-88c1-429beadbce81
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scope Reporting SLA'
+		dataType: string
+		lineageTag: 3b1c97ad-b428-449b-8ade-dc2250c2db2e
+		summarizeBy: none
+		sourceColumn: Scope Reporting SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 178d2b40-01a1-41c8-93ba-0fe76636c400
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e2ed6e60-af05-43c3-ba89-e3e712180ccf
+		summarizeBy: none
+		sourceColumn: Created Date
+
+		variation Variation
+			isDefault
+			relationship: a9989dc2-cf1d-4900-b814-d59578f4b596
+			defaultHierarchy: LocalDateTable_d54735ce-17d6-49e4-b011-dca222c34a93.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Resolution Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6764cc20-6ce8-43a4-9fc6-44c15f68859f
+		summarizeBy: none
+		sourceColumn: Resolution Date
+
+		variation Variation
+			isDefault
+			relationship: 6a855ed8-1b65-407d-9ed4-c5768f1efbf6
+			defaultHierarchy: LocalDateTable_8f47ecde-b1d5-44bd-a97f-323f6add4080.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Groupe d''affectation'
+		dataType: string
+		lineageTag: b5473fd1-f059-4061-8bf3-1ff9f4df321d
+		summarizeBy: none
+		sourceColumn: Groupe d'affectation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domaine
+		dataType: string
+		lineageTag: 0f3462d8-b234-4677-9529-493be5ee4ca7
+		summarizeBy: none
+		sourceColumn: Domaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 66fa445a-0d29-4a67-9394-6ead0e09a22e
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Summary
+		dataType: string
+		lineageTag: cdb66201-25db-47f4-ac1d-4970b54f09d1
+		summarizeBy: none
+		sourceColumn: Summary
+
+		annotation SummarizationSetBy = Automatic
+
+	column FormattedTime =
+			
+			VAR TotalMinutes = '22- A tort Vendor_Test'[TTR Rounded]
+			VAR Hours = INT(TotalMinutes / 60)
+			VAR Minutes = MOD(TotalMinutes, 60)
+			RETURN FORMAT(TIME(Hours, Minutes, 0), "h\h m\m")
+		lineageTag: b6d2030f-1920-4904-87b6-44d8a3a558f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Category' =
+			
+			IF('22- A tort Vendor_Test'[Category] = "Assistance","Assistance",
+			IF('22- A tort Vendor_Test'[Category] = "Hors Scope","Hors Scope",
+			IF('22- A tort Vendor_Test'[Category] = "Anomalie","Anomalie",
+			IF('22- A tort Vendor_Test'[Category] = "N/A","N/A",
+			IF('22- A tort Vendor_Test'[Category] = "evolution","evolution",
+			IF('22- A tort Vendor_Test'[Category] = "Transaction","Transaction",
+			IF('22- A tort Vendor_Test'[Category] = "Incident de production","Incident de production","Autres")))))))
+		lineageTag: e93b8a0c-b6b0-47eb-bc84-fdbacd48db2d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '22- A tort Vendor_Test' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "atort_test_cm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"issues.key", "TTR_Total", "Scope Reporting SLA", "Category", "Created Date", "Resolution Date", "Groupe d'affectation", "Domaine", "Status", "Summary"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"issues.key", type text}, {"TTR_Total", type number}, {"Scope Reporting SLA", type text}, {"Category", type text}, {"Created Date", type date}, {"Resolution Date", type date}, {"Groupe d'affectation", type text}, {"Domaine", type text}, {"Status", type text}, {"Summary", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

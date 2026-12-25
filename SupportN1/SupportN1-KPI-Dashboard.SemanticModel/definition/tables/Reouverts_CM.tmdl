@@ -1,0 +1,70 @@
+table Reouverts_CM
+	lineageTag: 52e07892-2bb6-4644-84b2-772f3a293570
+
+	column key
+		dataType: string
+		lineageTag: 74be9f4e-4dc5-4926-856d-bc26470a911e
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date =
+			
+			VAR CurrentDate = TODAY()
+			RETURN
+			    DATE(YEAR(CurrentDate), MONTH(CurrentDate), 1)
+		formatString: Short Date
+		lineageTag: 939bc7ca-cb66-4cb6-8c7c-967c8e4b545b
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 605ac5f8-b35e-483f-b8c0-406c3ceae17d
+			defaultHierarchy: LocalDateTable_37b65d40-2be5-4cfd-afd9-92015a02d208.'Hiérarchie de dates'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Scope Reporting SLA'
+		dataType: string
+		lineageTag: 468513fe-eb48-4816-ad93-745516d87644
+		summarizeBy: none
+		sourceColumn: Scope Reporting SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 120385e2-f750-41c0-a37e-4d5f17170c37
+		summarizeBy: none
+		sourceColumn: Date_
+
+		variation Variation
+			isDefault
+			relationship: 447effc0-2a40-4e7e-bbb1-56926b333190
+			defaultHierarchy: LocalDateTable_db4cce88-620f-41a1-86e5-e94c03f1e490.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Reouverts_CM = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "reouverts_cm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "Scope Reporting SLA", "Date_"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"Scope Reporting SLA", type text}, {"Date_", type date}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

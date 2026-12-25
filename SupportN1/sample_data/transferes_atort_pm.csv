@@ -1,0 +1,6 @@
+﻿"issues.key","TTR_Total","Scope Reporting SLA","Category","Created Date","Resolution Date","Groupe d'affectation","Domaine","Status","Summary"
+"DEMO-000334","1127.0","Non","Incident de production","2026-11-04","2026-11-05","DEMO-SUPPORT-N1","Commercial","Traitement N1","Réinitialisation droits utilisateur"
+"DEMO-000335","1180.0","Oui","Transaction","2026-11-18","2026-11-19","DEMO-SUPPORT-N1","Finance","Traitement N1","Demande extraction reporting mensuel"
+"DEMO-000336","906.0","Oui","Hors Scope","2026-11-15","2026-11-16","DEMO-SUPPORT-N1","IT Ops","Traitement N1","Anomalie validation commande client"
+"DEMO-000337","454.0","Oui","Assistance","2026-11-20","2026-11-21","DEMO-SUPPORT-N1","Master Data","Traitement N1","Anomalie validation commande client"
+"DEMO-000338","1047.0","Oui","Transaction","2026-11-13","2026-11-14","DEMO-SUPPORT-N1","IT Ops","Traitement N1","Anomalie validation commande client"

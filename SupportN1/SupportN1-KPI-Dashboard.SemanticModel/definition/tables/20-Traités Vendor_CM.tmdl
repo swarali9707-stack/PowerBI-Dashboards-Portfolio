@@ -1,0 +1,126 @@
+table '20-Traités Vendor_CM'
+	lineageTag: d455942b-b428-4e30-816d-a3ec15569128
+
+	column 'issues.key'
+		dataType: string
+		lineageTag: 27710446-aa32-40b5-98cb-fb2413a4e56b
+		summarizeBy: none
+		sourceColumn: issues.key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_ = RELATED('02-JSDAT'[Date de création])
+		formatString: Short Date
+		lineageTag: db98f927-5737-4bd2-923a-a816640ba026
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 6593dcf8-8389-49bf-9350-03f9e5f14e7a
+			defaultHierarchy: LocalDateTable_73cb25c5-b983-4b05-a2cf-47f8753d7e10.'Hiérarchie de dates'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date = ```
+			
+			VAR CurrentDate = TODAY()
+			RETURN
+			    DATE(YEAR(CurrentDate), MONTH(CurrentDate), 1)
+			
+			```
+		formatString: Short Date
+		lineageTag: 5e879161-61f1-4e1c-815c-1722046e174f
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: d42dd486-335c-47f3-97f5-399338d2ec1c
+			defaultHierarchy: LocalDateTable_b805a67d-174b-4194-86ff-90a3849f0e70.'Hiérarchie de dates'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Scope Reporting SLA'
+		dataType: string
+		lineageTag: e40baf8d-1987-4780-be05-a2fc7c00ff4d
+		summarizeBy: none
+		sourceColumn: Scope Reporting SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 06e350c3-5db2-4d5e-8eff-1c99e9b5fd58
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 505824dc-42d1-4f7f-9aa5-e22788b6d0ff
+		summarizeBy: none
+		sourceColumn: Created Date
+
+		variation Variation
+			isDefault
+			relationship: 87079627-b975-4d99-adb9-d347532611ca
+			defaultHierarchy: LocalDateTable_61b290eb-8605-4ab0-9121-2eaee9362cf1.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Resolution Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1095d8fc-83b0-4631-8c49-554134394f76
+		summarizeBy: none
+		sourceColumn: Resolution Date
+
+		variation Variation
+			isDefault
+			relationship: 415aac59-a5f5-4e91-b52f-c302eee08f8d
+			defaultHierarchy: LocalDateTable_f39c6310-130e-4d92-9ce1-7b96db6b4ff3.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Updated Category' =
+			
+			IF('20-Traités Vendor_CM'[Category] = "Assistance","Assistance",
+			IF('20-Traités Vendor_CM'[Category] = "Hors Scope","Hors Scope",
+			IF('20-Traités Vendor_CM'[Category] = "Anomalie","Anomalie",
+			IF('20-Traités Vendor_CM'[Category] = "N/A","N/A",
+			IF('20-Traités Vendor_CM'[Category] = "evolution","evolution",
+			IF('20-Traités Vendor_CM'[Category] = "Transaction","Transaction",
+			IF('20-Traités Vendor_CM'[Category] = "Incident de production","Incident de production","Autres")))))))
+		lineageTag: 26f7523b-ac90-4e6b-a666-cc7ea9762439
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '20-Traités Vendor_CM' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "traites_cm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"issues.key", "Scope Reporting SLA", "Category", "Created Date", "Resolution Date"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"issues.key", type text}, {"Scope Reporting SLA", type text}, {"Category", type text}, {"Created Date", type date}, {"Resolution Date", type date}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

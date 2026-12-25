@@ -1,0 +1,26 @@
+# Power BI Project (PBIP) local state & caches
+**/.pbi/
+*.abf
+
+# Power BI binaries (keep source-controlled PBIP files instead)
+*.pbix
+*.pbit
+
+# Raw data files (only allow synthetic portfolio datasets inside sample_data/)
+*.xlsx
+*.xls
+*.csv
+!**/sample_data/*.csv
+
+# Secrets & environment overrides
+.env
+*.secret
+*.pem
+*.key
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

@@ -1,0 +1,5 @@
+﻿"issues.key","TTR_Total","Scope Reporting SLA","Category","Created Date","Resolution Date","Groupe d'affectation","Domaine","Status","Summary"
+"DEMO-000511","1188.0","Oui","N/A","2026-12-14","2026-12-15","DEMO-SUPPORT-N1","IT Ops","Traitement N1","Rejet écriture comptable batch nuit"
+"DEMO-000512","1401.0","Oui","evolution","2026-12-03","2026-12-04","DEMO-SUPPORT-N1","Master Data","Traitement N1","Erreur interface stock entrepôt"
+"DEMO-000513","2009.0","Oui","Hors Scope","2026-12-25","2026-12-25","DEMO-SUPPORT-N1","Master Data","Traitement N1","Réinitialisation droits utilisateur"
+"DEMO-000514","982.0","Oui","Incident de production","2026-12-17","2026-12-18","DEMO-SUPPORT-N1","Supply Chain","Traitement N1","Blocage impression bon de livraison"

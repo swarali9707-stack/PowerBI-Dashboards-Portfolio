@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "77c2a5baa0c9aa2aacd4",
+  "position": {
+    "x": 13.308687615526802,
+    "y": 71.866913123844739,
+    "z": 5000,
+    "height": 636.15526802218108,
+    "width": 1253.6783733826248,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Mois",
+    "groupMode": "ScaleMode"
+  }
+}

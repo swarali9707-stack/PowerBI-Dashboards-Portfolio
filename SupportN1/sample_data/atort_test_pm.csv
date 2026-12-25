@@ -1,0 +1,7 @@
+﻿"issues.key","TTR_Total","Scope Reporting SLA","Category","Created Date","Resolution Date","Groupe d'affectation","Domaine","Status","Summary"
+"DEMO-000296","1145.0","Oui","evolution","2026-11-05","2026-11-06","DEMO-SUPPORT-N1","Commercial","Traitement N1","Temps réponse élevé écran recherche"
+"DEMO-000297","162.0","Oui","Incident de production","2026-11-08","2026-11-08","DEMO-SUPPORT-N2","Commercial","Traitement N1","Demande extraction reporting mensuel"
+"DEMO-000298","1878.0","Oui","Incident de production","2026-11-07","2026-11-08","DEMO-SUPPORT-N1","Master Data","Traitement N1","Blocage impression bon de livraison"
+"DEMO-000299","93.0","Oui","Autres","2026-11-08","2026-11-08","DEMO-SUPPORT-N1","Commercial","Traitement N1","Erreur interface stock entrepôt"
+"DEMO-000300","2111.0","Non","Anomalie","2026-11-11","2026-11-13","DEMO-SUPPORT-N1","Supply Chain","Traitement N1","Incohérence tarif article catalogue"
+"DEMO-000301","1769.0","Oui","N/A","2026-11-12","2026-11-13","DEMO-SUPPORT-N1","IT Ops","Traitement N1","Erreur interface stock entrepôt"

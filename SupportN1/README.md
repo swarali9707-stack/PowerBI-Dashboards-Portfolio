@@ -1,0 +1,87 @@
+# Support N1 — Operational KPI & SLA Analytics Dashboard (Power BI PBIP)
+
+An end-to-end **IT Support Level 1 (N1) Operational & SLA Performance Dashboard** built with **Power BI Project (PBIP)**, **TMDL** (Tabular Model Definition Language), **DAX**, and **Power Query (M)**.
+
+> **Privacy & Synthetic Data Notice**
+> This repository contains **100% synthetic/anonymized demo data** (`sample_data/`) and placeholder identifiers (`Vendor`, `DEMO-000001`, `AG000001`, `Agent 01`). All internal endpoints, corporate logos, employee identifiers, and live workspace bindings have been removed.
+
+---
+
+## Dashboard Preview
+
+> *Add anonymized screenshots exported from Power BI Desktop after refreshing `sample_data/`.*
+
+| KPI Executive Home | Backlog & Aging Analysis | Gross & Net TTR |
+| :---: | :---: | :---: |
+| `<!-- ![KPI Home](./docs/screenshots/01-kpi-home.png) -->` | `<!-- ![Backlog](./docs/screenshots/02-backlog.png) -->` | `<!-- ![TTR](./docs/screenshots/03-ttr.png) -->` |
+
+| Call Center & Answer Rate | Ticket Escalations & Reopens | Monthly SLA Variance |
+| :---: | :---: | :---: |
+| `<!-- ![Call Center](./docs/screenshots/04-calls.png) -->` | `<!-- ![Escalations](./docs/screenshots/05-escalations.png) -->` | `<!-- ![SLA](./docs/screenshots/06-sla.png) -->` |
+
+---
+
+## Key Capabilities & Report Pages (21 Pages, 32 Bookmarks)
+
+- **Executive KPI Home (`KPI-HomePage`)** — Consolidated view of N1 SLA KPIs (KPI-1 through KPI-9), targets, and variance indicators.
+- **SLA Performance (`KPI-SLA_M & M-1`, `KPI SLA - Données brutes`)** — Current month vs. previous month comparisons with bookmark-driven matrix views.
+- **Backlog & Aging (`Backlog`, `Balance agée jSDAT`)** — Open ticket distribution by aging bucket, assignment group, and agent.
+- **Resolution Time (`Gross & Net TTR`, `Temps de Résolution /Thème`, `/Catégorie & Sous-Categorie`)** — Priority-based resolution time bands (`P1`–`P4`) and cumulative distributions.
+- **Telephony Analytics (`Taux de décroché`, `NB d'appels par TDH`, `Durée d'appels`, `Durée moyenne et max d'attente`)** — Answer rate, half-hour arrival curves, average/max wait times, and handling duration tracking.
+- **Quality & Reopens (`Evaluation`, `Tickets Réouvert`, `Tickets escaladés à tort`)** — Ticket quality scores (Completeness, Handling, Response Time), reopen rates, and mis-escalation tracking.
+- **Self-Service Extracts (`Excel Extraction`, `Excel Extraction-Current Month`)** — Dedicated hidden export pages for operational drill-through.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Synthetic CSV Data\n(SupportN1/sample_data/)"] --> B["Power Query M\n(SampleDataPath parameter)"]
+    B --> C["Semantic Model (TMDL)\nStar Schema + 119 Date Tables\nDAX Measures & KPI Logic"]
+    C --> D["Power BI Report (PBIR)\n21 Pages · 32 Bookmarks\nCustom Visuals (Deneb, Sparklines, etc.)"]
+```
+
+### Repository Structure
+
+```text
+SupportN1/
+├── SupportN1-KPI-Dashboard.pbip              # Power BI Project entry point
+├── SupportN1-KPI-Dashboard.Report/           # PBIR report definition (21 pages, 32 bookmarks, StaticResources)
+├── SupportN1-KPI-Dashboard.SemanticModel/    # TMDL semantic model (tables, relationships, expressions, DAX)
+├── sample_data/                              # 28 synthetic CSV files (854 KB) for local refresh & testing
+└── README.md
+```
+
+---
+
+## Technical Highlights
+
+- **PBIP + Git-Ready Structure:** Source-controlled report JSONs and TMDL definitions with `.pbi/` caches and `localSettings.json` excluded via `.gitignore`.
+- **Parameterized Data Ingestion:** Centralized `SampleDataPath` Power Query parameter in `expressions.tmdl` — swap one path to point to a new folder or adapt to REST API / SharePoint / SQL sources.
+- **DAX Modeling:**
+  - Role-playing calendar relationships via `USERELATIONSHIP` (created date, resolution date, history date).
+  - Priority-aware TTR bucketing (`P1`–`P4` calculated bands).
+  - Rolling period comparisons (`M` vs `M-1`), cumulative distributions, and SLA threshold variance calculations.
+- **Interactive UX:** 32 bookmarks powering period toggles (`M` / `M-1`, `Week` / `Month`), drill views, and extract switchers.
+
+---
+
+## How to Open & Refresh Locally
+
+1. Clone this repository.
+2. Open `SupportN1/SupportN1-KPI-Dashboard.pbip` in **Power BI Desktop** (latest version with PBIP/TMDL support enabled).
+3. If your clone path differs from `C:\PBI-GitHub\PowerBI-Portfolio\SupportN1\sample_data\`:
+   - Go to **Home → Transform data → Edit parameters**.
+   - Update `SampleDataPath` to your local `.../SupportN1/sample_data/` folder path (include the trailing backslash `\`).
+4. Click **Refresh** to load the 28 synthetic CSV datasets and populate all visuals.
+
+### Adapting This Template to a New Organization
+Because the full layout, relationships, bookmarks, and DAX patterns are preserved in PBIP/TMDL format, you can reuse this dashboard with your own ticketing/telephony sources by replacing the Power Query M partition steps in `SemanticModel/definition/tables/*.tmdl` (or `expressions.tmdl`) and mapping your column names to the existing schema.
+
+---
+
+## Requirements
+
+- **Power BI Desktop** (PBIP / Enhanced Report Format `PBIR` & `TMDL` preview/GA)
+- Custom visuals from AppSource (loaded automatically when online): `advanceCard`, `APMatrixCloud`, `CalendarVisual`, `Deneb`, `lineStackedColumnMatrix`, `payPalKPIDonutChart`, `RadarChart`, `simpleImage`, `sparklines`.

@@ -1,0 +1,54 @@
+table 05-Effectifs
+	lineageTag: c0a08c26-295a-41c7-92df-1272863aff37
+
+	column SGID
+		dataType: string
+		lineageTag: f26a19f5-47d1-4329-aa4e-a1341c1b3c5e
+		summarizeBy: none
+		sourceColumn: SGID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM
+		dataType: string
+		lineageTag: 216e1df4-af18-4c8d-8f2a-da785bf8d5b4
+		summarizeBy: none
+		sourceColumn: NOM
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FONCTION
+		dataType: string
+		lineageTag: c51bd69a-96f5-4a7a-b77d-a32b3588a217
+		summarizeBy: none
+		sourceColumn: FONCTION
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Societie = "Demo Corp"
+		lineageTag: 0cbc2cfe-79f2-4d3c-ae69-bf9b76220e6f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 05-Effectifs-7430d304-7302-49e4-bd23-fd1955ded42d = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "effectifs.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"SGID", "NOM", "FONCTION"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"SGID", type text}, {"NOM", type text}, {"FONCTION", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

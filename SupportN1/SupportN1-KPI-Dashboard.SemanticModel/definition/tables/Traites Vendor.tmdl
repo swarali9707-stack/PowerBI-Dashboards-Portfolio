@@ -1,0 +1,97 @@
+table 'Traites Vendor'
+	lineageTag: 5ed81e84-48cc-40a8-b7d5-e4cf83cbd5ef
+
+	measure Count = COUNT('Traites Vendor'[issues.key])
+		formatString: 0
+		lineageTag: 65656686-85fc-4ce8-914d-95591521be01
+
+	measure 'Count_KPI 8' = CALCULATE(COUNT('Traites Vendor'[issues.key]),FILTER('Traites Vendor','Traites Vendor'[Scope Reporting SLA]="Oui"))
+		formatString: 0
+		lineageTag: 151b906a-09b9-4528-9663-02628626dd3d
+
+	column 'issues.key'
+		lineageTag: 4f04c9cf-6ef5-4483-9554-a0d0f559b893
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_CM[issues.key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_
+		formatString: General Date
+		lineageTag: bc706937-b527-4da8-9dc2-8b4d7fe57ff4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_CM[Date_]
+
+		variation Variation
+			isDefault
+			relationship: 38d722f8-4ede-45fa-9130-46905938476c
+			defaultHierarchy: LocalDateTable_ed5fb355-5afa-4a2c-a550-ff5aa5e3f2eb.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		lineageTag: 499a7701-af80-4356-8b54-e4a36efd0dba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_CM[Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scope Reporting SLA'
+		lineageTag: 9e3f11c4-37b9-489c-9198-3a011b043061
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_CM[Scope Reporting SLA]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: ef0fd186-272d-43fc-983b-9f93f4a123bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_CM[Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		lineageTag: dcdd9fae-06e0-4cf0-9846-221fd107f844
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_CM[Created Date]
+
+		variation Variation
+			isDefault
+			relationship: afa9def5-8bc1-41c2-b1df-be7f9edbb36f
+			defaultHierarchy: LocalDateTable_ed26a697-9d26-4fc5-aab3-ef0b3164d13f.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolution Date'
+		lineageTag: 950367c1-a3d8-4021-938f-0858d330ee07
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_CM[Resolution Date]
+
+		variation Variation
+			isDefault
+			relationship: cfe39939-86e1-492e-bfe1-bfe584eb070d
+			defaultHierarchy: LocalDateTable_68d58282-e56c-477b-908a-889164fa6167.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Category'
+		lineageTag: 1771b070-063f-4536-a7ff-e523ee650200
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 20-Traités Vendor_CM[Updated Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Traites Vendor' = calculated
+		mode: import
+		source = UNION('20-Traités Vendor_CM','20-Traités Vendor_PM')
+
+	annotation PBI_Id = f1dd2499eaee4b77832326c6e368e59a
+

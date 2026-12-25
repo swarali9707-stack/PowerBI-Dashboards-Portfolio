@@ -1,0 +1,257 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY22SU09",
+      "reportVersionAtImport": {
+        "visual": "1.8.73",
+        "report": "2.0.73",
+        "page": "1.3.73"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "advanceCardE03760C5AB684758B56AA29F9E6C257B",
+    "APMatrixCloud4B291F0FACAE43E38940A86C88AEC5CD",
+    "CalendarVisualA45056645E4E428B9D26EF971839A6B5",
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "lineStackedColumnMatrixADACEA3309644A92B1A6D50A68C81088",
+    "payPalKPIDonutChart55A431AB15A540ED924ACD72ED8D259F",
+    "RadarChart1446119667547",
+    "simpleImageEBC4593F96F1425FB3D84C5BF02B5075",
+    "sparklines50DB3783432B40A69C0B91926CE74CD9"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY22SU09",
+          "path": "BaseThemes/CY22SU09.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "10th_Page8420980409350589.jpg",
+          "path": "10th_Page8420980409350589.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "11th_page8592232509629172.jpg",
+          "path": "11th_page8592232509629172.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "12th_Page7821798948137524.jpg",
+          "path": "12th_Page7821798948137524.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "14th_Page37650587910017985.jpg",
+          "path": "14th_Page37650587910017985.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "15th_Page0020578894390255176.jpg",
+          "path": "15th_Page0020578894390255176.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "15th_Page8233996649699604.jpg",
+          "path": "15th_Page8233996649699604.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "15th_Page8689884348631278.jpg",
+          "path": "15th_Page8689884348631278.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "15th_Page8702599865245.jpg",
+          "path": "15th_Page8702599865245.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "1st_Page_BG7634506759706319.jpg",
+          "path": "1st_Page_BG7634506759706319.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "2nd_Page13443141570565897.jpg",
+          "path": "2nd_Page13443141570565897.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "3rd_Page46728772819908193.jpg",
+          "path": "3rd_Page46728772819908193.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "5th_Page6367796593534083.jpg",
+          "path": "5th_Page6367796593534083.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "6th_Page01795739047576328.jpg",
+          "path": "6th_Page01795739047576328.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "7th_Page5496402619223784.jpg",
+          "path": "7th_Page5496402619223784.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "8th_Page8078785646817961.jpg",
+          "path": "8th_Page8078785646817961.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "92298-middle-removebg-preview711103657244117.png",
+          "path": "92298-middle-removebg-preview711103657244117.png",
+          "type": "Image"
+        },
+        {
+          "name": "9th_page24286715114444513.jpg",
+          "path": "9th_page24286715114444513.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "9th_page6627491734633457.jpg",
+          "path": "9th_page6627491734633457.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "calender_119708005599619981286061.png",
+          "path": "calender_119708005599619981286061.png",
+          "type": "Image"
+        },
+        {
+          "name": "icons8-_toile-484718177691959411.png",
+          "path": "icons8-_toile-484718177691959411.png",
+          "type": "Image"
+        },
+        {
+          "name": "icons8-retour-487108141851745713.png",
+          "path": "icons8-retour-487108141851745713.png",
+          "type": "Image"
+        },
+        {
+          "name": "Last_Page910645611701622.jpg",
+          "path": "Last_Page910645611701622.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Demo_Logo.png",
+          "path": "Demo_Logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "M-1Page21658041540598505.png",
+          "path": "M-1Page21658041540598505.png",
+          "type": "Image"
+        },
+        {
+          "name": "M-1Page979933952067297.png",
+          "path": "M-1Page979933952067297.png",
+          "type": "Image"
+        },
+        {
+          "name": "next_745627144269858040486776.png",
+          "path": "next_745627144269858040486776.png",
+          "type": "Image"
+        },
+        {
+          "name": "process13219272391456438.gif",
+          "path": "process13219272391456438.gif",
+          "type": "Image"
+        },
+        {
+          "name": "progress7767376145179083.gif",
+          "path": "progress7767376145179083.gif",
+          "type": "Image"
+        },
+        {
+          "name": "route4529886168847521.gif",
+          "path": "route4529886168847521.gif",
+          "type": "Image"
+        },
+        {
+          "name": "sn15261854012397452.png",
+          "path": "sn15261854012397452.png",
+          "type": "Image"
+        },
+        {
+          "name": "transfer1548645031187268.gif",
+          "path": "transfer1548645031187268.gif",
+          "type": "Image"
+        },
+        {
+          "name": "turn-left_54697248198346221540667.png",
+          "path": "turn-left_54697248198346221540667.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": false,
+    "queryLimitOption": "None",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}

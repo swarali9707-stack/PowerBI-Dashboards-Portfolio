@@ -1,0 +1,285 @@
+table '21-Escaladés Vendor_M'
+	lineageTag: ae0e8e55-11db-46a2-8e5b-17b6f257c5dc
+
+	column 'issues.key'
+		dataType: string
+		lineageTag: 4baf77ae-4307-43c1-b7f3-069664879d89
+		summarizeBy: none
+		sourceColumn: issues.key
+
+		annotation SummarizationSetBy = Automatic
+
+	column TTR_Total
+		dataType: double
+		lineageTag: a0631f00-3654-480b-b23a-84934edb8a9c
+		summarizeBy: sum
+		sourceColumn: TTR_Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Mapping = "21-Escaladés Vendor_M"
+		lineageTag: 02e9d31f-c54f-458e-8a7d-032b6305a15b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Priority' = IF(ISBLANK(RELATED('02-JSDAT'[Updated priority])),"P3",RELATED('02-JSDAT'[Updated priority]))
+		lineageTag: 2494ef57-469b-492a-ad1f-8e0616226cd7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TTR Rounded' = ROUNDUP('21-Escaladés Vendor_M'[TTR_Total],0)
+		lineageTag: 58c2620b-e834-4a04-a233-4e73ce8766b4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column P1_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Hours = INT(TotalMinutes / 60)
+			VAR Minutes = MOD(TotalMinutes, 60)
+			VAR FifteenMinuteIntervals = FLOOR((TotalMinutes - 1) / 15, 1)
+			VAR StartHour = INT(FifteenMinuteIntervals / 4)
+			VAR EndHour = INT((FifteenMinuteIntervals + 1) / 4)
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 60,
+			        "<=1h",
+			        IF(
+			             TotalMinutes <= 7200,
+			            ">" & StartHour & "h" & 
+			            IF((FifteenMinuteIntervals / 4 - StartHour) * 60 = 0, "", " " & (FifteenMinuteIntervals / 4 - StartHour) * 60 & "m") & 
+			            " et <=" & 
+			            EndHour & "h" & 
+			            IF(((FifteenMinuteIntervals + 1) / 4 - EndHour) * 60 = 0, "", " " & ((FifteenMinuteIntervals + 1) / 4 - EndHour) * 60 & "m"),
+			            ">120h"
+			        )
+			    )
+			
+			```
+		lineageTag: 8da9d79b-1f70-457b-b55c-4a2d6891841b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = INT((TotalMinutes - 691) / 120)
+			VAR StartHour = 11 + 2 * Interval
+			VAR EndHour = 13 + 2 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 690,
+			        "<=11h 30m",
+			        IF(
+			            TotalMinutes <= 12690,
+			            ">" & StartHour & "h 30m et <=" & EndHour & "h 30m",
+			            ">211h 30m"
+			        )
+			    )
+			
+			```
+		lineageTag: 28a7aa04-6449-497f-bf7f-a0922ca3b955
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P3_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = FLOOR((TotalMinutes - 1381) / 180, 1)
+			VAR StartHour = 23 + 3 * Interval
+			VAR EndHour = 26 + 3 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 1380,
+			        "<=23h",
+			        IF(
+			            TotalMinutes > 17940,
+			            ">299h",
+			            ">" & StartHour & "h et <=" & EndHour & "h"
+			        )
+			    )
+			
+			```
+		lineageTag: bea702f9-eca1-49bc-a6c5-556cb99914eb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P4_TimeCategory = ```
+			
+			VAR TotalMinutes = [TTR Rounded]  -- Replace with your actual column name
+			VAR Interval = FLOOR((TotalMinutes - 3451) / 240, 1)
+			VAR StartHour = 57 + 4 * Interval
+			VAR EndHour = 61 + 4 * Interval
+			
+			RETURN 
+			    IF(
+			        TotalMinutes <= 3450,
+			        "<=57h 30m",
+			        IF(
+			            TotalMinutes > 25260,
+			            ">421h 30m",
+			            ">" & StartHour & "h 30m et <=" & EndHour & "h 30m"
+			        )
+			    )
+			
+			```
+		lineageTag: e8f119c9-4e5f-4ee5-bf9f-4e75389179e8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps de résolution' =
+			
+			
+			IF('21-Escaladés Vendor_M'[Updated priority] = "P1" , '21-Escaladés Vendor_M'[P1_TimeCategory],
+			IF('21-Escaladés Vendor_M'[Updated priority] = "P2" , '21-Escaladés Vendor_M'[P2_TimeCategory],
+			IF('21-Escaladés Vendor_M'[Updated priority] = "P3" , '21-Escaladés Vendor_M'[P3_TimeCategory],
+			IF('21-Escaladés Vendor_M'[Updated priority] = "P4" , '21-Escaladés Vendor_M'[P4_TimeCategory]))))
+		lineageTag: aafd3fb9-6bd9-47b8-80cd-40093361b3e5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index =
+			LOOKUPVALUE('Dim Time Stamp'[Index],
+			'Dim Time Stamp'[Time stamp],
+			'21-Escaladés Vendor_M'[Temps de résolution])
+		formatString: 0
+		lineageTag: 7efc2928-a5b7-4d1a-8099-875ac8706b03
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scope Reporting SLA'
+		dataType: string
+		lineageTag: f5eb26ae-6f6a-49df-b215-665e75b663c9
+		summarizeBy: none
+		sourceColumn: Scope Reporting SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 13040cfb-38d3-440b-8837-7df3e23ef6fd
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 75073582-05ce-49c2-b353-2f0ac44ba77d
+		summarizeBy: none
+		sourceColumn: Created Date
+
+		variation Variation
+			isDefault
+			relationship: fb25447d-6d4b-4a9a-9a35-e898fee2b30a
+			defaultHierarchy: LocalDateTable_b4d022ec-be2a-4da8-b76e-5ab675f89170.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Resolution Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4402143f-809d-4906-81f2-87b9a0c360e2
+		summarizeBy: none
+		sourceColumn: Resolution Date
+
+		variation Variation
+			isDefault
+			relationship: c465b0a0-a720-4071-8246-76692d6ae0e4
+			defaultHierarchy: LocalDateTable_8e607f47-5f07-4951-a3d0-6fadda011786.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Groupe d''affectation'
+		dataType: string
+		lineageTag: 7aeff8c5-ee85-4ba2-bbe4-6cc139dda25b
+		summarizeBy: none
+		sourceColumn: Groupe d'affectation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domaine
+		dataType: string
+		lineageTag: c5cac45b-79a6-4c53-a772-d86dc0088867
+		summarizeBy: none
+		sourceColumn: Domaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Summary
+		dataType: string
+		lineageTag: efc7effc-7167-4005-87fb-f8f954e682b3
+		summarizeBy: none
+		sourceColumn: Summary
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 1fde5b1f-f87e-47de-b8ac-771066dd9ca4
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column FormattedTime =
+			
+			VAR TotalMinutes = '21-Escaladés Vendor_M'[TTR Rounded]
+			VAR Hours = INT(TotalMinutes / 60)
+			VAR Minutes = MOD(TotalMinutes, 60)
+			RETURN FORMAT(TIME(Hours, Minutes, 0), "h\h m\m")
+		lineageTag: 4860901f-59d5-4e32-b340-399d3ecd6472
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Category' =
+			
+			IF('21-Escaladés Vendor_M'[Category] = "Assistance","Assistance",
+			IF('21-Escaladés Vendor_M'[Category] = "Hors Scope","Hors Scope",
+			IF('21-Escaladés Vendor_M'[Category] = "Anomalie","Anomalie",
+			IF('21-Escaladés Vendor_M'[Category] = "N/A","N/A",
+			IF('21-Escaladés Vendor_M'[Category] = "evolution","evolution",
+			IF('21-Escaladés Vendor_M'[Category] = "Transaction","Transaction",
+			IF('21-Escaladés Vendor_M'[Category] = "Incident de production","Incident de production","Autres")))))))
+		lineageTag: 35cdc182-0012-4e9b-8f43-c04f3fc908df
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '21-Escaladés Vendor_M' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "escalades_pm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"issues.key", "TTR_Total", "Scope Reporting SLA", "Category", "Created Date", "Resolution Date", "Groupe d'affectation", "Domaine", "Summary", "Status"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"issues.key", type text}, {"TTR_Total", type number}, {"Scope Reporting SLA", type text}, {"Category", type text}, {"Created Date", type date}, {"Resolution Date", type date}, {"Groupe d'affectation", type text}, {"Domaine", type text}, {"Summary", type text}, {"Status", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

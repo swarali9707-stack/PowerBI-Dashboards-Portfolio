@@ -1,0 +1,120 @@
+table LocalDateTable_3ade0755-a1d3-4093-9c45-3e1654f39647
+	isHidden
+	showAsVariationsOnly
+	lineageTag: dd22b33c-0716-4fa2-a43f-cf3ba420ce96
+
+	column Date
+		isHidden
+		lineageTag: 56163272-d377-4d50-89bd-ead82622d218
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Année = YEAR([Date])
+		isHidden
+		lineageTag: d0309451-9212-4683-bb64-5d6239fe0841
+		dataCategory: Years
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column NoMois = MONTH([Date])
+		isHidden
+		lineageTag: f7f70024-7de9-46ea-89a5-d9bf6c9ee151
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Mois = FORMAT([Date], "MMMM")
+		isHidden
+		lineageTag: ffd581a6-457d-4acc-9813-40a34bfa3e34
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: NoMois
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column NoTrimestre = INT(([NoMois] + 2) / 3)
+		isHidden
+		lineageTag: 14d3be3e-bd0a-413c-97d1-04fed97ef0d8
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Trimestre = "Trim " & [NoTrimestre]
+		isHidden
+		lineageTag: 85ce0624-00aa-4601-b534-445beddf0b6a
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: NoTrimestre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Jour = DAY([Date])
+		isHidden
+		lineageTag: f2066fa8-a3dd-4136-8766-1c66cbf521a8
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Hiérarchie de dates'
+		lineageTag: 220defc9-c612-48c3-bb24-c553d1b5d474
+
+		level Année
+			lineageTag: 17095d9e-acaf-409c-9458-6ad00bd1889f
+			column: Année
+
+		level Trimestre
+			lineageTag: 59832a35-6ebc-4842-8f5f-1c6f7f7c11c8
+			column: Trimestre
+
+		level Mois
+			lineageTag: 2cdf8b8a-7f1a-4667-a06f-9377123cb869
+			column: Mois
+
+		level Jour
+			lineageTag: 99e41858-70f7-417c-9e15-965c1bc8a1c2
+			column: Jour
+
+		changedProperty = IsHidden
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_3ade0755-a1d3-4093-9c45-3e1654f39647-3cf85ad4-222b-4c02-a33b-e47767643c30 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('01-Calendrier'[Date complete])), 1, 1), Date(Year(MAX('01-Calendrier'[Date complete])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

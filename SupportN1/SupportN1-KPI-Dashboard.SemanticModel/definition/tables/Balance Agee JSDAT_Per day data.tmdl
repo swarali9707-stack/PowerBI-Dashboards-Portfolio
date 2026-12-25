@@ -1,0 +1,113 @@
+table 'Balance Agee JSDAT_Per day data'
+	lineageTag: a05a4fd5-462d-4177-b9c5-834f0400f33d
+
+	column Ticket
+		dataType: string
+		lineageTag: 257a64ff-e9d5-4fe4-a0da-7308d243ae38
+		summarizeBy: none
+		sourceColumn: Ticket
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3e38396-9d22-470c-8894-d3f9e096017b
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		variation Variation
+			isDefault
+			relationship: 6d469f00-0b87-41f7-8bab-fe13876daf73
+			defaultHierarchy: LocalDateTable_9055269c-bac6-4e91-be53-983984748759.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column updated
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af2fd687-d23d-44c3-85ae-fb6a9e68ac9c
+		summarizeBy: none
+		sourceColumn: updated
+
+		variation Variation
+			isDefault
+			relationship: dd7245c3-1ae0-4a6a-924f-7c981ffebdb9
+			defaultHierarchy: LocalDateTable_5f057ca9-be16-4b9b-8e73-17a97f861e9a.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Categorie = ```
+			
+			IF(
+			    ISBLANK(RELATED('02-JSDAT'[Catégorie])),
+			    "Hors Scope",
+			    RELATED('02-JSDAT'[Catégorie])
+			)
+			
+			```
+		lineageTag: c46d4f90-9162-4e3f-b27a-0a2b1bf6b833
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Echelee balance Agee' = ```
+			
+			IF(
+			    ISBLANK(RELATED('02-JSDAT'[Echelle balance agée])), 
+			    "A-moins de 1 jour", 
+			    RELATED('02-JSDAT'[Echelle balance agée])
+			)
+			
+			```
+		lineageTag: 2dd4cb68-3a33-4cb6-bca6-1575f67f678c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Analyse
+		dataType: int64
+		formatString: 0
+		lineageTag: e30de85a-b8ff-4865-bad3-6eb90f5695c2
+		summarizeBy: sum
+		sourceColumn: Analyse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps de Reponse'
+		dataType: int64
+		formatString: 0
+		lineageTag: 98c91fdf-d22f-4ee8-ab28-40eae6247eb7
+		summarizeBy: sum
+		sourceColumn: Temps de Reponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Remplissage
+		dataType: int64
+		formatString: 0
+		lineageTag: 84f770fe-3b2a-4920-84cc-336f4d13d13e
+		summarizeBy: sum
+		sourceColumn: Remplissage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Balance Agee JSDAT_Per day data' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "balance_agee_per_day.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Ticket", "Date de création", "updated", "Analyse", "Temps de Reponse", "Remplissage"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Ticket", type text}, {"Date de création", type date}, {"updated", type date}, {"Analyse", Int64.Type}, {"Temps de Reponse", Int64.Type}, {"Remplissage", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,98 @@
+table '28 - Gross TTR'
+	lineageTag: 75cc164d-7a2d-465a-9996-91dd811b89d8
+
+	measure 'Nb of Gross TTR' = DISTINCTCOUNT('28 - Gross TTR'[key])
+		formatString: #,0
+		lineageTag: c284dd23-e110-41b4-b23e-fc5f2ce0dc09
+
+	column key
+		dataType: string
+		lineageTag: da87ac75-b236-4676-8cef-61fac518e18f
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column summary
+		dataType: string
+		lineageTag: 46a598b3-0baf-4f73-9f29-7a536c740336
+		summarizeBy: none
+		sourceColumn: summary
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de Resolution'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 05f3d48d-843c-4ab4-a0f6-946c203e6801
+		summarizeBy: none
+		sourceColumn: Date de Resolution
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date de Creation'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: abe6a72c-4f59-4908-ad81-50e29ed2a8ea
+		summarizeBy: none
+		sourceColumn: Date de Creation
+
+		variation Variation
+			isDefault
+			relationship: bd688189-e4a6-4f65-a125-75ef9b599f7e
+			defaultHierarchy: LocalDateTable_6352d6ca-a56e-4e0e-a179-b2bf3790bc43.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'created.2'
+		dataType: string
+		lineageTag: b3edb1b5-c081-40c8-9848-fba6375c2b88
+		summarizeBy: none
+		sourceColumn: created.2
+
+		annotation SummarizationSetBy = Automatic
+
+	column timeoriginalestimate
+		dataType: double
+		lineageTag: 4123a60b-6a3c-4004-8b9f-edd6c57a1f82
+		summarizeBy: sum
+		sourceColumn: timeoriginalestimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d829c90-b868-443d-9d3c-42f9db9cf79c
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YR Month' = FORMAT('28 - Gross TTR'[Date de Resolution],"mmm yy")
+		lineageTag: 3d63d0c6-4c15-4d1b-b33f-85d5d09cf2d5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '28 - Gross TTR' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "gross_ttr.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "summary", "Date de Resolution", "Date de Creation", "created.2", "timeoriginalestimate", "Priority"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"summary", type text}, {"Date de Resolution", type date}, {"Date de Creation", type date}, {"created.2", type text}, {"timeoriginalestimate", type number}, {"Priority", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

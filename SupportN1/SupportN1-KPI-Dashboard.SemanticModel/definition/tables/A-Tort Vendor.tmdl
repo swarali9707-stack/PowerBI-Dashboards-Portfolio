@@ -1,0 +1,64 @@
+table 'A-Tort Vendor'
+	lineageTag: cdca6239-2164-4080-a7a6-a53419bc16d7
+
+	column 'issues.key'
+		lineageTag: 1aaa6220-80e9-40fe-a49d-1159e89d76ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 22- A tort Vendor_PM[issues.key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date escalade à tort'
+		formatString: General Date
+		lineageTag: 69560b4d-f6e6-4e4d-b5f2-ae3d1f9a3d78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 22- A tort Vendor_PM[Date escalade à tort]
+
+		variation Variation
+			isDefault
+			relationship: 5db6c320-da15-4028-8858-1f967971d1f2
+			defaultHierarchy: LocalDateTable_e61cdee0-c3ae-40c1-82da-34fa89aa3eeb.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		formatString: General Date
+		lineageTag: 613c2cf4-c0e1-46aa-83b4-ad9979e5092c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 22- A tort Vendor_PM[Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scope Reporting SLA'
+		lineageTag: ddb80690-6069-4f50-b017-8e49b3696cd6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 22- A tort Vendor_PM[Scope Reporting SLA]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: e1d90025-b1a8-48fb-865a-2a51c67f8976
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 22- A tort Vendor_PM[Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Category'
+		lineageTag: a1aeeb57-2000-4265-8b4a-90268bcf3dbf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 22- A tort Vendor_PM[Updated Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'A-Tort Vendor' = calculated
+		mode: import
+		source = UNION('22- A tort Vendor_PM','22- A tort Vendor_CM')
+
+	annotation PBI_Id = d85a04d59d3b45639fe58ab045be132c
+

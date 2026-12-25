@@ -1,0 +1,24 @@
+table 'Dim Categories'
+	lineageTag: 4b673622-1a39-49b1-a441-abc86272082b
+
+	column Categories
+		dataType: string
+		lineageTag: 824affea-04f3-47ab-ac5f-883ae6b56c8d
+		summarizeBy: none
+		sourceColumn: Categories
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Categories' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WciwuziwuScxLTlWK1QFy8/JzE3MyIZyQosS84sTkksz8PDDfMy85MyU1r0QhJVWhoCg/pRQh5ZFfVKwQnJxfANGZWpafUwqXdCwtKUotBjP99B2VYmMB", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Categories = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Categories", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

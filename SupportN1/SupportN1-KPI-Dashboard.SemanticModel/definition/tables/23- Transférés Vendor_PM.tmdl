@@ -1,0 +1,120 @@
+table '23- Transférés Vendor_PM'
+	lineageTag: 5104baa4-c68f-4a99-b48c-57385c80f289
+
+	column 'issues.key'
+		dataType: string
+		lineageTag: dec3ba7a-eea6-453f-9d0a-37029e2f9c17
+		summarizeBy: none
+		sourceColumn: issues.key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_ = RELATED('02-JSDAT'[Date de création])
+		formatString: General Date
+		lineageTag: b6f79737-5370-4991-9244-ec925819cdf4
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: bb926d53-95c9-4fe8-a210-4e802c263308
+			defaultHierarchy: LocalDateTable_590ae63a-d150-4618-b320-36c5357be54e.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date =
+			
+			VAR CurrentDate = TODAY()
+			RETURN
+			    DATE(YEAR(CurrentDate), MONTH(CurrentDate) - 1, 1)
+		formatString: Short Date
+		lineageTag: c6423b47-8af6-48ca-a173-bc17c0744fe8
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 1987f813-d35e-4110-80b5-c460d9592842
+			defaultHierarchy: LocalDateTable_28f0a67e-c448-42a6-96d5-c3036e0f4c1b.'Hiérarchie de dates'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Scope Reporting SLA'
+		dataType: string
+		lineageTag: 6ff02710-d3f1-4f54-ab70-762ac4e1415b
+		summarizeBy: none
+		sourceColumn: Scope Reporting SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6f79fd13-e5dc-4c6f-b8ee-3854951db4af
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b703d460-5e8c-4659-846b-7a687607103d
+		summarizeBy: none
+		sourceColumn: Created Date
+
+		variation Variation
+			isDefault
+			relationship: 34665edc-9f65-4a89-8b45-912ca8d7ef06
+			defaultHierarchy: LocalDateTable_14c8c96b-e81c-4739-a210-b1419ac08c4a.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Resolution Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c16c3b8-6603-423f-bd44-65c5ff1524f3
+		summarizeBy: none
+		sourceColumn: Resolution Date
+
+		variation Variation
+			isDefault
+			relationship: 04463151-373b-47f1-9333-52ff8e460cfe
+			defaultHierarchy: LocalDateTable_96c33b33-1e72-4bd1-a282-7a47e8e0d1b9.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Updated Category' =
+			
+			IF('23- Transférés Vendor_PM'[Category] = "Assistance","Assistance",
+			IF('23- Transférés Vendor_PM'[Category] = "Hors Scope","Hors Scope",
+			IF('23- Transférés Vendor_PM'[Category] = "Anomalie","Anomalie",
+			IF('23- Transférés Vendor_PM'[Category] = "N/A","N/A",
+			IF('23- Transférés Vendor_PM'[Category] = "evolution","evolution",
+			IF('23- Transférés Vendor_PM'[Category] = "Transaction","Transaction",
+			IF('23- Transférés Vendor_PM'[Category] = "Incident de production","Incident de production","Autres")))))))
+		lineageTag: 5bca72f6-af45-4173-85fe-cde0a133635d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '23- Transférés Vendor_PM' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "transferes_pm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"issues.key", "Scope Reporting SLA", "Category", "Created Date", "Resolution Date"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"issues.key", type text}, {"Scope Reporting SLA", type text}, {"Category", type text}, {"Created Date", type date}, {"Resolution Date", type date}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

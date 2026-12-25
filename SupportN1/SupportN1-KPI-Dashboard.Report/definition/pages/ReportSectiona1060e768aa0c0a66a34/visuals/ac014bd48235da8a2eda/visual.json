@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ac014bd48235da8a2eda",
+  "position": {
+    "x": 489.08818690966893,
+    "y": 305.86939243267221,
+    "z": 7000,
+    "height": 72.68183582558548,
+    "width": 237.73017134618581,
+    "tabOrder": 12000
+  },
+  "visualGroup": {
+    "displayName": "Durée moyenne des appels en minutes",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

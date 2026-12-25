@@ -1,0 +1,89 @@
+table 'Backlog Final'
+	lineageTag: 19667589-5dbb-4c04-ba8e-e01a7da7f9ca
+
+	column Clé
+		lineageTag: 0696cd8d-2a4d-4570-b177-8a825a87b3ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Backlog JSDAT[Clé]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		formatString: General Date
+		lineageTag: d7d7f450-0b89-4538-8969-88b19b6a5613
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Backlog JSDAT[Date]
+
+		variation Variation
+			isDefault
+			relationship: b6638380-9fe0-4d76-8e77-3519d8ec90e2
+			defaultHierarchy: LocalDateTable_a2d64918-9ce3-4792-902e-ca04fb730154.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		formatString: General Date
+		lineageTag: 7eba4a92-2124-4ffb-b4fa-6a8a4207ba1b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Backlog JSDAT[Date de création]
+
+		variation Variation
+			isDefault
+			relationship: 6519a67c-99ea-456a-bf37-ab36bcfdacd6
+			defaultHierarchy: LocalDateTable_9ffcb894-e198-4ff3-8ae8-5d616fdc1183.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date résolution'
+		formatString: General Date
+		lineageTag: bc62293c-338d-4444-8a48-3344aa852d34
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Backlog JSDAT[Date résolution]
+
+		variation Variation
+			isDefault
+			relationship: 260eac5f-9113-4979-8352-05cf6fd8657b
+			defaultHierarchy: LocalDateTable_22681f33-b76d-4c83-9df6-dc358135a7db.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de historique'
+		formatString: General Date
+		lineageTag: 5e44df69-2b9a-4aaa-83ed-ff415d975113
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Backlog JSDAT[Date de historique]
+
+		variation Variation
+			isDefault
+			relationship: 46097989-86b8-47a4-ab14-39281d0062e9
+			defaultHierarchy: LocalDateTable_d6f4e0e2-aed2-4e21-b004-0daf2ed3be71.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column From
+		lineageTag: 4c1ca763-e7df-42f3-adb7-8f9d53b35934
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Backlog JSDAT[From]
+
+		annotation SummarizationSetBy = Automatic
+
+	column To
+		lineageTag: 9cdaeb33-0a19-4ebb-852d-3055888aaba0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Backlog JSDAT[To]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Backlog Final' = calculated
+		mode: import
+		source = UNION('Backlog JSDAT', 'Backlog HIST N2')
+
+	annotation PBI_Id = c574b5379c7e47d682ded016fbc70da8
+

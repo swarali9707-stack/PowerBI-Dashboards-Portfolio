@@ -1,0 +1,122 @@
+table '21-Escaladés Vendor_CM'
+	lineageTag: 0f843da4-1712-42c5-bac2-bf8c228b244f
+
+	column 'issues.key'
+		dataType: string
+		lineageTag: f6542914-3162-40ab-bcb0-30df4c2897f4
+		summarizeBy: none
+		sourceColumn: issues.key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_ = RELATED('02-JSDAT'[Date de création])
+		formatString: General Date
+		lineageTag: 167253b7-5274-4f24-b056-852f1c321c7e
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: e2fe910e-b787-45ff-8061-797c496c2311
+			defaultHierarchy: LocalDateTable_b5fcd64c-d10d-4dbf-b031-91416d6a8cf9.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date = ```
+			
+			VAR CurrentDate = TODAY()
+			RETURN
+			    DATE(YEAR(CurrentDate), MONTH(CurrentDate), 1)
+			
+			```
+		formatString: Short Date
+		lineageTag: e46f1c4a-0328-4756-a700-749ba633abad
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: dbd94f78-dffc-45c6-8e5b-517a23948412
+			defaultHierarchy: LocalDateTable_fcefd8ae-05e2-4a22-9c07-6dbaa0af5bd2.'Hiérarchie de dates'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Scope Reporting SLA'
+		dataType: string
+		lineageTag: c3bfbf50-4d2a-4672-9ebc-988f8d24579a
+		summarizeBy: none
+		sourceColumn: Scope Reporting SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 43340f80-e8d3-4565-ae5c-0e101ed4feea
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f23e3c52-2cda-4f00-afcc-988dc2e440ff
+		summarizeBy: none
+		sourceColumn: Created Date
+
+		variation Variation
+			isDefault
+			relationship: 627d1ebf-ccc5-4cbf-ae81-0a8e540053df
+			defaultHierarchy: LocalDateTable_85b3d260-7727-4c6d-b263-af2e4b119e18.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Resolution Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e5a33e0c-cf4c-4795-b615-2e78cee12247
+		summarizeBy: none
+		sourceColumn: Resolution Date
+
+		variation Variation
+			isDefault
+			relationship: 38ef1f6a-74e4-46c7-9a88-9ae2fa74b4e3
+			defaultHierarchy: LocalDateTable_466f46f0-ba5c-47fb-ad78-f8a40d3f3aa6.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Updated Category' =
+			
+			IF('21-Escaladés Vendor_CM'[Category] = "Assistance","Assistance",
+			IF('21-Escaladés Vendor_CM'[Category] = "Hors Scope","Hors Scope",
+			IF('21-Escaladés Vendor_CM'[Category] = "Anomalie","Anomalie",
+			IF('21-Escaladés Vendor_CM'[Category] = "N/A","N/A",
+			IF('21-Escaladés Vendor_CM'[Category] = "evolution","evolution",
+			IF('21-Escaladés Vendor_CM'[Category] = "Transaction","Transaction",
+			IF('21-Escaladés Vendor_CM'[Category] = "Incident de production","Incident de production","Autres")))))))
+		lineageTag: ef95c1dd-5806-4caf-8c61-e19c3c7eed35
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '21-Escaladés Vendor_CM' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "escalades_cm.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"issues.key", "Scope Reporting SLA", "Category", "Created Date", "Resolution Date"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"issues.key", type text}, {"Scope Reporting SLA", type text}, {"Category", type text}, {"Created Date", type date}, {"Resolution Date", type date}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

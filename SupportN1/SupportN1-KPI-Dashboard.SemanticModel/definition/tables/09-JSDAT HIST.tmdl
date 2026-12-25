@@ -1,0 +1,151 @@
+table '09-JSDAT HIST'
+	lineageTag: dd3db179-c102-47b7-b31a-99e43f8882ed
+
+	column Clé
+		dataType: string
+		lineageTag: ae981e55-cc4c-4cd8-a397-035b10a3ae8a
+		summarizeBy: none
+		sourceColumn: Clé
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cf42ef32-c09a-4558-8e37-8bac1f091f3d
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		variation Variation
+			isDefault
+			relationship: a9324e59-7eae-4cc0-8285-98e207867e18
+			defaultHierarchy: LocalDateTable_98b3d075-fd1c-4822-8e98-2c601355bb57.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Auteur_ID
+		dataType: string
+		lineageTag: 868a7d04-d446-444a-b2a5-44af31ab33fc
+		summarizeBy: none
+		sourceColumn: Auteur_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Auteur
+		dataType: string
+		lineageTag: 4ec8c454-a8f2-4883-baeb-7183411d0f28
+		summarizeBy: none
+		sourceColumn: Auteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création_His'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e50f5d80-03fb-4691-be00-035f0d764ff9
+		summarizeBy: none
+		sourceColumn: Date de création_His
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Champs
+		dataType: string
+		lineageTag: b11d1d29-a8da-46e7-91b3-14a170267bc2
+		summarizeBy: none
+		sourceColumn: Champs
+
+		annotation SummarizationSetBy = Automatic
+
+	column fieldtype
+		dataType: string
+		lineageTag: 23b6c264-1517-422f-8555-eaaeca77b76a
+		summarizeBy: none
+		sourceColumn: fieldtype
+
+		annotation SummarizationSetBy = Automatic
+
+	column From
+		dataType: string
+		lineageTag: be70d6be-626b-4828-b6c2-796d49cc9196
+		summarizeBy: none
+		sourceColumn: From
+
+		annotation SummarizationSetBy = Automatic
+
+	column To
+		dataType: string
+		lineageTag: ee070de0-4f19-4168-b195-05c2edd1e8f1
+		summarizeBy: none
+		sourceColumn: To
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date et Heure de création'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 528fe3a1-228b-44fe-9ebe-33444ac8f555
+		summarizeBy: none
+		sourceColumn: Date et Heure de création
+
+		variation Variation
+			isDefault
+			relationship: 97dfcf4e-2b68-4481-9bcc-be93b64092c8
+			defaultHierarchy: LocalDateTable_010c2dcf-ec8d-4031-a38c-4710af03f938.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de resolution' = RELATED('02-JSDAT'[Date de résolution])
+		formatString: General Date
+		lineageTag: a2673e21-baa6-4fc0-bb47-52db9a31e610
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 084e65ed-ed6f-4499-be4c-2a7c5b4b7b84
+			defaultHierarchy: LocalDateTable_745aee56-b866-41cd-910b-cf1448628eba.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Analyse
+		dataType: string
+		lineageTag: 6889d70d-3456-4624-b9ab-79e9995fb134
+		summarizeBy: none
+		sourceColumn: Analyse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps de Réponse'
+		dataType: string
+		lineageTag: 33192cf9-b54d-4eef-8d64-de2dcb8890b2
+		summarizeBy: none
+		sourceColumn: Temps de Réponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Remplissage
+		dataType: string
+		lineageTag: 36190181-cb54-401d-9709-37ea159b57f6
+		summarizeBy: none
+		sourceColumn: Remplissage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '09-JSDAT HIST' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "jsdat_hist.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Clé", "Date de création", "Auteur_ID", "Auteur", "Date de création_His", "Champs", "fieldtype", "From", "To", "Date et Heure de création", "Analyse", "Temps de Réponse", "Remplissage"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Clé", type text}, {"Date de création", type date}, {"Auteur_ID", type text}, {"Auteur", type text}, {"Date de création_His", type date}, {"Champs", type text}, {"fieldtype", type text}, {"From", type text}, {"To", type text}, {"Date et Heure de création", type datetime}, {"Analyse", type text}, {"Temps de Réponse", type text}, {"Remplissage", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

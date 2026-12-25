@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "feb10ce94766ee1c99da",
+  "position": {
+    "x": 758.59519408502774,
+    "y": 404.58410351201479,
+    "z": 15000,
+    "height": 71.866913123844739,
+    "width": 232.90203327171903,
+    "tabOrder": 21000
+  },
+  "visualGroup": {
+    "displayName": "Taux de réouverture",
+    "groupMode": "ScaleMode"
+  }
+}

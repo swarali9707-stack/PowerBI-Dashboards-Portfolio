@@ -1,0 +1,46 @@
+table '25 - TTA (CM & PM)'
+	lineageTag: 17cc40c5-540c-4e20-9031-9650e158e49c
+
+	measure 'TTA Tickets' = CALCULATE(COUNT('25 - TTA (CM & PM)'[issues.key]),USERELATIONSHIP('01-Calendrier'[Date],'25 - TTA (CM & PM)'[Date]))
+		formatString: 0
+		lineageTag: 2e7c0f07-7256-4004-aa64-dd3f98666083
+
+	column 'issues.key'
+		dataType: string
+		lineageTag: 1dc9e304-2461-4218-961c-b68c9a473b74
+		summarizeBy: none
+		sourceColumn: issues.key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e93945d0-38b6-4a12-8af4-cb788a392729
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'SLA Reporting Scope'
+		dataType: string
+		lineageTag: 74498068-3e12-4425-b512-8a639a46856b
+		summarizeBy: none
+		sourceColumn: SLA Reporting Scope
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '25 - TTA (CM & PM)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.Combine({TTA_CM, TTA_PM})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

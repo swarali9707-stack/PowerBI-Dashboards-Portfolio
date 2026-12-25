@@ -1,0 +1,129 @@
+table 'Backlog HIST'
+	lineageTag: 44fa611b-1a02-4c72-b0d9-23a8a5ea6d6c
+
+	column Clé
+		lineageTag: a41a6632-2d97-4f0d-8753-5a36bbe8167b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Clé]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		formatString: General Date
+		lineageTag: 9b5fc642-ee60-4773-b3d7-1060c5463cc7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: c04789d5-2467-4721-8457-5c3e1a8cb402
+			defaultHierarchy: LocalDateTable_4ad64635-5d95-4e0a-9571-a47033ef5514.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		formatString: General Date
+		lineageTag: 83c7a4bd-aa37-44d9-96b2-79b53a8cd8bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date de création]
+
+		variation Variation
+			isDefault
+			relationship: be1a19ae-d09d-4fc5-af67-2e4f5e38a302
+			defaultHierarchy: LocalDateTable_a96e5131-aea9-478c-9d54-627f589b466c.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de résolution'
+		formatString: General Date
+		lineageTag: 984f6ea3-1909-4a5d-8573-051b79fb92b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date de résolution]
+
+		variation Variation
+			isDefault
+			relationship: a2bf8abc-8238-4b50-9a8d-5cf8cd632278
+			defaultHierarchy: LocalDateTable_91413f8e-d05a-4751-8896-485a0b655fba.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de historique'
+		formatString: General Date
+		lineageTag: 4a97554a-1b48-4a7b-9056-8ba455cb389b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date de historique]
+
+		variation Variation
+			isDefault
+			relationship: 093dc305-c60a-4e36-acdd-5d812b4defbb
+			defaultHierarchy: LocalDateTable_2293922a-f51e-4227-b485-309ef136adc7.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column From
+		lineageTag: 9daa7315-9c79-4015-9504-eed8f471d02a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [From]
+
+		annotation SummarizationSetBy = Automatic
+
+	column To
+		lineageTag: d2edc0b6-c676-4609-9cd8-bb96cd282fe1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [To]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Backlog HIST' = calculated
+		mode: import
+		source =
+				
+				
+				SELECTCOLUMNS(
+				
+				    GENERATE(
+				
+				    FILTER('09-JSDAT HIST', '09-JSDAT HIST'[Champs] = "Groupes d'affectation" && OR('09-JSDAT HIST'[From] = "DEMO-SUPPORT-N1", '09-JSDAT HIST'[To] = "DEMO-SUPPORT-N1")),
+				
+				    DATESBETWEEN(
+				
+				        '01-Calendrier'[Date],//T_CALENDRIER[JOUR];
+				
+				        '09-JSDAT HIST'[Date de création],
+				
+				        '09-JSDAT HIST'[Date de resolution]
+				        //TODAY()
+				
+				        )
+				
+				    ),
+				
+				    "Clé", '09-JSDAT HIST'[Clé],
+				
+				    "Date",'01-Calendrier'[Date],
+				
+				    "Date de création", '09-JSDAT HIST'[Date de création],
+				
+				    "Date de résolution", '09-JSDAT HIST'[Date de resolution],
+				
+				    "Date de historique", '09-JSDAT HIST'[Date de création_His],
+				
+				    //"Champs", '09-JSDAT HIST'[Champs],
+				
+				    "From", '09-JSDAT HIST'[From],
+				
+				    "To", '09-JSDAT HIST'[To]
+				
+				    //"Groupe d'affectation", '25-JSDAT HIST'[Groupe d'affectation]
+				
+				)
+
+	annotation PBI_Id = d7579ada1d714dfcaa0b892a6ae816c3
+

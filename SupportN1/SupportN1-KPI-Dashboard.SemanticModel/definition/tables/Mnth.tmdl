@@ -1,0 +1,19 @@
+table Mnth
+	lineageTag: d585415e-b25c-4bf9-b350-07328c11f80f
+
+	column Mnth
+		dataType: string
+		lineageTag: 64f672a3-1aee-4d22-b0a1-97552e666a8f
+		summarizeBy: none
+		sourceColumn: Mnth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mnth = m
+		mode: import
+		source = "3" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

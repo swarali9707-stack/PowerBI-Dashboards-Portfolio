@@ -1,0 +1,97 @@
+table 'Transferes Vendor'
+	lineageTag: 686b083f-2bb7-48cf-a150-f6d1b3fa71e2
+
+	column 'issues.key'
+		lineageTag: af686da9-5ea8-4423-bdf3-680e62f37c39
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 23- Transférés Vendor_PM[issues.key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_
+		formatString: General Date
+		lineageTag: 0be119fd-7543-4596-b956-542e23729651
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 23- Transférés Vendor_PM[Date_]
+
+		variation Variation
+			isDefault
+			relationship: d213c48e-2d42-4009-bd35-cfc9418814e7
+			defaultHierarchy: LocalDateTable_793ad6cd-3dd7-4821-bdc2-e588b806ee7b.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		formatString: Short Date
+		lineageTag: cdeefc17-4e2f-4583-a38a-d8b32019de72
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 23- Transférés Vendor_PM[Date]
+
+		variation Variation
+			isDefault
+			relationship: b40e7eb3-8e97-4e9c-9799-4abe793096ba
+			defaultHierarchy: LocalDateTable_df3bee90-6756-4ae4-9166-f5b6908e5e3d.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Scope Reporting SLA'
+		lineageTag: cc2c63a5-7cae-44c3-96f1-37392d96866d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 23- Transférés Vendor_PM[Scope Reporting SLA]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		lineageTag: fbae4cdc-4e8f-4f00-ad14-ea139056b435
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 23- Transférés Vendor_PM[Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		lineageTag: 433303f0-cb85-4c41-b347-70b0c2f64eb2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 23- Transférés Vendor_PM[Created Date]
+
+		variation Variation
+			isDefault
+			relationship: f5b807b4-9c65-4c09-8a15-56f98a80b6ec
+			defaultHierarchy: LocalDateTable_df70e33f-23ed-4c9d-8622-2205a0817c91.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolution Date'
+		lineageTag: 2d289135-5385-43d9-82f9-9b75eb3e30b7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 23- Transférés Vendor_PM[Resolution Date]
+
+		variation Variation
+			isDefault
+			relationship: e102f6f0-1255-4f5a-9924-0f438caa7571
+			defaultHierarchy: LocalDateTable_08f34255-245a-4a26-a9a8-db967b22c575.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Category'
+		lineageTag: ed1d366a-c397-455f-b595-cc31d20dbfae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: 23- Transférés Vendor_PM[Updated Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Transferes Vendor' = calculated
+		mode: import
+		source = UNION('23- Transférés Vendor_PM','23- Transférés Vendor_CM')
+
+	annotation PBI_Id = bab71d38a46f4b98ba693446dd9641ae
+

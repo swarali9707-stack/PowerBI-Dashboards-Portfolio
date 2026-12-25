@@ -1,0 +1,6 @@
+﻿"issues.key","TTR_Total","Scope Reporting SLA","Category","Created Date","Resolution Date","Groupe d'affectation","Domaine","Status","Summary"
+"DEMO-000481","980.0","Non","Autres","2026-12-04","2026-12-05","DEMO-SUPPORT-N1","Supply Chain","Traitement N1","Problème accès module facturation"
+"DEMO-000482","1922.0","Oui","Anomalie","2026-12-25","2026-12-25","DEMO-SUPPORT-N1","Supply Chain","Traitement N1","Anomalie validation commande client"
+"DEMO-000483","2011.0","Oui","Hors Scope","2026-12-04","2026-12-05","DEMO-SUPPORT-N1","Supply Chain","Traitement N1","Anomalie validation commande client"
+"DEMO-000484","1937.0","Non","evolution","2026-12-09","2026-12-10","DEMO-SUPPORT-N1","Master Data","Traitement N1","Incohérence tarif article catalogue"
+"DEMO-000485","493.0","Oui","Hors Scope","2026-12-08","2026-12-08","DEMO-SUPPORT-N1","Commercial","Traitement N1","Rejet écriture comptable batch nuit"
