@@ -9,15 +9,21 @@ An end-to-end **IT Support Level 1 (N1) Operational & SLA Performance Dashboard*
 
 ## Dashboard Preview
 
-> *Add anonymized screenshots exported from Power BI Desktop after refreshing `sample_data/`.*
-
-| KPI Executive Home | Backlog & Aging Analysis | Gross & Net TTR |
+| KPI Executive Home | Backlog Trend | Gross & Net TTR |
 | :---: | :---: | :---: |
-| `<!-- ![KPI Home](./docs/screenshots/01-kpi-home.png) -->` | `<!-- ![Backlog](./docs/screenshots/02-backlog.png) -->` | `<!-- ![TTR](./docs/screenshots/03-ttr.png) -->` |
+| ![KPI Home](./docs/screenshots/01-kpi-homepage.png) | ![Backlog](./docs/screenshots/05-backlog.png) | ![Gross & Net TTR](./docs/screenshots/06-gross-net-ttr.png) |
 
-| Call Center & Answer Rate | Ticket Escalations & Reopens | Monthly SLA Variance |
+| SLA KPIs — Current Month (M) | SLA KPIs — Previous Month (M-1) | SLA Raw Data View |
 | :---: | :---: | :---: |
-| `<!-- ![Call Center](./docs/screenshots/04-calls.png) -->` | `<!-- ![Escalations](./docs/screenshots/05-escalations.png) -->` | `<!-- ![SLA](./docs/screenshots/06-sla.png) -->` |
+| ![KPI SLA CM](./docs/screenshots/02-kpi-sla-cm.png) | ![KPI SLA PM](./docs/screenshots/03-kpi-sla-pm.png) | ![KPI SLA Raw Data](./docs/screenshots/04-kpi-sla-raw-data.png) |
+
+| Resolution Time by Category | Production Tracking | Answer Rate |
+| :---: | :---: | :---: |
+| ![Resolution by Category](./docs/screenshots/07-resolution-by-category.png) | ![Production](./docs/screenshots/08-production.png) | ![Answer Rate](./docs/screenshots/09-answer-rate.png) |
+
+| Calls by Half-Hour (TDH) | Call Duration | Avg & Max Wait Time |
+| :---: | :---: | :---: |
+| ![Calls by Half-Hour](./docs/screenshots/10-calls-by-half-hour.png) | ![Call Duration](./docs/screenshots/11-call-duration.png) | ![Wait Time Avg & Max](./docs/screenshots/12-wait-time-avg-max.png) |
 
 ---
 
