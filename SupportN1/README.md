@@ -37,10 +37,18 @@ An end-to-end **IT Support Level 1 (N1) Operational & SLA Performance Dashboard*
 
 ```mermaid
 flowchart LR
-    A["Synthetic CSV Data\n(SupportN1/sample_data/)"] --> B["Power Query M\n(SampleDataPath parameter)"]
+    subgraph Prod["Production Data Sources"]
+        J["Jira REST API\n(Tickets, History, TTR/TTA,\nEscalations & Reopens)"]
+        S["SharePoint (Excel)\n(Call Center Logs, Staff Roster\n& Monthly Quality Scores)"]
+    end
+
+    J --> B["Power Query M\n(API Pagination, Transformations\n& Parameterized Paths)"]
+    S --> B
     B --> C["Semantic Model (TMDL)\nStar Schema + 119 Date Tables\nDAX Measures & KPI Logic"]
     C --> D["Power BI Report (PBIR)\n21 Pages · 32 Bookmarks\nCustom Visuals (Deneb, Sparklines, etc.)"]
 ```
+
+> **Note for Portfolio Repo:** In this public copy, the production **Jira REST API** and **SharePoint** connections are replaced by **synthetic CSV datasets** (`SupportN1/sample_data/`) via the `SampleDataPath` Power Query parameter so anyone can safely inspect and refresh the report without corporate access or sensitive data.
 
 ### Repository Structure
 
