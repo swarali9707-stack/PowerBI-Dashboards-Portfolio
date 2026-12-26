@@ -63,8 +63,7 @@ table 'FICO All Processes'
 		formatString: 0
 		lineageTag: 2193f7b0-9814-4af7-8d21-322df6f62c51
 
-	measure '2318% de lignes résolues à J+1' = DIVIDE([2318Nombre de lignes résolus à J+1_],[Nombre de lignes résolues_])
-		formatString: 0.00%;-0.00%;0.00%
+	measure '2318% de lignes résolues à J+1' = IF(DIVIDE([2318Nombre de lignes résolus à J+1_],[Nombre de lignes résolues_])= BLANK(),"100%")
 		lineageTag: 4f8d48c6-fc3b-4ce1-b6ba-c93a5de9dd53
 
 	column 'Date de création'

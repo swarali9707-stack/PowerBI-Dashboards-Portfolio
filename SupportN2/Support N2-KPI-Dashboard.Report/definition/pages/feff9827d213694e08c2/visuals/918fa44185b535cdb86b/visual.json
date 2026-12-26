@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "918fa44185b535cdb86b",
   "position": {
     "x": 33.25650104873813,
@@ -435,6 +435,34 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "8b98500ab12b16e8b033",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FICO All Processes"
+              }
+            },
+            "Property": "Nombre de lignes d'erreurs crées_"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ee393e30000d03249ced",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FICO All Processes"
+              }
+            },
+            "Property": "2318% de lignes résolues à J+1"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }
