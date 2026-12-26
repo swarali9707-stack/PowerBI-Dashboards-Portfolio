@@ -9,15 +9,17 @@ An end-to-end **IT Support Level 2 (N2), SAP IDOC, & FI-CO Process Monitoring Da
 
 ## Dashboard Preview
 
-> *Add anonymized screenshots exported from Power BI Desktop into `SupportN2/docs/screenshots/` after refreshing `sample_data/`.*
-
-| Executive Home | Backlog Overview | Production Tracking |
+| Executive Home (`Support N2 KPI Dashboard`) | Production Bookmarks | Warehouse Bookmarks |
 | :---: | :---: | :---: |
-| `<!-- ![Home](./docs/screenshots/01-home.png) -->` | `<!-- ![Backlog](./docs/screenshots/02-backlog.png) -->` | `<!-- ![Production](./docs/screenshots/03-production.png) -->` |
+| ![KPI Home](./docs/screenshots/01-kpi-homepage.png) | ![Production Bookmarks](./docs/screenshots/02-production-bookmarks.png) | ![Warehouse Bookmarks](./docs/screenshots/03-warehouse-bookmarks.png) |
 
-| IDOC & EDI Monitoring | FI-CO & Sanity Checks | TTR & Aging Analysis |
+| Process Monitoring Bookmarks | IDOC Tracking | Ticket Status Tracking |
 | :---: | :---: | :---: |
-| `<!-- ![IDOC](./docs/screenshots/04-idoc.png) -->` | `<!-- ![FICO](./docs/screenshots/05-fico.png) -->` | `<!-- ![TTR](./docs/screenshots/06-ttr.png) -->` |
+| ![Process Monitoring](./docs/screenshots/04-process-monitoring-bookmarks.png) | ![IDOC Tracking](./docs/screenshots/05-idoc-tracking.png) | ![Ticket Status](./docs/screenshots/06-ticket-status-tracking.png) |
+
+| TTR Analysis |
+| :---: |
+| ![TTR](./docs/screenshots/07-ttr.png) |
 
 ---
 

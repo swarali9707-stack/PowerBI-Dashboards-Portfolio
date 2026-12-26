@@ -30,4 +30,6 @@ An end-to-end IT Support Level 2 (N2), **SAP IDOC/EDI**, and **FI-CO Process Mon
 - **Tech Stack:** `Power BI` · `PBIP` · `TMDL` · `DAX` · `Power Query (M)` · `Jira REST API` · `SharePoint`
 - **Highlights:** Agency & Warehouse ticket backlogs, daily/weekly/monthly production tracking, IDOC error monitoring (`ASN`, `OrdAck`, `OrdChg`, `Stock Gap`), and FI-CO sanity checks (`Fin Check A`, `Payment Check`, `Account Setup`, `Batch Processing`, `POS Posting`, `Reject Check`).
 
-**[Explore Support N2 documentation →](./SupportN2/README.md)**
+[![Support N2 Dashboard Preview](./SupportN2/docs/screenshots/01-kpi-homepage.png)](./SupportN2/README.md)
+
+**[Explore Support N2 documentation & all 7 screenshots →](./SupportN2/README.md)**
