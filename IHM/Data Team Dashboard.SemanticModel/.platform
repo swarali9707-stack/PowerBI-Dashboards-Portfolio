@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Data Team Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2aca35ca-508b-4a0a-9d32-21e0ca5d776b"
+  }
+}

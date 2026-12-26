@@ -1,0 +1,28 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["SampleDataPath","Story","Manual Data","Dim Devlopers"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_990c2f7e-3397-4c81-b45c-221f89ff79d5
+ref table Calender
+ref table Developer_Assignee_Table
+ref table 'Complexity Master'
+ref table 'Status Master'
+ref table Story
+ref table LocalDateTable_ee3a9911-3d45-4577-90d1-46efd4b74c86
+ref table 'Manual Data'
+ref table LocalDateTable_cc251f6b-5caa-4926-9b1c-8f7b66eb0b42
+ref table 'Dim Devlopers'
+
+ref cultureInfo en-IN
+

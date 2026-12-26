@@ -1,0 +1,362 @@
+table Story
+	lineageTag: 11f099d6-4259-46f7-bd66-289496da61ea
+
+	measure 'Bug %' =
+			
+			VAR TotalIssues =
+			    COUNTROWS(Story)
+			
+			VAR BugCount =
+			    CALCULATE(
+			        COUNTROWS('Story'),
+			        'Story'[Issue Type] = "Bug"
+			    )
+			
+			// VAR ChangeCount =
+			//     CALCULATE(
+			//         COUNTROWS(Story),
+			//         Story[Issue Type] = "Change"
+			//     )
+			
+			VAR BugPct =
+			    DIVIDE(BugCount, TotalIssues, 0)
+			
+			// VAR ChangePct =
+			//     DIVIDE(ChangeCount, TotalIssues, 0)
+			
+			RETURN
+			    //"Change = " & FORMAT(ChangePct, "0.00%")
+			    // UNICHAR(10) &
+			    "Bug = " & FORMAT(BugPct, "0.00%")
+		lineageTag: 52fc6165-e6fe-4bb1-9fc2-e6a3a95ae245
+
+	measure 'Change %' =
+			
+			VAR TotalIssues =
+			    COUNTROWS('Story')
+			
+			// VAR BugCount =
+			//     CALCULATE(
+			//         COUNTROWS(Story),
+			//         Story[Issue Type] = "Bug"
+			//     )
+			
+			VAR ChangeCount =
+			    CALCULATE(
+			        COUNTROWS('Story'),
+			        Story[Issue Type] = "Change"
+			    )
+			
+			// VAR BugPct =
+			//     DIVIDE(BugCount, TotalIssues, 0)
+			
+			VAR ChangePct =
+			    DIVIDE(ChangeCount, TotalIssues, 0)
+			
+			RETURN
+			    "Change = " & FORMAT(ChangePct, "0.00%")
+			    // UNICHAR(10) &
+			    // "Bug = " & FORMAT(BugPct, "0.00%")
+		lineageTag: 7afd45d6-49a2-43bd-b852-69ca2a2048a8
+
+	measure 'Functional Total' = ```
+			
+			COALESCE(CALCULATE(COUNT(Story[Fun/Tech]),Story[Fun/Tech] = "Functional"), 0)
+			
+			```
+		formatString: 0
+		lineageTag: b79454cd-4be2-42ae-a110-ee2331cd1956
+
+	measure 'Technical Total' =
+			
+			COALESCE(CALCULATE(COUNT(Story[Fun/Tech]),Story[Fun/Tech] = "Technical"), 0)
+		formatString: 0
+		lineageTag: f7d8f181-8034-4325-a501-bfc6240f6786
+
+	measure 'Total Topics' =
+			
+			[Functional Total] + [Technical Total]
+		formatString: 0
+		lineageTag: 6f6c01fe-fdd8-4181-ab34-067bb0a955d0
+
+	measure 'Functional %' =
+			
+			DIVIDE(
+			    [Functional Total],
+			    [Total Topics],
+			    0
+			)
+		lineageTag: fda972f1-8802-4e47-a425-b62db0a6c676
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Technical %' =
+			
+			DIVIDE(
+			    [Technical Total],
+			    [Total Topics],
+			    0
+			)
+		lineageTag: 78383d22-e103-4a20-a0d7-9f21ec2b37f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Task' = IF(ISBLANK(COUNT('Story'[Ticket])),0,COUNT('Story'[Ticket]))
+		formatString: 0
+		lineageTag: 467b0a58-9844-4f94-9f54-6428be9764dc
+
+	measure 'In Progress' = CALCULATE(COUNT(Story[Ticket]),'Status Master'[Status] = "In Progress")
+		formatString: 0
+		lineageTag: f1e5761b-a265-41c5-a754-451a8a52c702
+
+	measure Completed = CALCULATE(COUNT(Story[Ticket]),'Status Master'[Status] = "Completed")
+		formatString: 0
+		lineageTag: 7632c54f-8b62-4336-898c-f78cbb5fa45d
+
+	measure Bug =
+			
+			CALCULATE(
+			        DISTINCTCOUNT(Story[Ticket]),
+			        'Story'[Issue Type] = "Bug"
+			    )
+		formatString: 0
+		lineageTag: b7bab75a-4cad-4e6a-97b1-bb7d41b23f61
+
+	measure Change =
+			
+			CALCULATE(
+			        DISTINCTCOUNT(Story[Ticket]),
+			        'Story'[Issue Type] = "Change"
+			    )
+		formatString: 0
+		lineageTag: 331b3392-a0bb-430d-b4af-bc789acabc36
+
+	measure 'Monthly Task' = IF(ISBLANK(DISTINCTCOUNT('Story'[Ticket])),0,DISTINCTCOUNT('Story'[Ticket]))
+		formatString: 0
+		lineageTag: e64b1195-1e3f-4992-875d-4b02267ea4ed
+
+	measure 'Monthly Functional Total' =
+			
+			COALESCE(CALCULATE(DISTINCTCOUNT(Story[Ticket]),Story[Fun/Tech] = "Functional"), 0)
+		formatString: 0
+		lineageTag: 6d8bec37-4ea9-4561-a351-fece8b662126
+
+	measure 'Monthly Technical Total' =
+			
+			COALESCE(CALCULATE(DISTINCTCOUNT(Story[Ticket]),Story[Fun/Tech] = "Technical"), 0)
+		formatString: 0
+		lineageTag: 83c2478e-3417-429e-8f2d-5d1a18cc5ada
+
+	measure 'Monthly Total Topics' =
+			
+			[Monthly Functional Total] + [Monthly Technical Total]
+		formatString: 0
+		lineageTag: 17065fc7-41d6-4378-997c-810840743c67
+
+	measure 'Monthly Functional %' =
+			
+			DIVIDE(
+			    [Monthly Functional Total],
+			    [Monthly Total Topics],
+			    0
+			)
+		lineageTag: 4de1fcab-f174-4f49-a8f1-8057281d93c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Productivity time' = DIVIDE(SUM(Story[FC connect Time (HRS)]) + SUM(Story[Time spent in days]),COUNT(Story[Ticket]))
+		lineageTag: bdabdaa0-35ea-4fff-9fbe-a49fba90bed7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total FC Time Spent (In Hrs)' = IF(ISBLANK(SUM(Story[FC connect Time (HRS)])),0,SUM(Story[FC connect Time (HRS)]))
+		lineageTag: 04557064-b7a0-43ee-8cc7-bfadbf1d4076
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Mapping Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2dec3443-2f76-40ee-a5ef-f525ab31a713
+		summarizeBy: none
+		sourceColumn: Mapping Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: 952e8a63-6f14-4d0a-922f-a7ee06f36d40
+		summarizeBy: sum
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ticket
+		dataType: string
+		lineageTag: e09f712d-843a-4ed2-94a6-80b469d2a868
+		summarizeBy: none
+		sourceColumn: Ticket
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issue Type'
+		dataType: string
+		lineageTag: b8230f0e-6663-4f5f-8625-f2242562f695
+		summarizeBy: none
+		sourceColumn: Issue Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Complexity
+		dataType: string
+		lineageTag: d2418535-46e2-469a-953c-c41703f39727
+		summarizeBy: none
+		sourceColumn: Complexity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 767f204e-696e-463a-83ad-4572a0f18ee4
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Developer
+		dataType: string
+		lineageTag: 6af4bca5-8b1c-4e48-a219-3f12d2472fd3
+		summarizeBy: none
+		sourceColumn: Developer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Version(s)
+		dataType: string
+		lineageTag: b1858d3a-b122-40dc-be64-481868980338
+		summarizeBy: none
+		sourceColumn: Version(s)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated HMI Workload'
+		dataType: string
+		lineageTag: cbf29aca-446c-430e-aaf1-18bcf2e251b4
+		summarizeBy: none
+		sourceColumn: Estimated HMI Workload
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Spent'
+		dataType: double
+		lineageTag: fd0eb2eb-7885-4f65-9cbf-cf305656641e
+		summarizeBy: sum
+		sourceColumn: Time Spent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'FC connect Time (HRS)'
+		dataType: double
+		lineageTag: d5f391fe-d53f-4e20-b7b7-09c5294ba3ec
+		summarizeBy: sum
+		sourceColumn: FC connect Time (HRS)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9e4bc054-f5f7-49f9-84a2-ff953746b00d
+		summarizeBy: none
+		sourceColumn: Due Date
+
+		variation Variation
+			isDefault
+			relationship: 34f8155c-8634-48ff-9543-c5b9f3c1f489
+			defaultHierarchy: LocalDateTable_ee3a9911-3d45-4577-90d1-46efd4b74c86.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Domain
+		dataType: string
+		lineageTag: 486499d9-8ed5-43ea-a54b-2278a81bc95b
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assignee Names' =
+			
+			IF(
+			    'Story'[Developer] = "DV000001", "Dev 01",
+			    IF(
+			        'Story'[Developer] = "DV000002", "Dev 02",
+			        IF(
+			            'Story'[Developer] = "DV000003", "Dev 03",
+			            IF(
+			                'Story'[Developer] = "DV000004", "Dev 04",
+			                IF(
+			                    'Story'[Developer] = "DV000005", "Dev 05",
+			                    IF(
+			                        'Story'[Developer] = "DV000006", "Dev 06",
+			                        IF(
+			                            'Story'[Developer] = "DV000007", "Dev 07",
+			                            IF(
+			                                'Story'[Developer] = "DV000008", "Dev 08",
+			                                IF(
+			                                    'Story'[Developer] = "DV000009", "Dev 09",
+			                                    IF(
+			                                        'Story'[Developer] = "DV000010", "Dev 10"
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			                )
+			            )
+			        )
+			    )
+			)
+		lineageTag: e7c249da-beaf-47d3-aa68-da0fe9ec2c55
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fun/Tech = IF(Story[Domain] = "Transverse","Technical","Functional")
+		lineageTag: 7dcd2990-b4a8-45c9-a687-1cde42f32438
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time spent in days' = Story[Time Spent] * 8
+		lineageTag: c0cf2a0e-130f-41e1-9890-06449cf2c858
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Story = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "story.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Mapping Date", "Week", "Ticket", "Issue Type", "Complexity", "Status", "Developer", "Version(s)", "Estimated HMI Workload", "Time Spent", "FC connect Time (HRS)", "Due Date", "Domain"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Mapping Date", type date}, {"Week", Int64.Type}, {"Ticket", type text}, {"Issue Type", type text}, {"Complexity", type text}, {"Status", type text}, {"Developer", type text}, {"Version(s)", type text}, {"Estimated HMI Workload", type text}, {"Time Spent", type number}, {"FC connect Time (HRS)", type number}, {"Due Date", type date}, {"Domain", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

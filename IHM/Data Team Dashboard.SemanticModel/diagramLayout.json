@@ -1,0 +1,111 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 706.4000244140625,
+        "y": 203.19999694824219
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 668,
+            "y": 0
+          },
+          "nodeIndex": "Calender",
+          "nodeLineageTag": "0d5e3c59-1221-4393-b2c6-0ff189417096",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 711,
+            "y": 402.75
+          },
+          "nodeIndex": "Developer_Assignee_Table",
+          "nodeLineageTag": "a7b1d25c-b948-4e8b-aba6-f742d1d5b184",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 235.75
+          },
+          "nodeIndex": "Complexity Master",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 989,
+            "y": 0
+          },
+          "nodeIndex": "Status Master",
+          "nodeLineageTag": "0b0149a7-5a98-446e-b248-970bd69a21fb",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1078,
+            "y": 506.375
+          },
+          "nodeIndex": "Manual Data",
+          "nodeLineageTag": "d5470d0a-fca7-49c3-8225-9e3f795b2c59",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 151.375
+          },
+          "nodeIndex": "Story",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 827,
+            "y": 230.375
+          },
+          "nodeIndex": "Dim Devlopers",
+          "nodeLineageTag": "73e69764-e15c-4a36-a815-c5b6024b9b24",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

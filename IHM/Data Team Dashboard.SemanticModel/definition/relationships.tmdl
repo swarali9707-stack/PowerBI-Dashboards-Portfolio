@@ -1,0 +1,42 @@
+relationship 34f8155c-8634-48ff-9543-c5b9f3c1f489
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Story.'Due Date'
+	toColumn: LocalDateTable_ee3a9911-3d45-4577-90d1-46efd4b74c86.Date
+
+relationship f6e35f80-9b09-5150-f7dd-9779cd66a965
+	fromColumn: Story.Complexity
+	toColumn: 'Complexity Master'.Complexity
+
+relationship 7777b171-3d80-1433-8b2f-ce41598c6cfc
+	fromColumn: Story.Developer
+	toColumn: Developer_Assignee_Table.Developer
+
+relationship 25cb0125-8105-6332-4fe9-bc66bd05493d
+	fromColumn: Story.Status
+	toColumn: 'Status Master'.Status
+
+relationship f64b332d-304e-d586-6ff8-b539d98a7421
+	fromColumn: 'Manual Data'.SGID
+	toColumn: Developer_Assignee_Table.Developer
+
+relationship cd1f1a1a-68b8-4b7d-b0a1-c591d42c292d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calender.Date
+	toColumn: LocalDateTable_cc251f6b-5caa-4926-9b1c-8f7b66eb0b42.Date
+
+relationship be44e512-69b8-3618-e326-1a347d3e36d4
+	fromColumn: 'Manual Data'.Date
+	toColumn: Calender.Date
+
+relationship be298f4b-4ce5-2e42-0c95-b7e620a9c33d
+	fromColumn: Story.'Mapping Date'
+	toColumn: Calender.Date
+
+relationship 462a6466-d5c9-3f92-2a17-db21d6e2367f
+	fromColumn: 'Manual Data'.SGID
+	toColumn: 'Dim Devlopers'.SGID
+
+relationship 82a5f7ad-804b-a6c8-c9cd-e826c670e423
+	fromColumn: Story.Developer
+	toColumn: 'Dim Devlopers'.SGID
+

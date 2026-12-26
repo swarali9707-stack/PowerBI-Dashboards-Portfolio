@@ -1,0 +1,126 @@
+table Calender
+	lineageTag: 0d5e3c59-1221-4393-b2c6-0ff189417096
+
+	measure 'Week Title' =
+			
+			IF (
+			    ISFILTERED ( 'Calender'[WeekSlicer] ),
+			    "DATA TEAM WEEKLY PERFORMANCE | Week "
+			        & CONCATENATEX (
+			            VALUES ( 'Calender'[Week sort] ),
+			            'Calender'[Week sort],
+			            ", ",
+			            'Calender'[Week sort],
+			            ASC
+			        ),
+			    "DATA TEAM WEEKLY PERFORMANCE | All Weeks"
+			)
+		lineageTag: e380ff58-d4aa-4302-9e6e-f1ac9b7a78cc
+
+	measure 'Month Title' =
+			
+			IF (
+			    ISFILTERED ( 'Calender'[MonthSlicer] ),
+			    "DATA TEAM MONTHLY PERFORMANCE |  "
+			        & CONCATENATEX (
+			            VALUES ( 'Calender'[yr month] ),
+			            'Calender'[yr month],
+			            ", ",
+			            'Calender'[yr month],
+			            ASC
+			        ),
+			    "DATA TEAM MONTHLY PERFORMANCE | All Months"
+			)
+		lineageTag: 51e9d768-50bb-425d-b26c-d5c803aec4bb
+
+	column Date
+		formatString: Long Date
+		lineageTag: 42884900-9cf9-49d4-a143-4990b40780f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: cd1f1a1a-68b8-4b7d-b0a1-c591d42c292d
+			defaultHierarchy: LocalDateTable_cc251f6b-5caa-4926-9b1c-8f7b66eb0b42.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'yr month' = FORMAT(Calender[Date],"mmm-yy")
+		lineageTag: 4e854419-7bbd-44a3-ba45-f3709e5dcf71
+		summarizeBy: none
+		sortByColumn: 'yr month sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'yr month sort' = FORMAT(Calender[Date],"yyyymm")
+		dataType: int64
+		formatString: 0
+		lineageTag: e9b93379-9dac-46aa-9adf-d536fcfdd283
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week =
+			
+			"Wk " & FORMAT(WEEKNUM(Calender[Date],2),"00")
+		lineageTag: 22768c1a-1bf9-4664-b592-edaffd42d8f2
+		summarizeBy: none
+		sortByColumn: 'Week sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week sort' = WEEKNUM([Date], 2)
+		formatString: 0
+		lineageTag: 1e343490-b51d-408a-84e2-3f83aa70d43f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last 5 Weeks Flag' =
+			
+			VAR CurrentWeekStart =
+			    TODAY() - WEEKDAY(TODAY(), 2) + 1
+			VAR StartDate =
+			    CurrentWeekStart - 28   -- 4 previous weeks + current week
+			
+			RETURN
+			IF (
+			    'Calender'[Date] >= StartDate
+			        && 'Calender'[Date] < CurrentWeekStart + 7,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 89d99e8d-ef56-404d-ae42-6a94e6c574ba
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekSlicer =
+			
+			"Week " & FORMAT(WEEKNUM(Calender[Date],2),"00")
+		lineageTag: c849bb6b-d8bb-49c2-8ff6-80298a717c82
+		summarizeBy: none
+		sortByColumn: 'Week sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthSlicer =
+			
+			FORMAT(Calender[Date],"mmm-yy")
+		lineageTag: 2b51c725-09e4-4633-96ca-2befcdc1f889
+		summarizeBy: none
+		sortByColumn: 'yr month sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calender = calculated
+		mode: import
+		source = CALENDAR(MIN('Story'[Mapping Date]),MAX('Story'[Mapping Date]))
+
+	annotation PBI_Id = a709cb8992a3413e94a8876e02bea123
+

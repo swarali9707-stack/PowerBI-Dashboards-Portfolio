@@ -1,0 +1,53 @@
+table 'Dim Devlopers'
+	lineageTag: 73e69764-e15c-4a36-a815-c5b6024b9b24
+
+	column SGID
+		dataType: string
+		lineageTag: b3e03457-5004-456b-8897-8ee1e8610da4
+		summarizeBy: none
+		sourceColumn: SGID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Names
+		dataType: string
+		lineageTag: 346a202b-b5b7-4e3e-86d0-c9c47a7fd1e3
+		summarizeBy: none
+		sourceColumn: Names
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: string
+		lineageTag: 6e494383-8f1e-429e-8827-4cfc5af89e9a
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column Initials
+		dataType: string
+		lineageTag: cdcc0c6d-6380-4452-b697-239ae45b61a1
+		summarizeBy: none
+		sourceColumn: Initials
+		sortByColumn: Index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Devlopers' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "dim_developers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"SGID", "Names", "Index", "Initials"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"SGID", type text}, {"Names", type text}, {"Index", type text}, {"Initials", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

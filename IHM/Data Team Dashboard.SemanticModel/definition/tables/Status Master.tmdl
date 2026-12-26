@@ -1,0 +1,38 @@
+table 'Status Master'
+	lineageTag: 0b0149a7-5a98-446e-b248-970bd69a21fb
+
+	column Status
+		lineageTag: ea8d0acf-a500-4288-ba79-911a8c1ad66c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: a7db49d9-8820-4250-9073-c068ce76301f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Status Master' = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Status", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"In Progress", 1},
+				        {"Completed", 2}
+				        
+				    }
+				)
+				```
+
+	annotation PBI_Id = 104b9c7d8e6c478f9e57cd8890726d8c
+

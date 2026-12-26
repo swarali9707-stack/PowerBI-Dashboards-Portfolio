@@ -1,0 +1,37 @@
+table 'Complexity Master'
+	lineageTag: 4108086a-dbfb-4800-9bef-25de75c19a6f
+
+	column Complexity
+		lineageTag: ceadfeb8-d76b-4362-a114-7a8a28eb1fb6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Complexity]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: 0146fa19-b8a3-4a76-a5da-435d732a828a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Complexity Master' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Complexity", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"Simple", 1},
+				        {"Medium", 2},
+				        {"Complex", 3}
+				    }
+				)
+
+	annotation PBI_Id = c2a08dbb8eaf4967b86081885efbffb5
+

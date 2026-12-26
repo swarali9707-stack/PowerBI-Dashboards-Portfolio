@@ -33,3 +33,17 @@ An end-to-end IT Support Level 2 (N2), **SAP IDOC/EDI**, and **FI-CO Process Mon
 [![Support N2 Dashboard Preview](./SupportN2/docs/screenshots/01-kpi-homepage.png)](./SupportN2/README.md)
 
 **[Explore Support N2 documentation & all 4 screenshots →](./SupportN2/README.md)**
+
+---
+
+### 3. [Data Team Dashboard — Weekly & Monthly Engineering KPIs](./IHM/README.md)
+
+A sleek **Data Team Performance & Delivery Dashboard** built from **SharePoint (Excel)** data sources *(substituted with synthetic CSV datasets in this public portfolio copy)* featuring **Deneb (Vega)** custom visuals.
+
+- **Scale:** 2 report pages (`Weekly Report`, `Monthly Report`) · 3 source tables + 5 calculated tables
+- **Tech Stack:** `Power BI` · `PBIP` · `TMDL` · `DAX` · `Power Query (M)` · `Deneb / Vega` · `SharePoint`
+- **Highlights:** Bug vs. Change mix, Functional vs. Technical coverage, developer complexity matrices (`Simple` / `Medium` / `Complex`), quality reopen/regression tracking, and code review participation.
+
+[![Data Team Dashboard Preview](./IHM/docs/screenshots/01-weekly-report.png)](./IHM/README.md)
+
+**[Explore Data Team Dashboard documentation & screenshots →](./IHM/README.md)**

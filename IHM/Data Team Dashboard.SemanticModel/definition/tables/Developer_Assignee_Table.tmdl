@@ -1,0 +1,31 @@
+table Developer_Assignee_Table
+	lineageTag: a7b1d25c-b948-4e8b-aba6-f742d1d5b184
+
+	column Developer
+		lineageTag: dc7db829-9b51-4c4d-acca-8fdce3ae8cbb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Story[Developer]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assignee Names'
+		lineageTag: f801754c-db85-4119-9741-22714f920155
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Story[Assignee Names]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Developer_Assignee_Table = calculated
+		mode: import
+		source =
+				
+				SUMMARIZE (
+				    'Story',
+				    'Story'[Developer],
+				    'Story'[Assignee Names]
+				)
+
+	annotation PBI_Id = b523982d0e274751b528c7c9bd693660
+
