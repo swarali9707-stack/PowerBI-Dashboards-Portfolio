@@ -1,0 +1,94 @@
+table WPUFIB
+	lineageTag: a67cfd24-9f88-4c91-af52-ecd7013d875e
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a53b1707-1881-4784-9583-de0840a93cfd
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		variation Variation
+			isDefault
+			relationship: 5ec445fd-727d-4bfa-ad14-6d38fd147c51
+			defaultHierarchy: LocalDateTable_e3546cab-ca4f-40fb-8e26-fed1a43d897a.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Region
+		dataType: int64
+		formatString: 0
+		lineageTag: 555a570e-3d4a-4ce2-b6d0-c748ca9948b3
+		summarizeBy: sum
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant
+		dataType: string
+		lineageTag: 2858a234-8cbb-4aaa-96b0-b6119b9a22a2
+		summarizeBy: none
+		sourceColumn: Consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 44bcf92e-f577-40cf-8db1-17ae9ba92c6a
+		summarizeBy: none
+		sourceColumn: Resolved Date
+
+		variation Variation
+			isDefault
+			relationship: 41cd4196-edb9-49f0-b7b0-4316d19fa9f4
+			defaultHierarchy: LocalDateTable_40204213-ba4c-424d-bbd8-c84ff247f0e8.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Temps De Traitement Num' =
+			
+			VAR DiffDays = DATEDIFF('WPUFIB'[Date de création],'WPUFIB'[Resolved Date],DAY)
+			RETURN
+			IF(ISBLANK(DiffDays), BLANK(), DiffDays)
+		formatString: 0
+		lineageTag: a086530c-2f68-4618-8988-90e5acacba35
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Process
+		dataType: string
+		lineageTag: c89bc5e8-76c9-4623-a981-4bce93b0ac9e
+		summarizeBy: none
+		sourceColumn: Process
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motif
+		dataType: string
+		lineageTag: e9aee39b-9c28-484f-9b20-f9dbe2c66c27
+		summarizeBy: none
+		sourceColumn: Motif
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WPUFIB = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "wpufib.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Date de création", "Region", "Consultant", "Resolved Date", "Process", "Motif"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Date de création", type date}, {"Region", Int64.Type}, {"Consultant", type text}, {"Resolved Date", type date}, {"Process", type text}, {"Motif", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

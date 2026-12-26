@@ -1,0 +1,256 @@
+table Mesures
+	lineageTag: abccdb96-ad9e-4384-a199-61189a603938
+
+	measure 'Nbr de sollicitation N2' =
+			
+			CALCULATE(DISTINCTCOUNT('Dim Sollicitations'[key]),'Dim Sollicitations'[AGD/ENT] ="Agence")
+		formatString: #,0
+		displayFolder: Agence
+		lineageTag: 42b65b49-73e6-4592-a394-7fef86c04e2f
+
+	measure 'Nbr de tickets résolus N2' =
+			
+			CALCULATE(DISTINCTCOUNT('Dim Résolus_New'[key]),'Dim Résolus_New'[AGD/ENT] = "Agence")
+		formatString: 0
+		displayFolder: Agence
+		lineageTag: 07dccf27-8193-4a66-b6fe-193b49072a61
+
+	measure 'Nbr de tickets traités N2' = [Escalades transferes count] + [Nbr de tickets résolus N2]
+		formatString: 0
+		lineageTag: e3fc7681-402a-4055-b02f-89808b91441f
+
+	measure 'tickets créés appels' = CALCULATE( DISTINCTCOUNT('JSD-SGDBF_Agence'[Clé]),'JSD-SGDBF_Agence'[Cannal] = "jira")
+		formatString: 0
+		lineageTag: 31ec6b3a-8c86-49ff-86d0-475122a22d52
+
+	measure 'reuoverts Count' = CALCULATE(DISTINCTCOUNT('Réouverts_Agence'[key]),USERELATIONSHIP('Calendrier'[Date],'Réouverts_Agence'[created]))
+		formatString: 0
+		lineageTag: dda63dc8-13c2-4c44-816b-2f110081e72f
+
+	measure 'Count of Production Tickets' = [Nbr de tickets résolus N2] + [Escalades transferes count]
+		formatString: #,0
+		displayFolder: Agence
+		lineageTag: 1a4ac57c-0905-46d4-8abf-992fe0e64ff3
+
+	measure 'Escalades transferes count' = CALCULATE(COUNT('Escaladés Transférés_Agence'[key]),USERELATIONSHIP('Calendrier'[Date],'Escaladés Transférés_Agence'[Date]))
+		formatString: 0
+		displayFolder: Agence
+		lineageTag: 1f6a0080-8245-4179-a5b0-aa559da85601
+
+	measure 'Taux de réouverture' = ([Nbr de tickets résolus N2]/[reuoverts Count])/100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0223af7a-a5f5-40f5-9621-d2b19a697dd7
+		dataCategory: Uncategorized
+
+	measure 'Nbr de sollicitation N2_' =
+			
+			CALCULATE(DISTINCTCOUNT('Dim Sollicitations'[key]),'Dim Sollicitations'[AGD/ENT] ="ENT")
+		formatString: 0
+		displayFolder: Entrepot
+		lineageTag: 05d52a92-2056-48a1-b94f-8b5bc79cff4f
+
+	measure 'Nbr de tickets résolus N2_' =
+			
+			CALCULATE(DISTINCTCOUNT('Dim Résolus_New'[key]),'Dim Résolus_New'[AGD/ENT] = "ENT")
+		formatString: 0
+		displayFolder: Entrepot
+		lineageTag: 12baba41-6e15-4b68-8eb4-460627284719
+
+	measure 'ENT CREE Count' = CALCULATE(COUNT('Dim AGD/ENT Cree'[key]),'Dim AGD/ENT Cree'[AGD/ENT] = "ENT")
+		formatString: 0
+		displayFolder: Entrepot
+		lineageTag: 6e65df72-f7ae-4f19-8ca8-12bbfc4acb5e
+
+	measure 'Prduction Count' = [ENT CREE Count] + [Nbr de tickets résolus N2_]
+		formatString: 0
+		displayFolder: Entrepot
+		lineageTag: b02f92fd-522f-41f1-9dd3-3e84e85803da
+
+	measure 'ENT/AGD Cree' = COUNT('Dim AGD/ENT Cree'[key])
+		formatString: 0
+		displayFolder: Total
+		lineageTag: 3fa798eb-9cf1-48aa-8855-4ffde7d1bee4
+
+	measure 'Nbr De Sollicitations Total' = [Nbr de sollicitation N2] + [Nbr de sollicitation N2_]
+		formatString: 0
+		displayFolder: Total
+		lineageTag: 2b1bb955-e261-4458-9135-a49ead335f6b
+
+	measure 'Nbr de tickets résolus N2 Total' = [Nbr de tickets résolus N2] + [Nbr de tickets résolus N2_]
+		formatString: #,0
+		displayFolder: Total
+		lineageTag: af6aa55a-9645-4ff7-82ba-8158118dac71
+
+	measure 'Total_Count of Production Tickets' = [Nbr de tickets résolus N2] + [Escalades transferes count] + [Nbr de tickets résolus N2_]
+		formatString: #,0
+		displayFolder: Total
+		lineageTag: 2f3302f1-71c3-47fa-950f-dd534e8b72b8
+
+	measure 'Total Messages' = COUNT('Idoc Entrepôt'[Type de message])
+		formatString: 0
+		lineageTag: e59da880-fad7-4e74-834a-120499acaca8
+
+	measure 'Total Motifs_Errer_Rappros' = COUNT('Erreurs rappro'[Motif])
+		formatString: #,0
+		lineageTag: ca3e2aea-c04d-4981-ad08-abe65a92f466
+
+	measure 'Total motifs_DZ' = COUNT('Sanity check des DZ'[Replaced0])
+		formatString: #,0
+		lineageTag: cb50a121-dd87-472d-bb91-8760aca76796
+
+	measure 'Total Motifs_ZT' = COUNT('ZT sans référence de cde'[Motif])
+		formatString: #,0
+		lineageTag: 359a2221-9512-4a60-bde3-806e679438ae
+
+	measure 'Total Motifs_2366' = COUNT('Traitement rejets 2366'[Motif])
+		formatString: #,0
+		lineageTag: 4151a0df-1d03-4e65-8d47-157a58dc2334
+
+	measure 'Nb écritures comparés_PNS' = SUM(PNS_Extracted[Nombre total d'objets])
+		formatString: #,0
+		lineageTag: 6c010741-c382-4436-9579-4e1b0d9a877b
+
+	measure 'Double remb_DZ' = CALCULATE(COUNT('Sanity check des DZ'[Replaced0]),'Sanity check des DZ'[Type de sanity] = "Double Remb")
+		formatString: 0
+		lineageTag: 4c6c5ffd-f90d-4fdd-b31f-cfb57683afe0
+
+	measure 'DZ sans Facture_DZ' = CALCULATE(COUNT('Sanity check des DZ'[Replaced0]),'Sanity check des DZ'[Type de sanity] = "DZ sans facture")
+		formatString: 0
+		lineageTag: 7d06df78-6d55-4bec-bb4e-9d8e22450cea
+
+	measure 'DZ sans avoir_DZ' = CALCULATE(COUNT('Sanity check des DZ'[Replaced0]),'Sanity check des DZ'[Type de sanity] = "DZ sans avoir")
+		formatString: 0
+		lineageTag: 4c54cd38-254f-4842-aee8-5b488322f968
+
+	measure 'Demande crétion client_2366' = CALCULATE(COUNT('Traitement rejets 2366'[Motif]),'Traitement rejets 2366'[Motif] = "Demande crétion client")
+		formatString: 0
+		lineageTag: 26b93d09-e389-46f6-b29a-8348d5b8634f
+
+	measure AGD-48742_2366 = CALCULATE(COUNT('Traitement rejets 2366'[Motif]),'Traitement rejets 2366'[Motif] = "AGD-48742")
+		formatString: 0
+		lineageTag: 16d51f3c-7c67-4009-b070-5b320b78a9fe
+
+	measure 'à analyser_2366' = CALCULATE(COUNT('Traitement rejets 2366'[Motif]),'Traitement rejets 2366'[Motif] = "à analyser")
+		formatString: 0
+		lineageTag: 98782461-6314-49ae-8ac4-d1c13688157e
+
+	measure RAS_2366 = CALCULATE(COUNT('Traitement rejets 2366'[Motif]),'Traitement rejets 2366'[Motif] = "RAS")
+		formatString: 0
+		lineageTag: f2128544-11a7-4083-9d39-39feed62f43e
+
+	measure 'AGD à créer_2366' = CALCULATE(COUNT('Traitement rejets 2366'[Motif]),'Traitement rejets 2366'[Motif] = "AGD à créer")
+		formatString: 0
+		lineageTag: 2acfcf57-cad3-4396-98c3-ed0cf90e32b9
+
+	measure 'Total Messages_Idoc Flux' = COUNTROWS('DESADV')
+		formatString: #,0
+		lineageTag: 2a022c15-5b49-48ea-94dd-9bc57a8fdd86
+
+	measure 'Idoc Flux Total Motif''s' = COUNT( 'DESADV'[Motif])
+		formatString: 0
+		lineageTag: b8481673-0e3c-41b7-bc3c-5f7835ad7ced
+
+	measure 'Total Motif_IDOC' = COUNT('IDOC Table'[Motif])
+		formatString: 0
+		lineageTag: c6f6a41a-74d4-4537-b03b-7cf641f84730
+
+	measure Nombre_lignes_erreurs_creees = ```
+			
+			CALCULATE(
+			    COUNTROWS('Erreurs rappro'),
+			    KEEPFILTERS(VALUES(Calendrier[YR Month]))
+			)
+			
+			```
+		formatString: 0
+		lineageTag: fef47506-8b28-45ab-92d7-3bfc43f72a67
+
+	measure 'Count of Production Tickets_Assignee' = [Nbr de tickets résolus N2] + [Escalades transferes count]
+		formatString: 0
+		displayFolder: Agence
+		lineageTag: 36259708-fedd-4fd4-8366-c7f690a796c9
+
+	measure 'Total Motif_IDOC Entropot' = COUNT('Idoc Entrepôt'[Motif])
+		formatString: 0
+		lineageTag: a3d52f80-1802-4336-aad0-e28f410b5f98
+
+	measure 'Total FICO Opening Count' = if(ISBLANK(COUNT('FICO All Processes'[Region])),0,COUNT('FICO All Processes'[Region]))
+		formatString: #,0
+		lineageTag: eb5967d2-86b5-4712-b1c6-2093f4150026
+
+	measure 'Number of FICO lines to be treated' =
+			
+			if(ISBLANK(CALCULATE(
+			    COUNTA('FICO All Processes'[Region]),
+			    'FICO All Processes'[Consultant] IN {
+			        "Consultant 01", "Consultant 02", "Consultant 03",
+			        "Consultant 04", "Consultant 05", "Consultant 06"
+			    }
+			)),0,CALCULATE(
+			    COUNTA('FICO All Processes'[Region]),
+			    'FICO All Processes'[Consultant] IN {
+			        "Consultant 01", "Consultant 02", "Consultant 03",
+			        "Consultant 04", "Consultant 05", "Consultant 06"
+			    }
+			)
+			)
+		formatString: 0
+		displayFolder: Total
+		lineageTag: f8c4481e-a9de-40cf-8674-b333095803f6
+
+	measure 'Number of FICO lines resolved J+1' =
+			if(ISBLANK(
+			CALCULATE(
+			    COUNTA('FICO All Processes'[Region]),
+			    'FICO All Processes'[Consultant] IN {
+			        "Consultant 01", "Consultant 02", "Consultant 03",
+			        "Consultant 04", "Consultant 05", "Consultant 06"
+			    }
+			)),0,CALCULATE(
+			    COUNTA('FICO All Processes'[Region]),
+			    'FICO All Processes'[Consultant] IN {
+			        "Consultant 01", "Consultant 02", "Consultant 03",
+			        "Consultant 04", "Consultant 05", "Consultant 06"
+			    }
+			)
+			)
+		formatString: #,0
+		displayFolder: Total
+		lineageTag: ba074d9c-20f9-48f9-a7f9-7d45063642c1
+
+	measure '% de lignes résolues FICO' = DIVIDE([Number of FICO lines resolved J+1],[Nombre de lignes résolues_])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Total
+		lineageTag: ee7fc642-cf93-47c7-be92-cb808f97d780
+
+	measure '% Resolution (Agence)' = CALCULATE(DIVIDE(COUNT('Good TTR (Agence)'[key]), COUNT('Nb of Tickets (Agence)'[key])))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Agence
+		lineageTag: fc706e3e-dfd6-44d0-9fbd-cd01414ca3dc
+
+	measure 'AGD CREE Count' = CALCULATE(COUNT('Dim AGD/ENT Cree'[key]),'Dim AGD/ENT Cree'[AGD/ENT] = "Agence")
+		formatString: 0
+		displayFolder: Agence
+		lineageTag: 533537fa-2d94-4e09-9be5-488bf15c0705
+
+	measure '% ReOpened' = DIVIDE([reuoverts Count],COUNT(Production[key]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 84ff8aa3-b7b8-4770-a747-ea0bb29fcc43
+
+	measure '% Escalated' = DIVIDE([Escalades transferes count],COUNT(Production[key]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 62128f89-9618-4d2a-9d04-c82b556450f5
+
+	partition Mesures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t]),
+				    #"Colonnes supprimées" = Table.RemoveColumns(Source,{"Colonne 1"})
+				in
+				    #"Colonnes supprimées"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

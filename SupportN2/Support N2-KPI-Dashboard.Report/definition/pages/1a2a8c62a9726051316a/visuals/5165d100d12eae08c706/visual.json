@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "5165d100d12eae08c706",
+  "position": {
+    "x": 254.97567304668326,
+    "y": 139.43355119825708,
+    "z": 2000,
+    "height": 645.91328298734572,
+    "width": 1003.1088082901554,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "AGProduction_week",
+    "groupMode": "ScaleMode"
+  }
+}

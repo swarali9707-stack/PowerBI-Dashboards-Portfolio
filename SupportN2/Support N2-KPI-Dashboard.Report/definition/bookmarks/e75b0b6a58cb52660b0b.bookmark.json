@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "PNS_Week",
+  "name": "e75b0b6a58cb52660b0b",
+  "options": {
+    "targetVisualNames": [
+      "acad9382e08084e58a99",
+      "d459c56f7080c2a04ede",
+      "2972ecc537b1a5c483ca",
+      "8095561768aa005c0a70"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "662ade5b06895b02da03",
+    "sections": {
+      "662ade5b06895b02da03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "acad9382e08084e58a99": {
+            "isHidden": false
+          },
+          "c97e05215d5610c316ae": {
+            "isHidden": true
+          },
+          "4e78f21336148b01417a": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

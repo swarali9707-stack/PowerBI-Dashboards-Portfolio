@@ -1,0 +1,149 @@
+table 'JSDSGDBF HIST_Agence'
+	lineageTag: 6adbbc50-239f-48cb-b30b-51abc35121a9
+
+	column Clé
+		dataType: string
+		lineageTag: 5028a21f-e628-4daa-ae26-71ff8908d94d
+		summarizeBy: none
+		sourceColumn: Clé
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 95a7a21d-11f7-487f-b4ca-16fcf2cd6f80
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		variation Variation
+			isDefault
+			relationship: dc5635e4-2936-463f-9946-9b22f129473f
+			defaultHierarchy: LocalDateTable_d7f38269-9482-40ab-87d5-4b02b98c6e4d.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Auteur_ID
+		dataType: string
+		lineageTag: a2427b9b-b4ba-403d-9910-c22b64bdc5d4
+		summarizeBy: none
+		sourceColumn: Auteur_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Auteur
+		dataType: string
+		lineageTag: b338d559-162f-44f3-b088-ebd4aad86d17
+		summarizeBy: none
+		sourceColumn: Auteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création_His'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 61061725-a23d-47e4-afa4-1941d1cfae50
+		summarizeBy: none
+		sourceColumn: Date de création_His
+
+		variation Variation
+			isDefault
+			relationship: 26b4fe1c-2f5d-4f02-b255-3ced11ceafcf
+			defaultHierarchy: LocalDateTable_c521b0dd-5403-4326-972d-b410c6b49e99.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Champs
+		dataType: string
+		lineageTag: 2aeab213-d5ff-4029-bd2f-dfcab5cc3148
+		summarizeBy: none
+		sourceColumn: Champs
+
+		annotation SummarizationSetBy = Automatic
+
+	column fieldtype
+		dataType: string
+		lineageTag: b0e0ece0-bfa3-484f-851f-4cf454b20e91
+		summarizeBy: none
+		sourceColumn: fieldtype
+
+		annotation SummarizationSetBy = Automatic
+
+	column From
+		dataType: string
+		lineageTag: 3b88bbae-4818-426f-abc8-bb56c2b1b4e8
+		summarizeBy: none
+		sourceColumn: From
+
+		annotation SummarizationSetBy = Automatic
+
+	column To
+		dataType: string
+		lineageTag: f76d1950-2cb7-4563-908b-a311887cae65
+		summarizeBy: none
+		sourceColumn: To
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date et Heure de création'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 62e04adc-4a87-4ea5-8c22-3b00d9a32808
+		summarizeBy: none
+		sourceColumn: Date et Heure de création
+
+		variation Variation
+			isDefault
+			relationship: b64f945a-799c-4f08-acf7-2828bb592df1
+			defaultHierarchy: LocalDateTable_6c452bed-8697-4b05-bd79-446aea66ac21.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribut
+		dataType: string
+		lineageTag: 329532b4-8f03-4193-a21d-52281ff2fe9c
+		summarizeBy: none
+		sourceColumn: Attribut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur
+		dataType: int64
+		formatString: 0
+		lineageTag: c6eda1de-6e53-4975-9c0f-42c0d6c1f6a2
+		summarizeBy: sum
+		sourceColumn: Valeur
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de resolution' = RELATED('JSD-SGDBF_Agence'[Date de résolution])
+		formatString: General Date
+		lineageTag: 2e471eee-487e-48a6-82f7-cf1fe3616b76
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 2e0a601f-8ec2-46ea-b607-1c4b2c3374fc
+			defaultHierarchy: LocalDateTable_aab952e7-f4cb-49ea-afc1-6e84372455d8.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'JSDSGDBF HIST_Agence' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "jsd_hist_agence.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Clé", "Date de création", "Auteur_ID", "Auteur", "Date de création_His", "Champs", "fieldtype", "From", "To", "Date et Heure de création", "Attribut", "Valeur"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Clé", type text}, {"Date de création", type date}, {"Auteur_ID", type text}, {"Auteur", type text}, {"Date de création_His", type date}, {"Champs", type text}, {"fieldtype", type text}, {"From", type text}, {"To", type text}, {"Date et Heure de création", type datetime}, {"Attribut", type text}, {"Valeur", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,99 @@
+table 'Backlog Automation'
+	lineageTag: daa205bc-84a9-40c0-acab-ae14cb49fee5
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c21bfd05-d7fd-48a2-92a0-82f507337e37
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 3d08aef4-e936-42ce-96ea-8c85329d3858
+			defaultHierarchy: LocalDateTable_9ed050ad-3b0a-445c-9dfa-44f7266ce3af.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: d91ad13b-9d72-481a-a4ea-4c31b4cea8ca
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assignee
+		dataType: string
+		lineageTag: 272b2a9a-a6c9-46a8-bbaa-6bdc078848b8
+		summarizeBy: none
+		sourceColumn: Assignee
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Previous Date' =
+			
+			'Backlog Automation'[Date] - 1
+		formatString: Short Date
+		lineageTag: 31850db5-5aa0-4631-98dc-c0cf5fc5e18b
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Key
+		dataType: string
+		lineageTag: 31418399-13bc-4517-ba5c-d0c8211cca6b
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Affectation Groupe'
+		dataType: string
+		lineageTag: 30a51bea-6069-4044-ba63-fe174ba69c36
+		summarizeBy: none
+		sourceColumn: Affectation Groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domaine
+		dataType: string
+		lineageTag: e822027b-d816-49a8-99ab-0e18a4a4eff9
+		summarizeBy: none
+		sourceColumn: Domaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type =
+			
+			IF(
+			    CONTAINSSTRING([Affectation Groupe], "ENT"),
+			    "Entrepot",
+			    "Agence"
+			)
+		lineageTag: 4dc39895-8521-4ce9-b348-093a2a7c2df6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Backlog Automation' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "backlog_automation.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Date", "Status", "Assignee", "Key", "Affectation Groupe", "Domaine"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Date", type date}, {"Status", type text}, {"Assignee", type text}, {"Key", type text}, {"Affectation Groupe", type text}, {"Domaine", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

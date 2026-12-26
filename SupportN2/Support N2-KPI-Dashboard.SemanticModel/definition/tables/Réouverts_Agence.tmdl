@@ -1,0 +1,61 @@
+table Réouverts_Agence
+	lineageTag: 50a7654b-7c68-4838-99a3-236f1fccf458
+
+	column key
+		dataType: string
+		lineageTag: 814a4db9-c897-4d32-a6b9-e2e42eda7042
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: 616b743a-8a39-4914-aeec-1da8f3b795a8
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsable
+		dataType: string
+		lineageTag: 643bb723-3946-42d1-8546-fcce39f1227e
+		summarizeBy: none
+		sourceColumn: Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column created
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8f56884e-b082-406f-990d-41e5931d6aa0
+		summarizeBy: none
+		sourceColumn: created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Domaine
+		dataType: string
+		lineageTag: 2bbdb47c-bd50-47ca-8137-22dba620d0be
+		summarizeBy: none
+		sourceColumn: Domaine
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Réouverts_Agence = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "reouverts_agence.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "ID", "Responsable", "created", "Domaine"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"ID", type text}, {"Responsable", type text}, {"created", type date}, {"Domaine", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

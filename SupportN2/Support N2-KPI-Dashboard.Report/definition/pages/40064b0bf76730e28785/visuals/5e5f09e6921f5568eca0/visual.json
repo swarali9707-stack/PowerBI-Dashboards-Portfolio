@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "5e5f09e6921f5568eca0",
+  "position": {
+    "x": 247.83001607175387,
+    "y": 135.30032123158978,
+    "z": 4000,
+    "height": 654.86569522191894,
+    "width": 1021.968253968254,
+    "tabOrder": 22000
+  },
+  "visualGroup": {
+    "displayName": "AGD créés_Agence",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

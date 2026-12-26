@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "0be674d80446d0e16a37",
+  "position": {
+    "x": 248.94307662810218,
+    "y": 137.76903477393282,
+    "z": 15000,
+    "height": 646.9208917561208,
+    "width": 1009.4922534654422,
+    "tabOrder": 15000
+  },
+  "visualGroup": {
+    "displayName": "Ent Cree",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

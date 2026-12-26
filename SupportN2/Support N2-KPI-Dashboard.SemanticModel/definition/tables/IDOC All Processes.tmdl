@@ -1,0 +1,93 @@
+table 'IDOC All Processes'
+	lineageTag: e15fd180-fd3a-4d3a-9a7c-2a2e1f405c21
+
+	measure '% de lignes résolues' = DIVIDE(SUM('IDOC All Processes'[Resolved]),SUM('IDOC All Processes'[Opening Count]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1ca0047e-bf5d-47c1-8c22-abc0731e96fa
+
+	measure 'Total IDOC Opening Count' = (SUM('IDOC All Processes'[Total Opening Count]))
+		formatString: 0
+		lineageTag: c60e0e7c-e59d-42d2-936b-03ecc73ee91e
+
+	measure '% Resolved' = DIVIDE(SUM('IDOC All Processes'[Resolved]),SUM('IDOC All Processes'[Opening Count]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c1a27395-c690-4334-91e7-27047e9e886d
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c196d0a7-20a8-454b-b6c9-3e667f8ccc4b
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Error Type'
+		dataType: string
+		lineageTag: db20806f-757f-48fa-b7f9-ddea3b5826a5
+		summarizeBy: none
+		sourceColumn: Error Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Opening Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0477e2fc-194a-410f-9c59-c1fe030b6b1f
+		summarizeBy: sum
+		sourceColumn: Total Opening Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Opening Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: d78bb4ea-695f-42f3-9e47-05159cb69417
+		summarizeBy: sum
+		sourceColumn: Opening Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resolved
+		dataType: int64
+		formatString: #,0
+		lineageTag: ea5add8d-c01a-4b5a-978c-0799e9938ded
+		summarizeBy: sum
+		sourceColumn: Resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Process Type'
+		dataType: string
+		lineageTag: ac254b7e-9c0b-4f83-b61c-0b58f23d6b70
+		summarizeBy: none
+		sourceColumn: Process Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Error
+		dataType: int64
+		formatString: 0
+		lineageTag: 442690c9-2669-4722-b320-cfae43eba1c4
+		summarizeBy: sum
+		sourceColumn: Error
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'IDOC All Processes' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "idoc_all_processes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Date", "Error Type", "Total Opening Count", "Opening Count", "Resolved", "Process Type", "Error"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Date", type date}, {"Error Type", type text}, {"Total Opening Count", Int64.Type}, {"Opening Count", Int64.Type}, {"Resolved", Int64.Type}, {"Process Type", type text}, {"Error", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

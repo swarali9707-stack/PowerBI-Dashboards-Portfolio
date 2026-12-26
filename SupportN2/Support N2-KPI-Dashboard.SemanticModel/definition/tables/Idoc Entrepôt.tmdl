@@ -1,0 +1,59 @@
+table 'Idoc Entrepôt'
+	lineageTag: 98a6e617-5e2d-459d-a104-eff0c57a6db5
+
+	column Site
+		dataType: string
+		lineageTag: f94dc008-89b4-4150-9ee0-ba0a8a743434
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type de message'
+		dataType: string
+		lineageTag: 4bb5325f-b5c5-4a82-a4a8-cd6a2e34c75b
+		summarizeBy: none
+		sourceColumn: Type de message
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b09b87f7-0ba8-4b93-8ebe-2036e9897043
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Motif
+		dataType: string
+		lineageTag: 010bf46d-c1ba-4aa5-8276-8790c54a0708
+		summarizeBy: none
+		sourceColumn: Motif
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Yr Month' = FORMAT('Idoc Entrepôt'[Date de création],"mmm yy")
+		lineageTag: 6de6b2e5-d229-4e13-8285-6a3e089e4dd1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Idoc Entrepôt' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "idoc_entrepot.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Site", "Type de message", "Date de création", "Motif"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Site", type text}, {"Type de message", type text}, {"Date de création", type date}, {"Motif", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

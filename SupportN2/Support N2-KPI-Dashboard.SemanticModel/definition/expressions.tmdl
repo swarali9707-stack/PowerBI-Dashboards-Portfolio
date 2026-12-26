@@ -1,0 +1,7 @@
+expression SampleDataPath = "C:\PBI-GitHub\PowerBI-Portfolio\SupportN2\sample_data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8a1c4d2e-9b3f-4e7a-a120-000000000002
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

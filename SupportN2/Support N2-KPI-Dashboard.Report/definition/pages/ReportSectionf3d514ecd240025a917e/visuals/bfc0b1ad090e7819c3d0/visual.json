@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "bfc0b1ad090e7819c3d0",
+  "position": {
+    "x": 237.83522633906051,
+    "y": 138.15873015873015,
+    "z": 7000,
+    "height": 653.131706625119,
+    "width": 1041.6820829766355,
+    "tabOrder": 20000
+  },
+  "visualGroup": {
+    "displayName": "Tickets escaladés",
+    "groupMode": "ScaleMode"
+  }
+}

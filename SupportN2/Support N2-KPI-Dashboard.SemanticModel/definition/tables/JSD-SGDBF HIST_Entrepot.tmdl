@@ -1,0 +1,124 @@
+table 'JSD-SGDBF HIST_Entrepot'
+	lineageTag: d5420614-0383-4820-a9f6-5a9415fb6ecb
+
+	column Clé
+		dataType: string
+		lineageTag: 65d6ceae-f2b7-45e6-8aad-2975f36be3e6
+		summarizeBy: none
+		sourceColumn: Clé
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3ac1fe21-d5f1-4188-8ae7-97a5cb662ee7
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		variation Variation
+			isDefault
+			relationship: 03c044f1-d681-48e4-a619-b3999979c145
+			defaultHierarchy: LocalDateTable_1bfc2e8e-8589-4f6a-9d36-dbfe6e27020b.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date de création_His'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4ac93cee-19aa-4a13-a550-f24432f0e3a8
+		summarizeBy: none
+		sourceColumn: Date de création_His
+
+		variation Variation
+			isDefault
+			relationship: a8ada478-8a91-4220-9063-50660e3d3b76
+			defaultHierarchy: LocalDateTable_ecccab55-fc23-4d47-9817-1b5f7552e002.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Champs
+		dataType: string
+		lineageTag: b75efabe-5b83-44dd-b432-3f3cc54ece98
+		summarizeBy: none
+		sourceColumn: Champs
+
+		annotation SummarizationSetBy = Automatic
+
+	column From
+		dataType: string
+		lineageTag: 50baf644-85e0-4b58-8d42-5c27b18937f8
+		summarizeBy: none
+		sourceColumn: From
+
+		annotation SummarizationSetBy = Automatic
+
+	column To
+		dataType: string
+		lineageTag: 9e4dffa0-c043-400b-943c-3c341286fa50
+		summarizeBy: none
+		sourceColumn: To
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date et Heure de création'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0f7ff7da-3351-4e46-bb08-4f3b924a367a
+		summarizeBy: none
+		sourceColumn: Date et Heure de création
+
+		variation Variation
+			isDefault
+			relationship: 6af6d561-fde5-449b-92f4-2a443ffc1459
+			defaultHierarchy: LocalDateTable_a2f27803-696d-47c6-add2-23daed9387ca.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribut
+		dataType: string
+		lineageTag: c7e43d53-4294-4de0-8be6-2e27380f4914
+		summarizeBy: none
+		sourceColumn: Attribut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur
+		dataType: int64
+		formatString: 0
+		lineageTag: ef7e0e1f-4c81-4bf7-ae36-861af68db24b
+		summarizeBy: sum
+		sourceColumn: Valeur
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de resolution' = RELATED('JSD-SGDBF_Entrepot'[Date de résolution])
+		lineageTag: b9d24f52-0c43-4bbf-9e79-c12e1582a39e
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 46c8a685-9cb1-4227-a5e1-81200dd0d59b
+			defaultHierarchy: LocalDateTable_7347f23b-4c45-4276-aafe-311da1b6f969.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'JSD-SGDBF HIST_Entrepot' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "jsd_hist_entrepot.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Clé", "Date de création", "Date de création_His", "Champs", "From", "To", "Date et Heure de création", "Attribut", "Valeur"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Clé", type text}, {"Date de création", type date}, {"Date de création_His", type date}, {"Champs", type text}, {"From", type text}, {"To", type text}, {"Date et Heure de création", type datetime}, {"Attribut", type text}, {"Valeur", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

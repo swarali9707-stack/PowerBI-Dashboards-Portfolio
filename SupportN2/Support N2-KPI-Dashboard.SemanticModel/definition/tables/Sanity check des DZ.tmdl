@@ -1,0 +1,103 @@
+table 'Sanity check des DZ'
+	lineageTag: 8b999349-674c-463f-8528-f838a8a85d47
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c980387f-1f50-4d6b-a21b-ca865bd17975
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Region
+		dataType: int64
+		formatString: 0
+		lineageTag: 93b8aa32-be71-458b-9dc9-320c9952bb53
+		summarizeBy: sum
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type de sanity'
+		dataType: string
+		lineageTag: bfb9ca09-64e7-47a5-8252-146638a0d1fc
+		summarizeBy: none
+		sourceColumn: Type de sanity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant
+		dataType: string
+		lineageTag: 177acba8-44f9-4c39-8b50-00bdeb17caa1
+		summarizeBy: none
+		sourceColumn: Consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motif
+		dataType: string
+		lineageTag: 29bd3afa-4875-45fe-8a84-ef9d5321204a
+		summarizeBy: none
+		sourceColumn: Motif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Replaced0 = IF('Sanity check des DZ'[Motif] = "0","à analyser",'Sanity check des DZ'[Motif])
+		lineageTag: f8b6b5af-e77f-4304-ac88-f5e8099b3f4a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 35968efc-9ae9-48f3-8703-fae510cdd011
+		summarizeBy: none
+		sourceColumn: Resolved Date
+
+		variation Variation
+			isDefault
+			relationship: 801762fa-3a31-4b81-aed3-5ffe7fb5ea46
+			defaultHierarchy: LocalDateTable_f71e5f2c-1418-40b3-a735-c7e588972158.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Temps De Traitement Num' =
+			
+			VAR DiffDays = DATEDIFF('Sanity check des DZ'[Date de création],'Sanity check des DZ'[Resolved Date],DAY)
+			RETURN
+			IF(ISBLANK(DiffDays), BLANK(), DiffDays)
+		formatString: 0
+		lineageTag: fd64af8c-75ff-4794-a7c4-ab48334050c1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Process
+		dataType: string
+		lineageTag: 9a46cfd5-1ed7-4492-b1ec-0cc630e8d61a
+		summarizeBy: none
+		sourceColumn: Process
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sanity check des DZ' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "sanity_check_dz.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Date de création", "Region", "Type de sanity", "Consultant", "Motif", "Resolved Date", "Process"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Date de création", type date}, {"Region", Int64.Type}, {"Type de sanity", type text}, {"Consultant", type text}, {"Motif", type text}, {"Resolved Date", type date}, {"Process", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

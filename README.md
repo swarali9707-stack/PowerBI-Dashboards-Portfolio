@@ -8,7 +8,7 @@ A curated showcase of production-grade **Power BI** dashboards structured in **P
 
 ## Featured Dashboards
 
-### [Support N1 — Operational KPI & SLA Analytics Dashboard](./SupportN1/README.md)
+### 1. [Support N1 — Operational KPI & SLA Analytics Dashboard](./SupportN1/README.md)
 
 An end-to-end IT Support Level 1 (N1) operations and SLA monitoring dashboard built from **Jira REST API** and **SharePoint (Excel)** data sources *(substituted with synthetic CSV datasets in this public portfolio copy)*.
 
@@ -18,4 +18,16 @@ An end-to-end IT Support Level 1 (N1) operations and SLA monitoring dashboard bu
 
 [![Support N1 Dashboard Preview](./SupportN1/docs/screenshots/01-kpi-homepage.png)](./SupportN1/README.md)
 
-**[Explore the full Support N1 documentation & all 12 screenshots →](./SupportN1/README.md)**
+**[Explore Support N1 documentation & all 12 screenshots →](./SupportN1/README.md)**
+
+---
+
+### 2. [Support N2 — Operational, IDOC & FI-CO Analytics Dashboard](./SupportN2/README.md)
+
+An end-to-end IT Support Level 2 (N2), **SAP IDOC/EDI**, and **FI-CO Process Monitoring** dashboard built from **Jira REST API** and **SharePoint (Excel / CSV)** data sources *(substituted with synthetic CSV datasets in this public portfolio copy)*.
+
+- **Scale:** 61 report pages · 34 source tables + calculated tables · interactive slicers & historic drill views
+- **Tech Stack:** `Power BI` · `PBIP` · `TMDL` · `DAX` · `Power Query (M)` · `Jira REST API` · `SharePoint`
+- **Highlights:** Agency & Warehouse ticket backlogs, daily/weekly/monthly production tracking, IDOC error monitoring (`ASN`, `OrdAck`, `OrdChg`, `Stock Gap`), and FI-CO sanity checks (`Fin Check A`, `Payment Check`, `Account Setup`, `Batch Processing`, `POS Posting`, `Reject Check`).
+
+**[Explore Support N2 documentation →](./SupportN2/README.md)**

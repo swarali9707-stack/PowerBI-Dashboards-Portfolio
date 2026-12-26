@@ -1,0 +1,77 @@
+table 'Dim AGD/ENT Cree'
+	lineageTag: b109e15f-b154-4c13-a684-d1578dc9a18c
+
+	column key
+		dataType: string
+		lineageTag: ea233807-9b62-47a4-acaa-4661aa15275f
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assignee
+		dataType: string
+		lineageTag: e5d11afd-c7e2-4c47-b6cf-2c6af5ec51a7
+		summarizeBy: none
+		sourceColumn: Assignee
+
+		annotation SummarizationSetBy = Automatic
+
+	column created
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a236cc33-bc81-44fb-baec-6f12c32770a9
+		summarizeBy: none
+		sourceColumn: created
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AGD/ENT
+		dataType: string
+		lineageTag: 7e63314a-8c4a-4c54-aaed-d1e2260c687e
+		summarizeBy: none
+		sourceColumn: AGD/ENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: ec454685-dbe8-4b47-80e4-60f7191eb828
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domaine
+		dataType: string
+		lineageTag: 596f0d82-d8b3-4c76-99db-c7b36c060088
+		summarizeBy: none
+		sourceColumn: Domaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categorie
+		dataType: string
+		lineageTag: 3e99f838-53b9-4a9d-b3e4-9395f1a1086f
+		summarizeBy: none
+		sourceColumn: Categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim AGD/ENT Cree' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "dim_agd_ent_cree.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "Assignee", "created", "AGD/ENT", "Type", "Domaine", "Categorie"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"Assignee", type text}, {"created", type date}, {"AGD/ENT", type text}, {"Type", type text}, {"Domaine", type text}, {"Categorie", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "2318Daily",
+  "name": "246fe2600b026a9174a4",
+  "options": {
+    "targetVisualNames": [
+      "44058227dcb1ec608eb0"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "836a7c2e60ed0a2d5de2",
+    "sections": {
+      "836a7c2e60ed0a2d5de2": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "e42d158cc99e89cb5d09": {
+            "isHidden": false
+          },
+          "d4a81ee45d93828370dc": {
+            "isHidden": true
+          },
+          "9007a0f2e610643943b1": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

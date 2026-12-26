@@ -1,0 +1,320 @@
+table JSD-SGDBF_Agence
+	lineageTag: e022ebc6-39bf-4758-a6d7-e2b9263c156a
+
+	column Clé
+		dataType: string
+		lineageTag: 0a4371a6-65fa-4f20-816c-a1287da7bc82
+		summarizeBy: none
+		sourceColumn: Clé
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agent Name'
+		dataType: string
+		lineageTag: c76c0abc-6c06-49ae-bfb5-7f03fcf0144f
+		summarizeBy: none
+		sourceColumn: Agent Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 833911fc-5232-4b9c-a428-753766b245f1
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Rapporteur-SGID
+		dataType: string
+		lineageTag: 3b884fcd-f02b-42c9-8988-964c2f3b9144
+		summarizeBy: none
+		sourceColumn: Rapporteur-SGID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rapporteur
+		dataType: string
+		lineageTag: eb69ddd1-6a08-4d50-b8b3-71edbe070749
+		summarizeBy: none
+		sourceColumn: Rapporteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priorité
+		dataType: string
+		lineageTag: 545f7cc0-381e-4674-bd4c-79a09e90f39d
+		summarizeBy: none
+		sourceColumn: Priorité
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de résolution'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6a47ce0e-9d33-47a3-9a3c-7193ac5d8dc3
+		summarizeBy: none
+		sourceColumn: Date de résolution
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'GID Responsable'
+		dataType: string
+		lineageTag: c83e1416-dff0-4da2-9de2-65f6e180e8bc
+		summarizeBy: none
+		sourceColumn: GID Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsable
+		dataType: string
+		lineageTag: 99a6938b-3d44-49af-9360-0d2c104d2dfd
+		summarizeBy: none
+		sourceColumn: Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catégorie
+		dataType: string
+		lineageTag: 469d75a1-f342-40b6-8fea-4ae86149b6bf
+		summarizeBy: none
+		sourceColumn: Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Groupe d''affectation'
+		dataType: string
+		lineageTag: dcc48b20-0f3e-430e-aaf1-7a3742ea77bd
+		summarizeBy: none
+		sourceColumn: Groupe d'affectation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Société
+		dataType: string
+		lineageTag: 0e9dd4ad-1a68-4270-b45b-7d2e46983536
+		summarizeBy: none
+		sourceColumn: Société
+
+		annotation SummarizationSetBy = Automatic
+
+	column Etat
+		dataType: string
+		lineageTag: 31539437-1bef-41a3-bf75-f6d2a4ef63b1
+		summarizeBy: none
+		sourceColumn: Etat
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusCategory
+		dataType: string
+		lineageTag: beac8483-bcce-45a0-9aa6-27224a61e66b
+		summarizeBy: none
+		sourceColumn: StatusCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Auteur_ID
+		dataType: string
+		lineageTag: 7407999d-cefe-4ae0-9927-73068e40cfb4
+		summarizeBy: none
+		sourceColumn: Auteur_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Auteur
+		dataType: string
+		lineageTag: afcf348a-0049-4f80-9a7e-01255cd067a1
+		summarizeBy: none
+		sourceColumn: Auteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création_Hist'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5daa792d-db6e-45ac-ae8d-b41d19655b6a
+		summarizeBy: none
+		sourceColumn: Date de création_Hist
+
+		variation Variation
+			isDefault
+			relationship: f4f57d42-3470-4f8e-9926-eb428651ed1b
+			defaultHierarchy: LocalDateTable_ef3dafd5-f6e1-4596-8312-d757b213afaa.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Cannal
+		dataType: string
+		lineageTag: de768a29-df2c-4a12-a9d1-17987f4fadd1
+		summarizeBy: none
+		sourceColumn: Cannal
+
+		annotation SummarizationSetBy = Automatic
+
+	column From
+		dataType: string
+		lineageTag: a77f1964-9f82-46e9-8930-91704028dff8
+		summarizeBy: none
+		sourceColumn: From
+
+		annotation SummarizationSetBy = Automatic
+
+	column To
+		dataType: string
+		lineageTag: e787a3ad-dac1-4fd5-a0d5-1ecf25992e53
+		summarizeBy: none
+		sourceColumn: To
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date et Heure de création'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ab101396-0465-40c7-9e30-d419d3a07315
+		summarizeBy: none
+		sourceColumn: Date et Heure de création
+
+		variation Variation
+			isDefault
+			relationship: ae879ce4-d7a2-4fd5-8240-205586b1c499
+			defaultHierarchy: LocalDateTable_02e218ae-f4ae-491c-b5e2-4ee4df58d49a.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date et Heure de résolution'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 667d65c5-b781-4742-8260-6a1c601dd162
+		summarizeBy: none
+		sourceColumn: Date et Heure de résolution
+
+		variation Variation
+			isDefault
+			relationship: b6f1650d-b053-4a65-95da-764ed534da52
+			defaultHierarchy: LocalDateTable_5df1a5ea-a231-4f1c-b328-6b02a461c593.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Echelle balance agée' =
+			
+			SWITCH (
+			         TRUE(),
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=1,"A-moins de 1 jour",
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=5 && INT('JSD-SGDBF_Agence'[Echelle age])>1, "B-entre 1 jour et 5 jours",
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=15 && INT('JSD-SGDBF_Agence'[Echelle age])>5, "C-entre 5 jours et 2 semaines",
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=30 && INT('JSD-SGDBF_Agence'[Echelle age])>15, "D-entre 2 semaines et 1 mois",
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=60 && INT('JSD-SGDBF_Agence'[Echelle age])>30, "E-entre 1 et 2 mois",
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=90 && INT('JSD-SGDBF_Agence'[Echelle age])>60, "F-entre 2 et 3 mois",
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=180 && INT('JSD-SGDBF_Agence'[Echelle age])>90, "G-entre 3 et 6 mois",
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=365 && INT('JSD-SGDBF_Agence'[Echelle age])>180, "H-entre 6 mois et 1 an",
+			         INT('JSD-SGDBF_Agence'[Echelle age])<=730 && INT('JSD-SGDBF_Agence'[Echelle age])>365, "I-entre 1 et 2 ans",
+			         "J-plus de 2 ans"
+			        )
+		lineageTag: 7cd9ca37-55e8-43e7-aeff-99c1c4dc6507
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Echelle age' = IF('JSD-SGDBF_Agence'[Date et Heure de résolution]=BLANK(),'JSD-SGDBF_Agence'[Vieillissement],'JSD-SGDBF_Agence'[TempsResol])
+		lineageTag: f995f275-27ce-4978-8214-68cbf5466391
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Durée de traitement' =
+			
+			(
+			    IF (
+			        'JSD-SGDBF_Agence'[Date de résolution] <> BLANK (),
+			        DATEDIFF (
+			            'JSD-SGDBF_Agence'[Date de création],
+			            'JSD-SGDBF_Agence'[Date de résolution],
+			            HOUR
+			        ),
+			        BLANK ()
+			    )
+			    - (
+			        IF (
+			            'JSD-SGDBF_Agence'[Date de résolution] <> BLANK (),
+			            DATEDIFF (
+			                'JSD-SGDBF_Agence'[Date de création],
+			                'JSD-SGDBF_Agence'[Date de résolution],
+			                DAY
+			            ),
+			            BLANK ()
+			        )
+			    ) * 17
+			)
+		formatString: 0
+		lineageTag: f5fe3931-5b5c-4bbb-8251-a3de7f974b18
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempsResol = IF('JSD-SGDBF_Agence'[Date et Heure de résolution]=BLANK(),BLANK(), ROUNDUP(DATEDIFF('JSD-SGDBF_Agence'[Date et Heure de création],'JSD-SGDBF_Agence'[Date et Heure de résolution],DAY),3))
+		formatString: 0
+		lineageTag: 809caa73-669e-4cb0-86e5-72eac5ed74bd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vieillissement = IF(ISBLANK('JSD-SGDBF_Agence'[Date et Heure de résolution]),ROUNDUP(DATEDIFF('JSD-SGDBF_Agence'[Date et Heure de création],TODAY(),DAY),3),BLANK())
+		formatString: 0
+		lineageTag: d8787198-642d-4854-9ad7-ee966aa8e987
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Column1.issues.fields.creator.name'
+		dataType: string
+		lineageTag: 6bd11296-1106-4e98-bf38-13ff36582e9f
+		summarizeBy: none
+		sourceColumn: Column1.issues.fields.creator.name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Domaine d''origine'
+		dataType: string
+		lineageTag: 4bf2f431-f06b-40e7-a591-104bb83b2599
+		summarizeBy: none
+		sourceColumn: Domaine d'origine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Champs
+		dataType: string
+		lineageTag: 5743bb5f-f8a0-4b5c-a4e0-5e319e3159a2
+		summarizeBy: none
+		sourceColumn: Champs
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domaine = IF(ISBLANK('JSD-SGDBF_Agence'[Domaine d'origine]),"Transverse",'JSD-SGDBF_Agence'[Domaine d'origine])
+		lineageTag: c83d65d4-baca-4afb-b3ad-676cea85ba63
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition JSD-SGDBF_Agence = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "jsd_agence.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Clé", "Agent Name", "Date de création", "Rapporteur-SGID", "Rapporteur", "Priorité", "Date de résolution", "GID Responsable", "Responsable", "Catégorie", "Groupe d'affectation", "Société", "Etat", "StatusCategory", "Auteur_ID", "Auteur", "Date de création_Hist", "Cannal", "From", "To", "Date et Heure de création", "Date et Heure de résolution", "Column1.issues.fields.creator.name", "Domaine d'origine", "Champs"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Clé", type text}, {"Agent Name", type text}, {"Date de création", type date}, {"Rapporteur-SGID", type text}, {"Rapporteur", type text}, {"Priorité", type text}, {"Date de résolution", type date}, {"GID Responsable", type text}, {"Responsable", type text}, {"Catégorie", type text}, {"Groupe d'affectation", type text}, {"Société", type text}, {"Etat", type text}, {"StatusCategory", type text}, {"Auteur_ID", type text}, {"Auteur", type text}, {"Date de création_Hist", type date}, {"Cannal", type text}, {"From", type text}, {"To", type text}, {"Date et Heure de création", type datetime}, {"Date et Heure de résolution", type datetime}, {"Column1.issues.fields.creator.name", type text}, {"Domaine d'origine", type text}, {"Champs", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

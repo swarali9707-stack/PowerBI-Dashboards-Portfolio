@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "b8f9a1e4ced59b571148",
+  "position": {
+    "x": 253.67875647668393,
+    "y": 138.15015878011562,
+    "z": 16000,
+    "height": 649.4146080592626,
+    "width": 1004.7668393782383,
+    "tabOrder": 16000
+  },
+  "visualGroup": {
+    "displayName": "Escalades Transferes",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

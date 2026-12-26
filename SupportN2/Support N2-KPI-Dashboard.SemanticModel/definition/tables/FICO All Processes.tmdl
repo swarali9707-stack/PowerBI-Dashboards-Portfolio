@@ -1,0 +1,161 @@
+table 'FICO All Processes'
+	lineageTag: 6271a6f5-bae6-446b-8da9-7ef36cf78c17
+
+	measure 'Nombre de lignes résolus à J+1_' =
+			CALCULATE (
+			    COUNT ( 'FICO All Processes'[Region] ),
+			    USERELATIONSHIP (
+			        'Calendrier'[Date],
+			        'FICO All Processes'[Resolved Date]
+			    ))
+		formatString: 0
+		lineageTag: 1fe3dc5f-a62c-4c26-b9eb-cbc6f352a544
+
+	measure 'Nombre de lignes résolues_' =
+			
+			CALCULATE(
+			    COUNTROWS('FICO All Processes'),
+			    'FICO All Processes'[Temps De Traitement Num] <> BLANK()
+			)
+		formatString: #,0
+		lineageTag: be3d4afc-d0cc-4003-9f40-1802f9d471f6
+
+	measure 'Nombre de lignes d''erreurs crées_' = CALCULATE(COUNTROWS('FICO All Processes'),ALL('FICO All Processes'[Temps De Traitement Num]))
+		formatString: #,0
+		lineageTag: 31c7a9d9-af6a-49e1-905d-6072da0dfdb2
+
+	measure 'Total Count_' = CALCULATE(COUNTROWS('FICO All Processes'),ALL('FICO All Processes'[Temps De Traitement Num]),ALL('FICO All Processes'[Region]))
+		formatString: 0
+		lineageTag: 1aee3e67-602d-4850-9d1a-d1f84f0406a4
+
+	measure '% lignes région_' =
+			
+			DIVIDE([Nombre de lignes d'erreurs crées_],[Total Count_])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 44a54385-18f9-4b45-a78a-31a47460826e
+
+	measure '% Résolues J+1' =
+			
+			DIVIDE(
+			    [Nombre de lignes résolus à J+1_],
+			    [Nombre de lignes résolues_],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e8b09cb1-1595-49b6-b881-260dbdfd8fe5
+
+	measure '% de lignes résolues à J+1_100%' = DIVIDE([Nombre de lignes résolus à J+1_],COUNT('FICO All Processes'[Region]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 85d77bee-e922-469a-889b-810834df0b29
+
+	measure '2318Nombre de lignes résolus à J+1_' = ```
+			
+			 CALCULATE (COUNT ( 'FICO All Processes'[Region]),
+			'FICO All Processes'[Consultant] IN {
+			        "Mansi",
+			        "Rahul",
+			        "Sampada",
+			        "Tejas",
+			        "Vikesh",
+			        "Damini"
+			    })
+			```
+		formatString: 0
+		lineageTag: 2193f7b0-9814-4af7-8d21-322df6f62c51
+
+	measure '2318% de lignes résolues à J+1' = DIVIDE([2318Nombre de lignes résolus à J+1_],[Nombre de lignes résolues_])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4f8d48c6-fc3b-4ce1-b6ba-c93a5de9dd53
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f599b151-72b0-48ed-ab1a-e6bfb39fd246
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Resolved Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b618d1a3-1fe4-4599-a175-96326d379e9c
+		summarizeBy: none
+		sourceColumn: Resolved Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Region
+		dataType: string
+		lineageTag: 7e196e93-45e9-44fe-8e26-67cd3ee0d25c
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motif
+		dataType: string
+		lineageTag: acab55d3-b943-4f86-8c24-d6e570e73dac
+		summarizeBy: none
+		sourceColumn: Motif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant
+		dataType: string
+		lineageTag: 8843a47e-39ec-44e3-9eca-4f9d9e055edd
+		summarizeBy: none
+		sourceColumn: Consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Process
+		dataType: string
+		lineageTag: b2b65a34-0d80-4200-8ce3-8a84aba982b1
+		summarizeBy: none
+		sourceColumn: Process
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps De Traitement Num' =
+			
+			VAR DiffDays = DATEDIFF('FICO All Processes'[Date de création],'FICO All Processes'[Resolved Date],DAY)
+			RETURN
+			IF(ISBLANK(DiffDays), BLANK(), DiffDays)
+		formatString: 0
+		lineageTag: a31a975b-2453-4981-8d3c-df9b40419b88
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type de sanity'
+		dataType: string
+		lineageTag: 614ca811-8171-4a0d-9535-1fb5fb4db646
+		summarizeBy: none
+		sourceColumn: Type de sanity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'FICO All Processes' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "fico_all_processes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Date de création", "Resolved Date", "Region", "Motif", "Consultant", "Process", "Type de sanity"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Date de création", type date}, {"Resolved Date", type date}, {"Region", type text}, {"Motif", type text}, {"Consultant", type text}, {"Process", type text}, {"Type de sanity", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

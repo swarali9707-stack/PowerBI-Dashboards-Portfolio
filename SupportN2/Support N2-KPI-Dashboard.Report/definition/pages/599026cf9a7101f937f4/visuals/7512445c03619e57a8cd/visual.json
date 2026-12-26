@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "7512445c03619e57a8cd",
+  "position": {
+    "x": 551.90712258540952,
+    "y": 64.610536424251876,
+    "z": 9000,
+    "height": 69.252553716097211,
+    "width": 165.91757661148293,
+    "tabOrder": 9000
+  },
+  "visualGroup": {
+    "displayName": "DZMonth",
+    "groupMode": "ScaleMode"
+  }
+}

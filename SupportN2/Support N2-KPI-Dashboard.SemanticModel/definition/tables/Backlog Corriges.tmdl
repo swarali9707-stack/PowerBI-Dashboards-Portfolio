@@ -1,0 +1,74 @@
+table 'Backlog Corriges'
+	lineageTag: f62f32a6-a7cb-4838-81a1-288d3477e2c3
+
+	column key
+		dataType: string
+		lineageTag: fe9d7f30-f5d8-4da4-a302-f37a6726cf90
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assignee
+		dataType: string
+		lineageTag: 9b8279f7-f3d9-471a-82db-d7d291bef4d3
+		summarizeBy: none
+		sourceColumn: Assignee
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 4b65448d-43e9-45bd-a499-47b431354f62
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolutiondate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb96bf1c-437c-4f6a-a3b6-6c7dc284eaa9
+		summarizeBy: none
+		sourceColumn: resolutiondate
+
+		variation Variation
+			isDefault
+			relationship: ec897019-dd38-4299-a368-714b8b6de5e6
+			defaultHierarchy: LocalDateTable_e7e0f8bf-e478-4843-af2a-f7ad5c908b62.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Domaine
+		dataType: string
+		lineageTag: 66d4890c-f74c-4a6c-b23f-981c533ebe1b
+		summarizeBy: none
+		sourceColumn: Domaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fix Version'
+		dataType: string
+		lineageTag: ac7b8ef0-4e2d-4294-a513-8e12fd01cc57
+		summarizeBy: none
+		sourceColumn: Fix Version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Backlog Corriges' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "backlog_corriges.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "Assignee", "Status", "resolutiondate", "Domaine", "Fix Version"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"Assignee", type text}, {"Status", type text}, {"resolutiondate", type date}, {"Domaine", type text}, {"Fix Version", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "1294e846a7404b745a20",
+  "position": {
+    "x": 259.22843566270234,
+    "y": 138.15873015873015,
+    "z": 16000,
+    "height": 644.71091372645765,
+    "width": 1003.1088082901554,
+    "tabOrder": 19000
+  },
+  "visualGroup": {
+    "displayName": "Resolu_Entrepot",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

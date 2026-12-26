@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Ent_Pro_V2",
+  "name": "692d51d28f6d8c131bce",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "e67abcd30273f5e53afb",
+    "sections": {
+      "e67abcd30273f5e53afb": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "dfd1e564394a6c36c1d2": {
+            "isHidden": false
+          },
+          "edb4845d5e65bf7c907c": {
+            "isHidden": true
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "visible": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

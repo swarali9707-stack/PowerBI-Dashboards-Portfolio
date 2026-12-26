@@ -1,0 +1,311 @@
+relationship f4f57d42-3470-4f8e-9926-eb428651ed1b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: JSD-SGDBF_Agence.'Date de création_Hist'
+	toColumn: LocalDateTable_ef3dafd5-f6e1-4596-8312-d757b213afaa.Date
+
+relationship ae879ce4-d7a2-4fd5-8240-205586b1c499
+	joinOnDateBehavior: datePartOnly
+	fromColumn: JSD-SGDBF_Agence.'Date et Heure de création'
+	toColumn: LocalDateTable_02e218ae-f4ae-491c-b5e2-4ee4df58d49a.Date
+
+relationship b6f1650d-b053-4a65-95da-764ed534da52
+	joinOnDateBehavior: datePartOnly
+	fromColumn: JSD-SGDBF_Agence.'Date et Heure de résolution'
+	toColumn: LocalDateTable_5df1a5ea-a231-4f1c-b328-6b02a461c593.Date
+
+relationship dc5635e4-2936-463f-9946-9b22f129473f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'JSDSGDBF HIST_Agence'.'Date de création'
+	toColumn: LocalDateTable_d7f38269-9482-40ab-87d5-4b02b98c6e4d.Date
+
+relationship 26b4fe1c-2f5d-4f02-b255-3ced11ceafcf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'JSDSGDBF HIST_Agence'.'Date de création_His'
+	toColumn: LocalDateTable_c521b0dd-5403-4326-972d-b410c6b49e99.Date
+
+relationship b64f945a-799c-4f08-acf7-2828bb592df1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'JSDSGDBF HIST_Agence'.'Date et Heure de création'
+	toColumn: LocalDateTable_6c452bed-8697-4b05-bd79-446aea66ac21.Date
+
+relationship AutoDetected_e2ecf0d6-b329-48c6-bb52-3f24aa3481bf
+	fromColumn: 'JSDSGDBF HIST_Agence'.Clé
+	toColumn: JSD-SGDBF_Agence.Clé
+
+relationship 2e0a601f-8ec2-46ea-b607-1c4b2c3374fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'JSDSGDBF HIST_Agence'.'Date de resolution'
+	toColumn: LocalDateTable_aab952e7-f4cb-49ea-afc1-6e84372455d8.Date
+
+relationship 10eac762-ee93-456b-8a7b-1d5126043f50
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendrier.Date
+	toColumn: LocalDateTable_565e945a-0cf0-482a-a71b-8a31e52cca89.Date
+
+relationship f8b1892e-beab-7bff-44f1-14f6200a29f7
+	isActive: false
+	fromColumn: JSD-SGDBF_Agence.'Date de création'
+	toColumn: Calendrier.Date
+
+relationship 03c044f1-d681-48e4-a619-b3999979c145
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'JSD-SGDBF HIST_Entrepot'.'Date de création'
+	toColumn: LocalDateTable_1bfc2e8e-8589-4f6a-9d36-dbfe6e27020b.Date
+
+relationship a8ada478-8a91-4220-9063-50660e3d3b76
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'JSD-SGDBF HIST_Entrepot'.'Date de création_His'
+	toColumn: LocalDateTable_ecccab55-fc23-4d47-9817-1b5f7552e002.Date
+
+relationship 6af6d561-fde5-449b-92f4-2a443ffc1459
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'JSD-SGDBF HIST_Entrepot'.'Date et Heure de création'
+	toColumn: LocalDateTable_a2f27803-696d-47c6-add2-23daed9387ca.Date
+
+relationship af937a5c-fa67-472e-b0ed-63681ffb4956
+	joinOnDateBehavior: datePartOnly
+	fromColumn: JSD-SGDBF_Entrepot.'Date de création'
+	toColumn: LocalDateTable_09487dcc-524b-4df3-88b2-107fbc0f06ed.Date
+
+relationship 423d881d-8c9c-4bd6-998f-349c6137b922
+	joinOnDateBehavior: datePartOnly
+	fromColumn: JSD-SGDBF_Entrepot.'Date de résolution'
+	toColumn: LocalDateTable_0f884045-2d8e-48b8-b8a9-3f416c149a99.Date
+
+relationship 247f0ed4-f880-423a-a844-336edfc5d04e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: JSD-SGDBF_Entrepot.'Date et heure de création'
+	toColumn: LocalDateTable_2005b8e3-d403-4ba8-8aa3-141b2013e138.Date
+
+relationship a39121d8-0bf9-4080-ba74-0b7758aad407
+	joinOnDateBehavior: datePartOnly
+	fromColumn: JSD-SGDBF_Entrepot.'Date et heure de résolution'
+	toColumn: LocalDateTable_a0b9d9c0-a76f-4f70-b500-1c8c49235f98.Date
+
+relationship fb58a388-e288-4d3b-ba72-852653c8eb26
+	joinOnDateBehavior: datePartOnly
+	fromColumn: JSD-SGDBF_Entrepot.'Date de création_Hist'
+	toColumn: LocalDateTable_248364e0-6d6a-4235-b445-6d58497a3052.Date
+
+relationship 01ce33c3-eae9-4a0d-ab72-5718d40b52d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'A tort SOPRA_Agence'.'Date escaladé à tort'
+	toColumn: LocalDateTable_e9311a39-da1e-49b9-bd5e-a4dec9ae7c18.Date
+
+relationship bcf624de-f9d7-bd68-fd15-2c13692158d3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'A tort SOPRA_Agence'.key
+	toColumn: JSD-SGDBF_Agence.Clé
+
+relationship c3f4aabe-bf49-acb2-2ce5-08fde7b9b674
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Réouverts_Agence.key
+	toColumn: JSD-SGDBF_Agence.Clé
+
+relationship 8c30f519-aee1-dd02-dced-aaa31255e62f
+	isActive: false
+	fromColumn: JSD-SGDBF_Agence.'Date de résolution'
+	toColumn: Calendrier.Date
+
+relationship 460d519f-a751-a7b4-be79-ae6be78ee0d8
+	isActive: false
+	fromColumn: Réouverts_Agence.created
+	toColumn: Calendrier.Date
+
+relationship dca766a5-6fc0-b3d2-a44f-83c91c7c1fa8
+	isActive: false
+	fromColumn: 'Escaladés Transférés_Agence'.Date
+	toColumn: Calendrier.Date
+
+relationship 29fbaee0-2469-7142-1281-40faa17dd31b
+	fromColumn: 'JSD-SGDBF HIST_Entrepot'.Clé
+	toColumn: JSD-SGDBF_Entrepot.Clé
+
+relationship 46c8a685-9cb1-4227-a5e1-81200dd0d59b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'JSD-SGDBF HIST_Entrepot'.'Date de resolution'
+	toColumn: LocalDateTable_7347f23b-4c45-4276-aafe-311da1b6f969.Date
+
+relationship 57d6636c-0ccb-48ed-857c-60a26687e5f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Balance Agee JSDAT_Per day data_Agence'.Date
+	toColumn: LocalDateTable_629447a1-be32-4966-a5a7-a26144ee6a0e.Date
+
+relationship 4ed019fb-4204-e6ef-25b2-70e62eae524f
+	fromColumn: 'Sanity check des DZ'.'Date de création'
+	toColumn: Calendrier.Date
+
+relationship 0e360aee-af37-6581-f847-f80212ad7f69
+	fromColumn: 'ZT sans référence de cde'.'Date de création'
+	toColumn: Calendrier.Date
+
+relationship 3d08aef4-e936-42ce-96ea-8c85329d3858
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Backlog Automation'.Date
+	toColumn: LocalDateTable_9ed050ad-3b0a-445c-9dfa-44f7266ce3af.Date
+
+relationship e5b9a228-fb82-2717-be21-159465d34e38
+	fromColumn: 'Backlog Automation'.'Previous Date'
+	toColumn: Calendrier.Date
+
+relationship 8a6ab555-7eaa-8b7e-9f23-d688f42c9bfe
+	fromColumn: 'Idoc Entrepôt'.'Date de création'
+	toColumn: Calendrier.Date
+
+relationship 035ed189-eadb-8774-2ec5-4662d061c4ef
+	fromColumn: PNS_Extracted.'Lancé par/à'
+	toColumn: Calendrier.Date
+
+relationship 76c37f01-c473-1cef-09b5-0674f24e5c61
+	fromColumn: PNS_Monday.'Lancé par/à'
+	toColumn: Calendrier.Date
+
+relationship ec897019-dd38-4299-a368-714b8b6de5e6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Backlog Corriges'.resolutiondate
+	toColumn: LocalDateTable_e7e0f8bf-e478-4843-af2a-f7ad5c908b62.Date
+
+relationship 8cababf8-f886-ee50-0720-0941d72536b9
+	fromColumn: 'IDOC All Processes'.Date
+	toColumn: Calendrier.Date
+
+relationship 3f86d492-a98c-4549-b844-a77fc83e2955
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Erreurs rappro'.'Resolved Date'
+	toColumn: LocalDateTable_4084cb1f-df0c-40ed-ad56-f7eda3aec1fd.Date
+
+relationship a6c913f1-12b9-afe4-bd91-900b25bd7786
+	fromColumn: 'Erreurs rappro'.'Date de création'
+	toColumn: Calendrier.Date
+
+relationship 45268df4-7334-88b8-c003-a8dd88ee52d6
+	fromColumn: DESADV.'DATE of Creation'
+	toColumn: Calendrier.Date
+
+relationship 4e148155-1ab5-6ea5-a2f7-78f30df6602e
+	fromColumn: 'IDOC Table'.'Date de creation'
+	toColumn: Calendrier.Date
+
+relationship 52a7d902-e9b0-87e0-8ed8-aa92efd7bfb9
+	fromColumn: 'Good TTR (Agence)'.created
+	toColumn: Calendrier.Date
+
+relationship aec6c90a-4921-511d-7b8a-1a4edce7869e
+	fromColumn: 'Nb of Tickets (Agence)'.created
+	toColumn: Calendrier.Date
+
+relationship 97022d3f-2d8c-74c0-5db8-6267915ad149
+	fromColumn: 'Image de Stock'.Date
+	toColumn: Calendrier.Date
+
+relationship AutoDetected_4bd641d8-b7d3-4fe4-b9cc-5ba4d499d2a5
+	fromColumn: 'Nb of Tickets (Agence)'.Priority
+	toColumn: 'Dim Priority'.Priority
+
+relationship AutoDetected_9756f452-4a92-4329-af22-faa7b7e01026
+	fromColumn: 'Good TTR (Agence)'.Priority
+	toColumn: 'Dim Priority'.Priority
+
+relationship b11708e8-6ca0-e0b7-f983-edc16b6a6f33
+	fromColumn: 'Backlog Agence_Home page'.Date
+	toColumn: Calendrier.Date
+
+relationship 2b3d7a3f-315e-5b7c-2fb0-8bbde7f7461e
+	fromColumn: 'Backlog Entrepot_Home page'.Date
+	toColumn: Calendrier.Date
+
+relationship 5ec445fd-727d-4bfa-ad14-6d38fd147c51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: WPUFIB.'Date de création'
+	toColumn: LocalDateTable_e3546cab-ca4f-40fb-8e26-fed1a43d897a.Date
+
+relationship 41cd4196-edb9-49f0-b7b0-4316d19fa9f4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: WPUFIB.'Resolved Date'
+	toColumn: LocalDateTable_40204213-ba4c-424d-bbd8-c84ff247f0e8.Date
+
+relationship e0bf44bd-d9b5-409f-bc91-395fed3345fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Traitement rejets 2366'.'Resolved Date'
+	toColumn: LocalDateTable_5390cf34-bf21-4f63-baa4-accf7673fd1b.Date
+
+relationship a03bf2ea-b068-40d8-9091-ea4db00b92a2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Traitement rejets 2366'.'Date de création'
+	toColumn: LocalDateTable_21b3fcee-511d-451f-ac3a-09d9fc4b5071.Date
+
+relationship 801762fa-3a31-4b81-aed3-5ffe7fb5ea46
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sanity check des DZ'.'Resolved Date'
+	toColumn: LocalDateTable_f71e5f2c-1418-40b3-a735-c7e588972158.Date
+
+relationship 80b20333-5d83-4378-8769-8cef2eefe98d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'ZT sans référence de cde'.'Resolved Date'
+	toColumn: LocalDateTable_b5ee335f-eca1-4f8f-91ac-d82f6033c29d.Date
+
+relationship 5ccfec70-7186-cbee-0916-60228188fde7
+	fromColumn: 'FICO All Processes'.'Date de création'
+	toColumn: Calendrier.Date
+
+relationship e6ea8638-c463-046a-276f-dc7de573a3e5
+	fromColumn: ORDRSP.'DATE D''EXTRACTION/ DATE OF EXTRACTION'
+	toColumn: Calendrier.Date
+
+relationship 1ba28671-fcd4-076c-006b-ff7edbf202b9
+	isActive: false
+	fromColumn: 'FICO All Processes'.'Resolved Date'
+	toColumn: Calendrier.Date
+
+relationship a2a32b76-27a6-492a-a3e1-9656db5b2cb6
+	fromColumn: 'Dim AGD/ENT Cree'.created
+	toColumn: Calendrier.Date
+
+relationship c2452fe4-18a3-4be3-a663-a1c7646d0bb3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim Sollicitations'.'date escalade from n1 to n2'
+	toColumn: LocalDateTable_dc6a2fe4-aab2-4fa7-bd25-42124c88ac91.Date
+
+relationship 05787a9a-b014-4de2-8504-f2c59638eba5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim Sollicitations'.'date escalade to N2'
+	toColumn: LocalDateTable_488a455e-c10a-4246-bb30-bbdd8d6c39c7.Date
+
+relationship 8bb6e45b-f5dc-5d1a-751d-8567a9d03679
+	fromColumn: 'Dim Résolus_New'.Date
+	toColumn: Calendrier.Date
+
+relationship 38562380-8471-886f-0d89-f83e39549dc9
+	fromColumn: 'Dim Sollicitations'.'Mapping date'
+	toColumn: Calendrier.Date
+
+relationship 432463d3-7313-23db-e325-020b8650b00e
+	fromColumn: 'Escaladés Transférés_Agence'.Domaine
+	toColumn: Agence_Production.Domaine
+
+relationship bafb844f-19d0-313a-4160-a82b844d42fd
+	fromColumn: 'Escaladés Transférés_Agence'.Domaine
+	toColumn: Agence_ProSortie.Domaine
+
+relationship 929e93c0-5ead-04c3-d1e3-b80b0f4d1a3d
+	fromColumn: Production.created
+	toColumn: Calendrier.Date
+
+relationship 17ce1a53-b0cf-332e-6a8d-dd2abf6e9d3a
+	fromColumn: 'Balance Agee Home Page'.Date
+	toColumn: Calendrier.Date
+
+relationship 18f54d45-98bd-6b47-366b-e07b3d75fea5
+	fromColumn: 'Backlog N2 AGD'.created
+	toColumn: Calendrier.Date
+
+relationship cf736381-d13a-6d8b-afec-d8c5e537efe1
+	fromColumn: Domaine_Production.Date
+	toColumn: Calendrier.Date
+
+relationship 97444b2d-a787-9deb-a848-41616742c7e7
+	fromColumn: 'Balance Agee JSDAT_Per day data_Agence'.key
+	toColumn: JSD-SGDBF_Agence.Clé
+

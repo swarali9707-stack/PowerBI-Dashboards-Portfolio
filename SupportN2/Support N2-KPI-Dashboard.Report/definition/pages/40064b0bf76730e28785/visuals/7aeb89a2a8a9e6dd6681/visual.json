@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "7aeb89a2a8a9e6dd6681",
+  "position": {
+    "x": 249.90476190476176,
+    "y": 146.520711646145,
+    "z": 14000,
+    "height": 637.70100667081135,
+    "width": 1019.936507936508,
+    "tabOrder": 23000
+  },
+  "visualGroup": {
+    "displayName": "Sollicitations_Agence",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

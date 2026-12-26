@@ -1,0 +1,42 @@
+table 'A tort SOPRA_Agence'
+	lineageTag: d0de589e-5b0d-48c1-85f0-c40e95ca8f46
+
+	column key
+		dataType: string
+		lineageTag: 25e88c15-5328-4e75-8a00-8ead3939ab47
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date escaladé à tort'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a21c8e71-152d-4ba2-89af-83da6d4a60a5
+		summarizeBy: none
+		sourceColumn: Date escaladé à tort
+
+		variation Variation
+			isDefault
+			relationship: 01ce33c3-eae9-4a0d-ab72-5718d40b52d5
+			defaultHierarchy: LocalDateTable_e9311a39-da1e-49b9-bd5e-a4dec9ae7c18.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'A tort SOPRA_Agence' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "a_tort_agence.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "Date escaladé à tort"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"Date escaladé à tort", type date}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

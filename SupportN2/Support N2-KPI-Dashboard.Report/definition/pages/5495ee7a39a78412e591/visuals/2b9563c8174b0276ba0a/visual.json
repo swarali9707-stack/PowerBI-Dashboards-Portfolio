@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "2b9563c8174b0276ba0a",
+  "position": {
+    "x": 250.76980651914218,
+    "y": 137.216,
+    "z": 5000,
+    "height": 646.11348336906212,
+    "width": 1015.5371900826447,
+    "tabOrder": 19000
+  },
+  "visualGroup": {
+    "displayName": "AGD créés",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,158 @@
+table 'Erreurs rappro'
+	lineageTag: c8a07fc0-b2fd-4e5a-89d1-c6aa32c2d409
+
+	measure 'Nombre de lignes d''erreurs crées' = CALCULATE(COUNT('Erreurs rappro'[Region]),ALL('Erreurs rappro'[Temps De Traitement Num]))
+		formatString: #,0
+		lineageTag: 97ba39da-ab39-4c39-b8cb-2692d264e514
+
+	measure 'Nombre de lignes résolues' = ```
+			
+			CALCULATE(
+			    COUNTROWS('Erreurs rappro'),
+			    'Erreurs rappro'[Temps De Traitement Num] <> BLANK()
+			)
+			
+			
+			```
+		formatString: #,0
+		lineageTag: 45db52cf-f953-4bab-a2b1-48d7b61fc418
+
+	measure 'Nombre de lignes résolus à J+1' =
+			CALCULATE (COUNT ( 'Erreurs rappro'[Region]),
+			'Erreurs rappro'[Consultant] IN {
+			        "Mansi",
+			        "Rahul",
+			        "Sampada",
+			        "Tejas",
+			        "Vikesh",
+			        "Damini"
+			    })
+		formatString: #,0
+		lineageTag: 6df95ece-ac8f-4b00-86a9-ee3c11739922
+
+	measure '% de lignes résolues à J+1' = DIVIDE([Nombre de lignes résolus à J+1],[Nombre de lignes résolues])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1d7b1aba-aee3-4dc9-bcb2-d7bd0ff5d11d
+
+	measure 'Total Count' = ```
+			CALCULATE(COUNTROWS('Erreurs rappro'),ALL('Erreurs rappro'[Temps De Traitement Num]),ALL('Erreurs rappro'[Region]))
+			
+			```
+		formatString: 0
+		lineageTag: 717b12ad-483e-496a-af51-013003cc7dca
+
+	measure '% lignes région' =
+			
+			DIVIDE([Nombre de lignes d'erreurs crées],[Total Count])
+			
+			
+			// DIVIDE(
+			//     COUNTROWS('Erreurs rappro'),
+			//     CALCULATE(
+			//         COUNTROWS('Erreurs rappro'),
+			//         ALL('Erreurs rappro'[Région])
+			//     )
+			// )
+		formatString: Percent
+		lineageTag: 17a6ead3-2e51-4058-9cb6-3ff90a85660d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure '% Résolues J+1_2318' =
+			
+			DIVIDE(
+			    [Nombre de lignes résolus à J+1],
+			    [Nombre de lignes résolues],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4cfa700e-8020-4d57-b8e2-924c48d8fedd
+
+	column Region
+		dataType: int64
+		formatString: 0
+		lineageTag: 6878c40e-d5d6-48d7-bccb-781e85593508
+		summarizeBy: sum
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motif
+		dataType: string
+		lineageTag: 2292a881-12de-4a98-9d5f-30d0bec59c67
+		summarizeBy: none
+		sourceColumn: Motif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant
+		dataType: string
+		lineageTag: 82f8d749-8da9-4b77-9de5-067c41a5e4e5
+		summarizeBy: none
+		sourceColumn: Consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temps De Traitement Num' = ```
+			
+			VAR DiffDays = DATEDIFF('Erreurs rappro'[Date de création],'Erreurs rappro'[Resolved Date],DAY)
+			RETURN
+			IF(ISBLANK(DiffDays), BLANK(), DiffDays)
+			
+			```
+		formatString: 0
+		lineageTag: 881dc49c-cf74-40ca-a7fa-8e7f367a51bc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5f132951-b055-4fac-90fb-276b9fa2528d
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Resolved Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a2f0620-0de1-40f6-9a87-9bcc5e643181
+		summarizeBy: none
+		sourceColumn: Resolved Date
+
+		variation Variation
+			isDefault
+			relationship: 3f86d492-a98c-4549-b844-a77fc83e2955
+			defaultHierarchy: LocalDateTable_4084cb1f-df0c-40ed-ad56-f7eda3aec1fd.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Process
+		dataType: string
+		lineageTag: 623ebb63-200e-4f1b-889e-10b794458479
+		summarizeBy: none
+		sourceColumn: Process
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Erreurs rappro' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "erreurs_rappro.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Region", "Motif", "Consultant", "Date de création", "Resolved Date", "Process"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Region", Int64.Type}, {"Motif", type text}, {"Consultant", type text}, {"Date de création", type date}, {"Resolved Date", type date}, {"Process", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

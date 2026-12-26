@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "a7acbc5e900154101b85",
+  "position": {
+    "x": 239.08451274005654,
+    "y": 136.87734609131724,
+    "z": 14000,
+    "height": 650.18860056225833,
+    "width": 1028.063492063492,
+    "tabOrder": 16000
+  },
+  "visualGroup": {
+    "displayName": "Production_Agence",
+    "groupMode": "ScaleMode"
+  }
+}

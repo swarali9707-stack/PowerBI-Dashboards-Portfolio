@@ -1,0 +1,95 @@
+table 'Dim Sollicitations'
+	lineageTag: a8f0f8db-847b-4374-9fca-1a1cdbdd0a7e
+
+	column key
+		dataType: string
+		lineageTag: b06b28f8-cf2e-4a53-9701-b09c3d3898c2
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assignee
+		dataType: string
+		lineageTag: f57f2011-879c-429a-bc74-d92612c5a6fb
+		summarizeBy: none
+		sourceColumn: Assignee
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categorie/Domaine
+		dataType: string
+		lineageTag: a50ebbfc-fd4d-4716-9e7b-f548afa941db
+		summarizeBy: none
+		sourceColumn: Categorie/Domaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'date escalade from n1 to n2'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2da0d49e-28d9-46ef-b277-70e6ad9cc64e
+		summarizeBy: none
+		sourceColumn: date escalade from n1 to n2
+
+		variation Variation
+			isDefault
+			relationship: c2452fe4-18a3-4be3-a663-a1c7646d0bb3
+			defaultHierarchy: LocalDateTable_dc6a2fe4-aab2-4fa7-bd25-42124c88ac91.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'date escalade to N2'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2ef29756-c2d5-40a8-8791-dea1fa228d62
+		summarizeBy: none
+		sourceColumn: date escalade to N2
+
+		variation Variation
+			isDefault
+			relationship: 05787a9a-b014-4de2-8504-f2c59638eba5
+			defaultHierarchy: LocalDateTable_488a455e-c10a-4246-bb30-bbdd8d6c39c7.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AGD/ENT
+		dataType: string
+		lineageTag: 68cd2dfa-fa66-461e-8578-5374a70dc21f
+		summarizeBy: none
+		sourceColumn: AGD/ENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mapping date' = IF(ISBLANK('Dim Sollicitations'[date escalade from n1 to n2]),'Dim Sollicitations'[date escalade to N2],'Dim Sollicitations'[date escalade from n1 to n2])
+		formatString: dd/mm/yyyy
+		lineageTag: dd341baf-778e-432d-b93f-efc6a198b128
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Dim Sollicitations' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "dim_sollicitations.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "Assignee", "Categorie/Domaine", "date escalade from n1 to n2", "date escalade to N2", "AGD/ENT"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"Assignee", type text}, {"Categorie/Domaine", type text}, {"date escalade from n1 to n2", type date}, {"date escalade to N2", type date}, {"AGD/ENT", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

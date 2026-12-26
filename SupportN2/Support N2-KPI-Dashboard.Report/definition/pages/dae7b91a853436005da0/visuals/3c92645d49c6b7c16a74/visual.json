@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "3c92645d49c6b7c16a74",
+  "position": {
+    "x": 251.62393162393161,
+    "y": 135.75988733406609,
+    "z": 16000,
+    "height": 651.93242035824142,
+    "width": 1021.082621082621,
+    "tabOrder": 14000
+  },
+  "visualGroup": {
+    "displayName": "AGD Cree",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

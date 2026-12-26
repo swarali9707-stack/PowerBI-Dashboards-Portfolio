@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "6010fe72502541e4b99c",
+  "position": {
+    "x": 256.9407464859205,
+    "y": 139.25229217080681,
+    "z": 22000,
+    "height": 649.29793802095537,
+    "width": 1004.2014667555609,
+    "tabOrder": 20000
+  },
+  "visualGroup": {
+    "displayName": "Escalades_Agence",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "fea7a3640ab67b4b614c",
+  "displayName": "WH IDOC_Weekly",
+  "displayOption": "FitToPage",
+  "height": 850,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Idoc Flux.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Idoc_Flux9661571702312313.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "da6b8fa079ecdeb0c906",
+      "target": "bfd13fe9da2edae161b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bfd13fe9da2edae161b0",
+      "target": "da6b8fa079ecdeb0c906",
+      "type": "NoFilter"
+    }
+  ]
+}

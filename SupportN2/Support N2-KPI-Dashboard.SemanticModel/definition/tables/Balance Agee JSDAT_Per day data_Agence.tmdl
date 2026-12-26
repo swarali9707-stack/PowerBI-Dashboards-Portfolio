@@ -1,0 +1,66 @@
+table 'Balance Agee JSDAT_Per day data_Agence'
+	lineageTag: 0a53cae8-88bc-47c6-815f-e806ad56f6fd
+
+	measure 'Title total tickets' = CONCATENATE("Total Tickets : ",COUNT('Balance Agee JSDAT_Per day data_Agence'[key]))
+		lineageTag: 62e26cd7-c256-4c93-8c05-fa944c23de23
+
+	measure 'Total tickets Agence Balance' = COUNT('Balance Agee JSDAT_Per day data_Agence'[key])
+		formatString: 0
+		lineageTag: 10b3cafe-8fd5-4e42-8f33-057b80a17622
+
+	column key
+		dataType: string
+		lineageTag: 3ea3ff2b-40e8-4fdc-8857-a579266da7da
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 686d96da-4054-44cd-9b14-d89a81ad24d9
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 57d6636c-0ccb-48ed-857c-60a26687e5f3
+			defaultHierarchy: LocalDateTable_629447a1-be32-4966-a5a7-a26144ee6a0e.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Echellee balance Agee' =
+			
+			IF(ISBLANK(RELATED('JSD-SGDBF_Agence'[Echelle balance agée])),"A-moins de 1 jour",RELATED('JSD-SGDBF_Agence'[Echelle balance agée]))
+		lineageTag: 6cd47e99-0978-42c4-815d-475af00c19d1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domaine =
+			
+			IF(ISBLANK(
+			    RELATED('JSD-SGDBF_Agence'[Domaine d'origine])),"Transverse",RELATED('JSD-SGDBF_Agence'[Domaine d'origine]))
+		lineageTag: 39292f77-20cf-486d-95f9-d43688ebbf27
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Balance Agee JSDAT_Per day data_Agence' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "balance_agee_per_day_agence.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "Date"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"Date", type date}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

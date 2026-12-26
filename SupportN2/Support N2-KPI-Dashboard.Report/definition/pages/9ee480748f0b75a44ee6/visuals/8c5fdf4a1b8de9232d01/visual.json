@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "8c5fdf4a1b8de9232d01",
+  "position": {
+    "x": 252.02072538860105,
+    "y": 137.06390328151986,
+    "z": 17000,
+    "height": 647.73747841105364,
+    "width": 1008.0829015544042,
+    "tabOrder": 20000
+  },
+  "visualGroup": {
+    "displayName": "ENT Cree_Entrepot",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

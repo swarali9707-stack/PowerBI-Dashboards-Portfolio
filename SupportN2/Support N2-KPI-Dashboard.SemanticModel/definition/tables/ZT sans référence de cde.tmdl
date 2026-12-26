@@ -1,0 +1,98 @@
+table 'ZT sans référence de cde'
+	lineageTag: 5559671d-90f7-4b99-a99c-60ea8009580f
+
+	column Region
+		dataType: int64
+		formatString: 0
+		lineageTag: 7578e0a3-acad-4da0-a82f-27b599e71ade
+		summarizeBy: sum
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de création'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 77e5ca0c-ed77-4395-ab46-a691ce38c177
+		summarizeBy: none
+		sourceColumn: Date de création
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Consultant
+		dataType: string
+		lineageTag: bfbc0889-79f8-47d2-98a3-c7bc81540c46
+		summarizeBy: none
+		sourceColumn: Consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = WEEKNUM('ZT sans référence de cde'[Date de création])
+		formatString: 0
+		lineageTag: c40599c6-c9ae-49e9-9690-eb5319aec863
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resolved Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 363a74a9-9058-42f2-825c-5f7f23c54f79
+		summarizeBy: none
+		sourceColumn: Resolved Date
+
+		variation Variation
+			isDefault
+			relationship: 80b20333-5d83-4378-8769-8cef2eefe98d
+			defaultHierarchy: LocalDateTable_b5ee335f-eca1-4f8f-91ac-d82f6033c29d.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Temps De Traitement Num' =
+			
+			VAR DiffDays = DATEDIFF('ZT sans référence de cde'[Date de création],'ZT sans référence de cde'[Resolved Date],DAY)
+			RETURN
+			IF(ISBLANK(DiffDays), BLANK(), DiffDays)
+		formatString: 0
+		lineageTag: 4bff64d4-854d-40c1-a3b0-5c712e3a4ed9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motif
+		dataType: string
+		lineageTag: 3dffb4b9-83a4-4c64-9374-af904ebb8873
+		summarizeBy: none
+		sourceColumn: Motif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Process
+		dataType: string
+		lineageTag: 8f051f63-3db6-412e-acff-5a946f39c190
+		summarizeBy: none
+		sourceColumn: Process
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ZT sans référence de cde' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "zt_sans_ref.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Region", "Date de création", "Consultant", "Resolved Date", "Motif", "Process"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Region", Int64.Type}, {"Date de création", type date}, {"Consultant", type text}, {"Resolved Date", type date}, {"Motif", type text}, {"Process", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

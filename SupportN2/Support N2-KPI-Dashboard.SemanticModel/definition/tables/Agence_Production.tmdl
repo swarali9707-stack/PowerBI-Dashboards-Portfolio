@@ -1,0 +1,17 @@
+table Agence_Production
+	lineageTag: b107ca5f-09b4-46ed-a880-1f35848b042c
+
+	column Domaine
+		lineageTag: 1d66d72c-6dd4-4d0e-b11d-e010f4984bbd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Dim Résolus_New[Domaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Agence_Production = calculated
+		mode: import
+		source = DISTINCT ( UNION ( FILTER ( VALUES ( 'Dim Résolus_New'[Domaine] ), NOT ISBLANK ( 'Dim Résolus_New'[Domaine] ) ), FILTER ( VALUES ( 'Dim AGD/ENT Cree'[Domaine] ), NOT ISBLANK ( 'Dim AGD/ENT Cree'[Domaine] ) ), FILTER ( VALUES ( 'Escaladés Transférés_Agence'[Domaine] ), NOT ISBLANK ( 'Escaladés Transférés_Agence'[Domaine] ) ), FILTER ( VALUES ( 'Dim Sollicitations'[Categorie/Domaine] ), NOT ISBLANK ( 'Dim Sollicitations'[Categorie/Domaine] ) ) ) )
+
+	annotation PBI_Id = ec9afa439eb54843be96b6c45ea5fe51
+

@@ -1,0 +1,274 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY23SU04",
+      "reportVersionAtImport": {
+        "visual": "1.8.82",
+        "report": "2.0.82",
+        "page": "1.3.82"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY23SU04",
+          "path": "BaseThemes/CY23SU04.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "23182873093322511555.png",
+          "path": "23182873093322511555.png",
+          "type": "Image"
+        },
+        {
+          "name": "23184487368929891492.png",
+          "path": "23184487368929891492.png",
+          "type": "Image"
+        },
+        {
+          "name": "23188299463397018072.png",
+          "path": "23188299463397018072.png",
+          "type": "Image"
+        },
+        {
+          "name": "3.iDOCS011415089983394688.png",
+          "path": "3.iDOCS011415089983394688.png",
+          "type": "Image"
+        },
+        {
+          "name": "All_Processes5651856036659919.png",
+          "path": "All_Processes5651856036659919.png",
+          "type": "Image"
+        },
+        {
+          "name": "balance_agee030619069282762368.png",
+          "path": "balance_agee030619069282762368.png",
+          "type": "Image"
+        },
+        {
+          "name": "bcklog_agd33760783896796276.png",
+          "path": "bcklog_agd33760783896796276.png",
+          "type": "Image"
+        },
+        {
+          "name": "bcklog_agd9915338024261823.png",
+          "path": "bcklog_agd9915338024261823.png",
+          "type": "Image"
+        },
+        {
+          "name": "christmas-stars_(2)2820110963961.png",
+          "path": "christmas-stars_(2)2820110963961.png",
+          "type": "Image"
+        },
+        {
+          "name": "christmas-stars_(3)7460485897020446.png",
+          "path": "christmas-stars_(3)7460485897020446.png",
+          "type": "Image"
+        },
+        {
+          "name": "christmas-stars_(4)2890708954515586.png",
+          "path": "christmas-stars_(4)2890708954515586.png",
+          "type": "Image"
+        },
+        {
+          "name": "Entrepot37276158674366555.png",
+          "path": "Entrepot37276158674366555.png",
+          "type": "Image"
+        },
+        {
+          "name": "Escalades_Entrepot22726603786726118.png",
+          "path": "Escalades_Entrepot22726603786726118.png",
+          "type": "Image"
+        },
+        {
+          "name": "Escalades_Entrepot3046253936954709.png",
+          "path": "Escalades_Entrepot3046253936954709.png",
+          "type": "Image"
+        },
+        {
+          "name": "Escalades_Entrepot6155226131215843.png",
+          "path": "Escalades_Entrepot6155226131215843.png",
+          "type": "Image"
+        },
+        {
+          "name": "Escalades_Entrepot8447150685466027.png",
+          "path": "Escalades_Entrepot8447150685466027.png",
+          "type": "Image"
+        },
+        {
+          "name": "Idoc_Flux21770711093983275.png",
+          "path": "Idoc_Flux21770711093983275.png",
+          "type": "Image"
+        },
+        {
+          "name": "Idoc_Flux9661571702312313.png",
+          "path": "Idoc_Flux9661571702312313.png",
+          "type": "Image"
+        },
+        {
+          "name": "idoc_His014270268088620641.png",
+          "path": "idoc_His014270268088620641.png",
+          "type": "Image"
+        },
+        {
+          "name": "Idocs6407092109011314.png",
+          "path": "Idocs6407092109011314.png",
+          "type": "Image"
+        },
+        {
+          "name": "Indoc_Entrepot-Monthly18444039345363306.png",
+          "path": "Indoc_Entrepot-Monthly18444039345363306.png",
+          "type": "Image"
+        },
+        {
+          "name": "N2_...3rd_page9181983392301877.png",
+          "path": "N2_...3rd_page9181983392301877.png",
+          "type": "Image"
+        },
+        {
+          "name": "N2_Home_Pg1916482160053713.png",
+          "path": "N2_Home_Pg1916482160053713.png",
+          "type": "Image"
+        },
+        {
+          "name": "N2_Production2378437080927438.png",
+          "path": "N2_Production2378437080927438.png",
+          "type": "Image"
+        },
+        {
+          "name": "ORDRSP9254410985359389.png",
+          "path": "ORDRSP9254410985359389.png",
+          "type": "Image"
+        },
+        {
+          "name": "pg_AGD17375216515389214.png",
+          "path": "pg_AGD17375216515389214.png",
+          "type": "Image"
+        },
+        {
+          "name": "pg_AGD6566018749998356.png",
+          "path": "pg_AGD6566018749998356.png",
+          "type": "Image"
+        },
+        {
+          "name": "Production_page_AGD_Cree11332689839364918.png",
+          "path": "Production_page_AGD_Cree11332689839364918.png",
+          "type": "Image"
+        },
+        {
+          "name": "Production_page_AGD_Cree7823007119032998.png",
+          "path": "Production_page_AGD_Cree7823007119032998.png",
+          "type": "Image"
+        },
+        {
+          "name": "Production_page_AGD_Cree9770559373512326.png",
+          "path": "Production_page_AGD_Cree9770559373512326.png",
+          "type": "Image"
+        },
+        {
+          "name": "Support_N2_Prod2132335419574901.png",
+          "path": "Support_N2_Prod2132335419574901.png",
+          "type": "Image"
+        },
+        {
+          "name": "Support_N2_Prod6147290501380887.png",
+          "path": "Support_N2_Prod6147290501380887.png",
+          "type": "Image"
+        },
+        {
+          "name": "Support_N2_Prod9628258924592525.png",
+          "path": "Support_N2_Prod9628258924592525.png",
+          "type": "Image"
+        },
+        {
+          "name": "Support_N2..2pg47126509687929985.png",
+          "path": "Support_N2..2pg47126509687929985.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Entrepot0010333726778370966.png",
+          "path": "Total_Entrepot0010333726778370966.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Entrepot15338457963136043.png",
+          "path": "Total_Entrepot15338457963136043.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Entrepot45545301202964694.png",
+          "path": "Total_Entrepot45545301202964694.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Entrepot505281904767943.png",
+          "path": "Total_Entrepot505281904767943.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  },
+  "linguisticSchemaSyncVersion": 2
+}

@@ -1,0 +1,106 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	maxParallelismPerRefresh: 1
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform File from Query1'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from Query1\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from Query1 (2)'
+
+	annotation PBI_QueryGroupOrder = 9
+
+queryGroup 'Transform File from Query1 (2)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["SampleDataPath","Mesures","JSD-SGDBF_Agence","Réouverts_Agence","Escaladés Transférés_Agence","A tort SOPRA_Agence","JSDSGDBF HIST_Agence","Balance Agee JSDAT_Per day data_Agence","Mnth","Calendrier","JSD-SGDBF HIST_Entrepot","JSD-SGDBF_Entrepot","Idoc Entrepôt","Erreurs rappro","Traitement rejets 2366","Sanity check des DZ","ZT sans référence de cde","Backlog Automation","PNS_Extracted","DESADV","IDOC Table","PNS_Monday","Backlog Corriges","Image de Stock","WPUFIB","IDOC All Processes","Nb of Tickets (Agence)","Good TTR (Agence)","Dim Priority","Backlog Agence_Home page","Backlog Entrepot_Home page","FICO All Processes","ORDRSP","Dim AGD/ENT Cree","Dim Résolus_New","Dim Sollicitations","Backlog N2 AGD","Production","Balance Agee Home Page"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_b1341adf-ef0c-414a-ba18-cff52ebb2bf3
+ref table Mesures
+ref table JSD-SGDBF_Agence
+ref table LocalDateTable_ef3dafd5-f6e1-4596-8312-d757b213afaa
+ref table LocalDateTable_02e218ae-f4ae-491c-b5e2-4ee4df58d49a
+ref table LocalDateTable_5df1a5ea-a231-4f1c-b328-6b02a461c593
+ref table 'Balance Agee JSDAT_Per day data_Agence'
+ref table Mnth
+ref table 'JSDSGDBF HIST_Agence'
+ref table LocalDateTable_d7f38269-9482-40ab-87d5-4b02b98c6e4d
+ref table LocalDateTable_c521b0dd-5403-4326-972d-b410c6b49e99
+ref table LocalDateTable_6c452bed-8697-4b05-bd79-446aea66ac21
+ref table LocalDateTable_aab952e7-f4cb-49ea-afc1-6e84372455d8
+ref table Calendrier
+ref table LocalDateTable_565e945a-0cf0-482a-a71b-8a31e52cca89
+ref table 'JSD-SGDBF HIST_Entrepot'
+ref table LocalDateTable_1bfc2e8e-8589-4f6a-9d36-dbfe6e27020b
+ref table LocalDateTable_ecccab55-fc23-4d47-9817-1b5f7552e002
+ref table LocalDateTable_a2f27803-696d-47c6-add2-23daed9387ca
+ref table JSD-SGDBF_Entrepot
+ref table LocalDateTable_09487dcc-524b-4df3-88b2-107fbc0f06ed
+ref table LocalDateTable_0f884045-2d8e-48b8-b8a9-3f416c149a99
+ref table LocalDateTable_2005b8e3-d403-4ba8-8aa3-141b2013e138
+ref table LocalDateTable_a0b9d9c0-a76f-4f70-b500-1c8c49235f98
+ref table LocalDateTable_248364e0-6d6a-4235-b445-6d58497a3052
+ref table 'A tort SOPRA_Agence'
+ref table LocalDateTable_e9311a39-da1e-49b9-bd5e-a4dec9ae7c18
+ref table Réouverts_Agence
+ref table 'Escaladés Transférés_Agence'
+ref table LocalDateTable_7347f23b-4c45-4276-aafe-311da1b6f969
+ref table LocalDateTable_629447a1-be32-4966-a5a7-a26144ee6a0e
+ref table 'Erreurs rappro'
+ref table 'Traitement rejets 2366'
+ref table 'Sanity check des DZ'
+ref table 'ZT sans référence de cde'
+ref table 'Backlog Automation'
+ref table LocalDateTable_9ed050ad-3b0a-445c-9dfa-44f7266ce3af
+ref table 'Idoc Entrepôt'
+ref table PNS_Extracted
+ref table DESADV
+ref table 'IDOC Table'
+ref table PNS_Monday
+ref table Agence_ProSortie
+ref table Agence_Production
+ref table Domaine_Production
+ref table 'Backlog Corriges'
+ref table LocalDateTable_e7e0f8bf-e478-4843-af2a-f7ad5c908b62
+ref table 'IDOC All Processes'
+ref table LocalDateTable_4084cb1f-df0c-40ed-ad56-f7eda3aec1fd
+ref table 'Nb of Tickets (Agence)'
+ref table 'Good TTR (Agence)'
+ref table 'Image de Stock'
+ref table 'Dim Priority'
+ref table 'Backlog Agence_Home page'
+ref table 'Backlog Entrepot_Home page'
+ref table WPUFIB
+ref table LocalDateTable_e3546cab-ca4f-40fb-8e26-fed1a43d897a
+ref table LocalDateTable_40204213-ba4c-424d-bbd8-c84ff247f0e8
+ref table LocalDateTable_5390cf34-bf21-4f63-baa4-accf7673fd1b
+ref table LocalDateTable_21b3fcee-511d-451f-ac3a-09d9fc4b5071
+ref table LocalDateTable_f71e5f2c-1418-40b3-a735-c7e588972158
+ref table LocalDateTable_b5ee335f-eca1-4f8f-91ac-d82f6033c29d
+ref table 'FICO All Processes'
+ref table ORDRSP
+ref table 'Backlog N2 AGD'
+ref table 'Dim AGD/ENT Cree'
+ref table 'Dim Résolus_New'
+ref table 'Dim Sollicitations'
+ref table LocalDateTable_dc6a2fe4-aab2-4fa7-bd25-42124c88ac91
+ref table LocalDateTable_488a455e-c10a-4246-bb30-bbdd8d6c39c7
+ref table Production
+ref table 'Balance Agee Home Page'
+
+ref cultureInfo fr-FR
+

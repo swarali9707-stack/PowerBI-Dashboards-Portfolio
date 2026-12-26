@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "1bd4a049e201bad82ae9",
+  "position": {
+    "x": 243.1721047794116,
+    "y": 136.08715447984747,
+    "z": 13000,
+    "height": 642.0958550104699,
+    "width": 1027.6252723311545,
+    "tabOrder": 13000
+  },
+  "visualGroup": {
+    "displayName": "Sollicitations",
+    "groupMode": "ScaleMode"
+  }
+}

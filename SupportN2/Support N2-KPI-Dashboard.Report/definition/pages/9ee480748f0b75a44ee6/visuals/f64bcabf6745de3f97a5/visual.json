@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "f64bcabf6745de3f97a5",
+  "position": {
+    "x": 250.03580926785764,
+    "y": 137.14285714285714,
+    "z": 15000,
+    "height": 653.18273689427633,
+    "width": 1013.8412698412699,
+    "tabOrder": 21000
+  },
+  "visualGroup": {
+    "displayName": "Production_Entrepot",
+    "groupMode": "ScaleMode"
+  }
+}

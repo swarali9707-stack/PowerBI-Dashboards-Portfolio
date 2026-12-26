@@ -1,0 +1,22 @@
+table 'Dim Priority'
+	lineageTag: b812e3df-2807-42bb-ae12-ac79639af12d
+
+	column Priority
+		dataType: string
+		lineageTag: 99027fc2-8c4f-423b-bd0d-6e9a48ea2787
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Priority' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCjBUitUBUkYQyhhCmSjFxgIA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Priority = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Priority", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

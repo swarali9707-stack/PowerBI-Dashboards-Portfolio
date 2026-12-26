@@ -1,0 +1,70 @@
+table DESADV
+	lineageTag: ea1b4eb5-05a0-4a24-8c82-99f870cc9f22
+
+	column Site
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cee046a-fb80-4dbb-b451-a04e14065220
+		summarizeBy: sum
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DATE of Creation'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3f661692-7126-4967-bbb5-41d904596574
+		summarizeBy: none
+		sourceColumn: DATE of Creation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Origine
+		dataType: string
+		lineageTag: 108f765c-0e32-4220-b08a-f897dd0d9dbb
+		summarizeBy: none
+		sourceColumn: Origine
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Message d''erreur '
+		dataType: string
+		lineageTag: 132ae532-e507-4c2a-ba07-79975f621fe1
+		summarizeBy: none
+		sourceColumn: "Message d'erreur "
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motif
+		dataType: string
+		lineageTag: 6690fb04-4fe1-480b-aa1c-16d82a48f975
+		summarizeBy: none
+		sourceColumn: Motif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant
+		dataType: string
+		lineageTag: 55b47806-b037-431f-a033-e19242ecd387
+		summarizeBy: none
+		sourceColumn: Consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DESADV = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "desadv.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Site", "DATE of Creation", "Origine", "Message d'erreur ", "Motif", "Consultant"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Site", Int64.Type}, {"DATE of Creation", type date}, {"Origine", type text}, {"Message d'erreur ", type text}, {"Motif", type text}, {"Consultant", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

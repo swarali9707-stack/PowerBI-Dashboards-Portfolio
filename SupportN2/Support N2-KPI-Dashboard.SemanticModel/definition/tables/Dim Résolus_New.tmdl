@@ -1,0 +1,71 @@
+table 'Dim Résolus_New'
+	lineageTag: 339d87a0-07bd-4672-8cbd-21ebed7a5389
+
+	column key
+		dataType: string
+		lineageTag: 5e84f3a4-7b08-4595-8f6d-ef3d6aad2ebb
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assignee
+		dataType: string
+		lineageTag: 1a0a865b-ff32-480a-a7aa-75b65afe0545
+		summarizeBy: none
+		sourceColumn: Assignee
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categorie
+		dataType: string
+		lineageTag: b7aa98f6-4cff-4ee1-9102-77b0afd48c55
+		summarizeBy: none
+		sourceColumn: Categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domaine
+		dataType: string
+		lineageTag: 857178be-6c72-4a30-9b5b-8fad3b966f84
+		summarizeBy: none
+		sourceColumn: Domaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b51fbb96-cf42-4c16-98b8-7b8d5c98b81e
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column AGD/ENT
+		dataType: string
+		lineageTag: 8fc591d1-a1fe-42ba-a4ef-078a8760d132
+		summarizeBy: none
+		sourceColumn: AGD/ENT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Résolus_New' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "dim_resolus_new.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"key", "Assignee", "Categorie", "Domaine", "Date", "AGD/ENT"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"key", type text}, {"Assignee", type text}, {"Categorie", type text}, {"Domaine", type text}, {"Date", type date}, {"AGD/ENT", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

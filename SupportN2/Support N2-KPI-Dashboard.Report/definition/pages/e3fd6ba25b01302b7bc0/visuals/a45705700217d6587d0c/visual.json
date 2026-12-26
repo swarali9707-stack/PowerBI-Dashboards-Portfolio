@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "a45705700217d6587d0c",
+  "position": {
+    "x": 239.17539641997948,
+    "y": 137.216,
+    "z": 11000,
+    "height": 654.80641443594754,
+    "width": 1028.7603305785124,
+    "tabOrder": 21000
+  },
+  "visualGroup": {
+    "displayName": "Resolu",
+    "groupMode": "ScaleMode"
+  }
+}

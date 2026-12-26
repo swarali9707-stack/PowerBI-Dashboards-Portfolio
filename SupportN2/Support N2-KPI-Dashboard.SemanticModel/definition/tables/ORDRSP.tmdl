@@ -1,0 +1,53 @@
+table ORDRSP
+	lineageTag: 1cb4d8ba-48c3-4871-818d-10e66ca9dd9c
+
+	column SITE
+		dataType: string
+		lineageTag: 7be783b1-ebfa-4076-b14f-df4e5b4fab4a
+		summarizeBy: none
+		sourceColumn: SITE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Message d''erreur'
+		dataType: string
+		lineageTag: 4a07fcbe-13a0-4199-a00d-8e44684328a1
+		summarizeBy: none
+		sourceColumn: Message d'erreur
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DATE D''EXTRACTION/ DATE OF EXTRACTION'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 91d04ba6-5931-481b-aa5d-aca48398434d
+		summarizeBy: none
+		sourceColumn: DATE D'EXTRACTION/ DATE OF EXTRACTION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Consultant
+		dataType: string
+		lineageTag: ded7e554-168b-41ed-9959-488d3ca9edc0
+		summarizeBy: none
+		sourceColumn: Consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ORDRSP = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "ordrsp.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"SITE", "Message d'erreur", "DATE D'EXTRACTION/ DATE OF EXTRACTION", "Consultant"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"SITE", type text}, {"Message d'erreur", type text}, {"DATE D'EXTRACTION/ DATE OF EXTRACTION", type date}, {"Consultant", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Support N2-KPI-Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0fa61ed3-032a-475d-bbe8-d765bba40bc0"
+  }
+}

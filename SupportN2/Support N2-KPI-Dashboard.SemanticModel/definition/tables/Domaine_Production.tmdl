@@ -1,0 +1,64 @@
+table Domaine_Production
+	lineageTag: ebb472c9-be64-47d7-94b0-7471823885fe
+
+	column Date
+		formatString: Long Date
+		lineageTag: 7fb77900-8aa1-4e05-b69a-2f0bdef2dbb8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Domaine
+		lineageTag: f771420d-1a3d-422e-8862-114960243b38
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Domaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		lineageTag: 6dd3158c-c79b-440f-b603-831a71c28b1a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assignee
+		lineageTag: 37e9b334-372e-4039-ba95-d4b3bb387237
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Assignee]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Domaine_Production = calculated
+		mode: import
+		source = ```
+				
+				UNION (
+				    SELECTCOLUMNS (
+				        'Dim Résolus_New',
+				        "Date", 'Dim Résolus_New'[Date],
+				        "Domaine", 'Dim Résolus_New'[Domaine],
+				        "Key", 'Dim Résolus_New'[key],
+				        "Assignee" , 'Dim Résolus_New'[Assignee]
+				    ),
+				    SELECTCOLUMNS (
+				        'Escaladés Transférés_Agence',
+				        "Date", 'Escaladés Transférés_Agence'[Date],
+				        "Domaine", 'Escaladés Transférés_Agence'[Domaine],
+				        "Key", 'Escaladés Transférés_Agence'[key],
+				        "Assignee" , 'Escaladés Transférés_Agence'[Assignee]
+				        
+				    )
+				)
+				
+				```
+
+	annotation PBI_Id = f5b9c6bd1f674a96b487d884381a0c2f
+
