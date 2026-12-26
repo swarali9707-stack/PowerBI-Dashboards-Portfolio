@@ -52,10 +52,10 @@ A sleek **Data Team Performance & Delivery Dashboard** built from **SharePoint (
 
 ### 4. [Weekly Sales Dashboard — Budget vs. Actual & Multi-Currency Analytics](./Weekly%20Sales%20Dashboard/README.md)
 
-An executive **Regional Weekly Sales & Budget Variance Dashboard** (`2023–2024`) built from **SharePoint (Excel)** data sources *(substituted with synthetic CSV datasets in this public portfolio copy)*.
+An executive **Regional Weekly Sales & Budget Variance Dashboard** (`2023–2024`) built from **Power BI Dataflows** *(substituted with synthetic CSV datasets in this public portfolio copy)*.
 
 - **Scale:** 4 report pages · 8 source tables + calculated tables · dynamic FX conversion (`CUR-B` → `CUR-A`)
-- **Tech Stack:** `Power BI` · `PBIP` · `TMDL` · `DAX` · `Power Query (M)` · `SharePoint`
+- **Tech Stack:** `Power BI` · `PBIP` · `TMDL` · `DAX` · `Power Query (M)` · `Dataflows`
 - **Highlights:** Actual vs. Budget gauges across `Region A` & `Region B`, comparative regional bars, division breakdowns (`Division A`–`Division D`), and external vs. intercompany analysis.
 
 [![Weekly Sales Dashboard Preview](./Weekly%20Sales%20Dashboard/docs/screenshots/01-sales-analysis.png)](./Weekly%20Sales%20Dashboard/README.md)

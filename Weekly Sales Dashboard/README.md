@@ -18,7 +18,7 @@ An executive **Regional Weekly Sales & Budget Variance Dashboard** built with **
 ## Key Capabilities (4 Report Pages)
 
 - **External Sales** — External vs. Intercompany sales performance by division and region.
-- **Budget/Sales Analysis** — Actual vs. Budget variance tracking across divisions (`Division A`, `Division B`, `Division C`) and countries (`MY` / `SG`).
+- **Budget/Sales Analysis** — Actual vs. Budget variance tracking across divisions (`Division A`, `Division B`, `Division C`) and regions (`Region A` / `Region B`).
 - **Weekly, Monthly & Yearly Analysis** — Multi-granularity trend views with dynamic `CUR-B` → `CUR-A` exchange rate conversion.
 - **Summary View (`Page 1`)** — High-level sales overview.
 
@@ -29,15 +29,15 @@ An executive **Regional Weekly Sales & Budget Variance Dashboard** built with **
 ```mermaid
 flowchart LR
     subgraph Prod["Production Data Source"]
-        S["SharePoint (Excel)\n(Weekly Sales Region A & Region B, Budgets,\nGeneral Ledger, Item Master\n& Exchange Rates)"]
+        S["Power BI Dataflows\n(Weekly Sales Region A & Region B, Budgets,\nGeneral Ledger, Item Master\n& Exchange Rates)"]
     end
 
-    S --> B["Power Query M\n(Multi-Table Ingestion, Type Casting\n& Parameterized Paths)"]
+    S --> B["Power Query M\n(Dataflow Ingestion, Type Casting\n& Parameterized Paths)"]
     B --> C["Semantic Model (TMDL)\nStar Schema + FX Conversion\nGL Adjustments & Variance DAX"]
     C --> D["Power BI Report (PBIR)\n4 Pages · Multi-Currency Views"]
 ```
 
-> **Note for Portfolio Repo:** In this public copy, the production **SharePoint (Excel)** connections are replaced by **synthetic CSV datasets** (`Weekly Sales Dashboard/sample_data/`) via the `SampleDataPath` Power Query parameter so anyone can safely inspect and refresh the report without corporate access or sensitive data.
+> **Note for Portfolio Repo:** In this public copy, the production **Power BI Dataflows** connections are replaced by **synthetic CSV datasets** (`Weekly Sales Dashboard/sample_data/`) via the `SampleDataPath` Power Query parameter so anyone can safely inspect and refresh the report without corporate access or sensitive data.
 
 ---
 
