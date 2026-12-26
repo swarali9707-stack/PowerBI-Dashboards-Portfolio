@@ -32,4 +32,4 @@ An end-to-end IT Support Level 2 (N2), **SAP IDOC/EDI**, and **FI-CO Process Mon
 
 [![Support N2 Dashboard Preview](./SupportN2/docs/screenshots/01-kpi-homepage.png)](./SupportN2/README.md)
 
-**[Explore Support N2 documentation & all 7 screenshots →](./SupportN2/README.md)**
+**[Explore Support N2 documentation & all 4 screenshots →](./SupportN2/README.md)**

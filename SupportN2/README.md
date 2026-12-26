@@ -9,17 +9,13 @@ An end-to-end **IT Support Level 2 (N2), SAP IDOC, & FI-CO Process Monitoring Da
 
 ## Dashboard Preview
 
-| Executive Home (`Support N2 KPI Dashboard`) | Production Bookmarks | Warehouse Bookmarks |
-| :---: | :---: | :---: |
-| ![KPI Home](./docs/screenshots/01-kpi-homepage.png) | ![Production Bookmarks](./docs/screenshots/02-production-bookmarks.png) | ![Warehouse Bookmarks](./docs/screenshots/03-warehouse-bookmarks.png) |
+| Executive Home (`Support N2 KPI Dashboard`) | TTR Analysis |
+| :---: | :---: |
+| ![KPI Home](./docs/screenshots/01-kpi-homepage.png) | ![TTR](./docs/screenshots/07-ttr.png) |
 
-| Process Monitoring Bookmarks | IDOC Tracking | Ticket Status Tracking |
-| :---: | :---: | :---: |
-| ![Process Monitoring](./docs/screenshots/04-process-monitoring-bookmarks.png) | ![IDOC Tracking](./docs/screenshots/05-idoc-tracking.png) | ![Ticket Status](./docs/screenshots/06-ticket-status-tracking.png) |
-
-| TTR Analysis |
-| :---: |
-| ![TTR](./docs/screenshots/07-ttr.png) |
+| IDOC Tracking | Ticket Status Tracking |
+| :---: | :---: |
+| ![IDOC Tracking](./docs/screenshots/05-idoc-tracking.png) | ![Ticket Status](./docs/screenshots/06-ticket-status-tracking.png) |
 
 ---
 
