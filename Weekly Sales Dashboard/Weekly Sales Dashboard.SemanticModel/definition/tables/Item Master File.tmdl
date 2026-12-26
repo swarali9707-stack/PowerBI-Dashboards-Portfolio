@@ -1,0 +1,887 @@
+table 'Item Master File'
+	lineageTag: aee7cdff-bb81-43e5-83f5-11bf156f444d
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c9ff1bd-8a13-4471-8964-eb03b817af4f
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 5d7519a2-884e-47ec-ba05-9a70a80a692b
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item number'
+		dataType: string
+		lineageTag: 5837f414-8273-4354-a080-21ed12349aa2
+		summarizeBy: none
+		sourceColumn: Item number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 2f607502-fdc3-4568-b425-a5e3c1bd5264
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Description 2'
+		dataType: string
+		lineageTag: 2ce37159-ccbe-4f9a-8429-8ae2a2d071b0
+		summarizeBy: none
+		sourceColumn: Description 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Drawing number'
+		dataType: string
+		lineageTag: 1fe94131-1774-4ff6-95db-d1ee74afc06c
+		summarizeBy: none
+		sourceColumn: Drawing number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Responsible
+		dataType: string
+		lineageTag: 930d53f5-9f1a-44e5-bd59-54a3358773b2
+		summarizeBy: none
+		sourceColumn: Responsible
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of decimal places'
+		dataType: int64
+		formatString: 0
+		lineageTag: 553e4634-f111-4af0-968d-15e3a7c4c5d3
+		summarizeBy: sum
+		sourceColumn: Number of decimal places
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Basic unit of measure'
+		dataType: string
+		lineageTag: f29d2fba-987f-4b48-936c-a0c84e7337d0
+		summarizeBy: none
+		sourceColumn: Basic unit of measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item group'
+		dataType: string
+		lineageTag: 0e57dec4-c8b0-4a9c-8648-5daece3e157e
+		summarizeBy: none
+		sourceColumn: Item group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product group'
+		dataType: string
+		lineageTag: 50ddd2c4-b58a-4427-a529-9799f5466dea
+		summarizeBy: none
+		sourceColumn: Product group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business area'
+		dataType: string
+		lineageTag: a5b687e7-f3da-4a3b-921e-b514906ab724
+		summarizeBy: none
+		sourceColumn: Business area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Environment group'
+		dataType: string
+		lineageTag: d6c0d5f3-90de-4b2c-862f-466e1b5212fe
+		summarizeBy: none
+		sourceColumn: Environment group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item type'
+		dataType: string
+		lineageTag: 09b8de53-50c4-40a4-ad5d-f3e8267a5c48
+		summarizeBy: none
+		sourceColumn: Item type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item category'
+		dataType: int64
+		formatString: 0
+		lineageTag: 57867960-a01a-4c07-b879-b5b563f51131
+		summarizeBy: sum
+		sourceColumn: Item category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Make/buy code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2932e090-8fd3-4f1c-b1fd-64f2fb8008f5
+		summarizeBy: sum
+		sourceColumn: Make/buy code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory accounting'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c6fde53-bf98-438d-837e-3566d03a6b25
+		summarizeBy: sum
+		sourceColumn: Inventory accounting
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lot numbering method'
+		dataType: int64
+		formatString: 0
+		lineageTag: 682f15b1-7b6b-49af-9f5b-1144942ceb93
+		summarizeBy: sum
+		sourceColumn: Lot numbering method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volume
+		dataType: double
+		lineageTag: ed2f83ad-a9c7-4f48-82d6-593ef398754c
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net weight'
+		dataType: double
+		lineageTag: 8597dd57-8bca-4004-999e-0157fd95fed6
+		summarizeBy: sum
+		sourceColumn: Net weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross weight'
+		dataType: double
+		lineageTag: bfaa5632-c2f1-4272-8171-f830be337b56
+		summarizeBy: sum
+		sourceColumn: Gross weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Purchase price U/M'
+		dataType: string
+		lineageTag: 0a9c4e86-1ead-4325-86b2-4e8bde91b676
+		summarizeBy: none
+		sourceColumn: Purchase price U/M
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'By/co-product code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c9e5d6d-2022-4b3f-adb4-310131152e62
+		summarizeBy: sum
+		sourceColumn: By/co-product code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Normal waste percentage'
+		dataType: double
+		lineageTag: fb670d50-3e88-46be-aa58-f7bef92c2f0d
+		summarizeBy: sum
+		sourceColumn: Normal waste percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Yield calculation'
+		dataType: int64
+		formatString: 0
+		lineageTag: 84af931e-6523-4814-89f6-79ae7ee2738c
+		summarizeBy: sum
+		sourceColumn: Yield calculation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Normal potency'
+		dataType: double
+		lineageTag: e7bc604e-a948-494b-8329-274f577908ed
+		summarizeBy: sum
+		sourceColumn: Normal potency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hierarchy level 1'
+		dataType: string
+		lineageTag: 6b5ecc57-0ddb-493c-bd4d-795ece99a3a6
+		summarizeBy: none
+		sourceColumn: Hierarchy level 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hierarchy level 2'
+		dataType: string
+		lineageTag: b218ac9b-ac74-4ffd-807a-c7588f98fe55
+		summarizeBy: none
+		sourceColumn: Hierarchy level 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hierarchy level 3'
+		dataType: string
+		lineageTag: efafd416-a979-4bbb-a1f3-f307c5534503
+		summarizeBy: none
+		sourceColumn: Hierarchy level 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hierarchy level 4'
+		dataType: string
+		lineageTag: bcbaeec0-5afa-4651-9a83-61fbcc3e5478
+		summarizeBy: none
+		sourceColumn: Hierarchy level 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hierarchy level 5'
+		dataType: string
+		lineageTag: d052dfbb-70b9-4cc7-b256-56c7da9e35dd
+		summarizeBy: none
+		sourceColumn: Hierarchy level 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search group 1'
+		dataType: string
+		lineageTag: ff591cdb-3851-41e0-8da0-fccb854bfe41
+		summarizeBy: none
+		sourceColumn: Search group 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search group 2'
+		dataType: string
+		lineageTag: 4b71888d-753e-4ff6-84c2-436e0b42cce4
+		summarizeBy: none
+		sourceColumn: Search group 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search group 3'
+		dataType: string
+		lineageTag: 056d5462-248d-4e6b-b960-7d371b0bb181
+		summarizeBy: none
+		sourceColumn: Search group 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search group 4'
+		dataType: string
+		lineageTag: 027ead60-86f3-427e-8d35-ed13159067ab
+		summarizeBy: none
+		sourceColumn: Search group 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Search group 5'
+		dataType: string
+		lineageTag: 97adcd6e-6c0f-4fd6-8a1a-d45520cab411
+		summarizeBy: none
+		sourceColumn: Search group 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 1 - item'
+		dataType: string
+		lineageTag: 15756d1d-91be-4207-a2ee-efa14d8b80ec
+		summarizeBy: none
+		sourceColumn: User-defined field 1 - item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 2 - item'
+		dataType: double
+		lineageTag: d18329ab-5bcf-485a-9bc3-79cd4335b57a
+		summarizeBy: sum
+		sourceColumn: User-defined field 2 - item
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'User-defined field 3 - item'
+		dataType: string
+		lineageTag: 2a1901ad-ad90-4c78-a0f0-4847e33d84be
+		summarizeBy: none
+		sourceColumn: User-defined field 3 - item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 4 - item'
+		dataType: string
+		lineageTag: 00bc1337-0d30-4d68-b1d4-1dabf3f52799
+		summarizeBy: none
+		sourceColumn: User-defined field 4 - item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 5 - item'
+		dataType: string
+		lineageTag: 5ff9806c-d0bd-4eb6-9811-642ffc7cbb45
+		summarizeBy: none
+		sourceColumn: User-defined field 5 - item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Revision number'
+		dataType: string
+		lineageTag: 41a66edd-84a5-4965-bfec-856c5ce33e27
+		summarizeBy: none
+		sourceColumn: Revision number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Engineering change order type'
+		dataType: string
+		lineageTag: 9fe576ee-161e-46ec-9951-d6fa950c4793
+		summarizeBy: none
+		sourceColumn: Engineering change order type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Active engineering changes'
+		dataType: int64
+		formatString: 0
+		lineageTag: baa5bc68-6d4e-439b-b723-11a91d781951
+		summarizeBy: sum
+		sourceColumn: Active engineering changes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Costing model'
+		dataType: string
+		lineageTag: 15c13897-8c80-4f1b-b5db-3633af94e861
+		summarizeBy: none
+		sourceColumn: Costing model
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Procurement group'
+		dataType: string
+		lineageTag: 1fe9cb30-ee14-4950-9801-11cabd308fb0
+		summarizeBy: none
+		sourceColumn: Procurement group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined accounting control object'
+		dataType: string
+		lineageTag: ece14716-2dd4-4a24-b4bd-96ca7aaa4b36
+		summarizeBy: none
+		sourceColumn: User-defined accounting control object
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lot control method'
+		dataType: int64
+		formatString: 0
+		lineageTag: ba35e4c6-ab0d-4984-9900-95d9bb4a73e7
+		summarizeBy: sum
+		sourceColumn: Lot control method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase order U/M'
+		dataType: string
+		lineageTag: ae923baf-e547-4ecc-a86f-70c1009bea20
+		summarizeBy: none
+		sourceColumn: Purchase order U/M
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alternate U/M in use'
+		dataType: int64
+		formatString: 0
+		lineageTag: 234bdfaf-b0d9-4afb-b330-00eb46cc76a4
+		summarizeBy: sum
+		sourceColumn: Alternate U/M in use
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of price decimal places'
+		dataType: int64
+		formatString: 0
+		lineageTag: 992081d5-0c3f-4182-972d-6cb0d849ef38
+		summarizeBy: sum
+		sourceColumn: Number of price decimal places
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item exists as alias identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 95f69ccc-e43b-4901-a93f-405b573ef29d
+		summarizeBy: sum
+		sourceColumn: Item exists as alias identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expiration date method'
+		dataType: int64
+		formatString: 0
+		lineageTag: d67bb6e0-b8cf-4581-9e0f-9b3b99b15d18
+		summarizeBy: sum
+		sourceColumn: Expiration date method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Costing model - product costing'
+		dataType: string
+		lineageTag: 1538836d-4ea7-4545-bfa1-112f37033d17
+		summarizeBy: none
+		sourceColumn: Costing model - product costing
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Goods receiving method'
+		dataType: string
+		lineageTag: 616d4cc0-5fb0-4ce7-a630-2bd9bfd6bf40
+		summarizeBy: none
+		sourceColumn: Goods receiving method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales item'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4728cb80-9cdb-42ba-8044-a3b9edaa59fc
+		summarizeBy: sum
+		sourceColumn: Sales item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute model'
+		dataType: string
+		lineageTag: caf69089-1275-4939-bd0a-10efaa7c8dbd
+		summarizeBy: none
+		sourceColumn: Attribute model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplier
+		dataType: string
+		lineageTag: cb568c14-f61a-48db-a694-6db44ae4e03c
+		summarizeBy: none
+		sourceColumn: Supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase price'
+		dataType: double
+		lineageTag: 94fd8532-d40d-4541-b5c4-996f1a7eaa6b
+		summarizeBy: sum
+		sourceColumn: Purchase price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Purchase price quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: de0d1efc-68b1-4c2c-bc64-23d16ce9ad8c
+		summarizeBy: sum
+		sourceColumn: Purchase price quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: c41e6345-e576-47a7-a089-bf226f344aaf
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase price date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e1c2231-8ec5-435e-9c6b-5600fa850103
+		summarizeBy: none
+		sourceColumn: Purchase price date
+
+		variation Variation
+			isDefault
+			relationship: ef658f7d-9c0e-46e8-982e-8c495f502cbc
+			defaultHierarchy: LocalDateTable_ea9e4af1-e853-4f56-a968-9f22ea3cfca7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Sales price'
+		dataType: double
+		lineageTag: 13d1220f-3d4b-468a-87c6-34509415cfce
+		summarizeBy: sum
+		sourceColumn: Sales price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Statistical U/M'
+		dataType: string
+		lineageTag: a1b6d4b8-3365-4347-9fc6-b98b456b2b87
+		summarizeBy: none
+		sourceColumn: Statistical U/M
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales price quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f6b5f09-6f2d-4c8d-807c-54e2e382f6ee
+		summarizeBy: sum
+		sourceColumn: Sales price quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency - sales price'
+		dataType: string
+		lineageTag: 474a0ba0-8d6e-47bd-807a-897042b3f1ff
+		summarizeBy: none
+		sourceColumn: Currency - sales price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales price date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0118707a-193b-4902-ba62-e4d6c175564e
+		summarizeBy: none
+		sourceColumn: Sales price date
+
+		variation Variation
+			isDefault
+			relationship: ef3ebb29-1f89-40dd-9ecf-8844a4a89b9d
+			defaultHierarchy: LocalDateTable_ba74c45c-5fe5-47e8-abb5-0d1b67fa9554.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Discount group - item'
+		dataType: string
+		lineageTag: a9c56484-32c1-417c-8c97-2781a5dc68d6
+		summarizeBy: none
+		sourceColumn: Discount group - item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statistics identity 3 item'
+		dataType: string
+		lineageTag: c15df716-8a90-43bd-9b08-cbb414f97a1b
+		summarizeBy: none
+		sourceColumn: Statistics identity 3 item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statistics identity 4 item'
+		dataType: string
+		lineageTag: 74ef8788-9512-484b-92c4-d31f932f0980
+		summarizeBy: none
+		sourceColumn: Statistics identity 4 item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order total discount generating'
+		dataType: int64
+		formatString: 0
+		lineageTag: baf9ed71-7b69-4430-a44b-239c572e1a03
+		summarizeBy: sum
+		sourceColumn: Order total discount generating
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales price unit of measure'
+		dataType: string
+		lineageTag: 5446c242-1b17-4119-af04-945da0b59312
+		summarizeBy: none
+		sourceColumn: Sales price unit of measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fixed or dynamic sales price U/M'
+		dataType: int64
+		formatString: 0
+		lineageTag: 07eedead-2d75-43c6-8e0d-7f40d3d8454d
+		summarizeBy: sum
+		sourceColumn: Fixed or dynamic sales price U/M
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alternate U/M'
+		dataType: string
+		lineageTag: baa1a6d9-fa80-4b30-a021-832fc7846e86
+		summarizeBy: none
+		sourceColumn: Alternate U/M
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measurement 1'
+		dataType: string
+		lineageTag: 3fa7d9b1-c17c-4ef2-b3e7-6185ed5dfae9
+		summarizeBy: none
+		sourceColumn: Measurement 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measurement 2'
+		dataType: string
+		lineageTag: a0cf2aab-1cf1-4f86-8da3-43f552806447
+		summarizeBy: none
+		sourceColumn: Measurement 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measurement 3'
+		dataType: string
+		lineageTag: 684e7dfc-4492-4630-bf4c-ac1bc5548339
+		summarizeBy: none
+		sourceColumn: Measurement 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Specification 1'
+		dataType: string
+		lineageTag: a09c01d0-ba57-46a3-9a4c-b9a954c08291
+		summarizeBy: none
+		sourceColumn: Specification 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Specification 2'
+		dataType: string
+		lineageTag: d0f63759-1785-4efd-bb83-c935c0ec9902
+		summarizeBy: none
+		sourceColumn: Specification 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Specification 3'
+		dataType: string
+		lineageTag: 4426b99c-3d9a-4791-acda-a6e4a00ee12a
+		summarizeBy: none
+		sourceColumn: Specification 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Specification 4'
+		dataType: string
+		lineageTag: 14b93363-a218-4ea9-bd28-787d63fbfc21
+		summarizeBy: none
+		sourceColumn: Specification 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Specification 5'
+		dataType: string
+		lineageTag: 4b2efc63-11fe-4a2f-8015-a38cf2bf4271
+		summarizeBy: none
+		sourceColumn: Specification 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lot restricted release'
+		dataType: string
+		lineageTag: 0c69ff44-98c8-427c-9508-9711213da83a
+		summarizeBy: none
+		sourceColumn: Lot restricted release
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		lineageTag: 8a5ede41-42a7-4525-b112-2cc5854f36d5
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order type'
+		dataType: string
+		lineageTag: f59f09a1-7f89-4109-a9e3-1aa138acb336
+		summarizeBy: none
+		sourceColumn: Order type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planning policy'
+		dataType: string
+		lineageTag: 528d85e9-3c50-4371-8a37-d2525e7cba1f
+		summarizeBy: none
+		sourceColumn: Planning policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planner - maintenance'
+		dataType: string
+		lineageTag: f817d417-20d1-4a6f-ba88-661756b2ebc9
+		summarizeBy: none
+		sourceColumn: Planner - maintenance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main product'
+		dataType: string
+		lineageTag: 545d65e8-7092-4d1a-b3db-cc2292b3c794
+		summarizeBy: none
+		sourceColumn: Main product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VAT code - purchase'
+		dataType: int64
+		formatString: 0
+		lineageTag: f2855914-efe4-427b-9bdc-77860a0c49a3
+		summarizeBy: sum
+		sourceColumn: VAT code - purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VAT code - sales'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e032dd0-42d0-4f0f-a6d8-bd90398eaf63
+		summarizeBy: sum
+		sourceColumn: VAT code - sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 84321944-bd45-43ed-aa31-910060cbe035
+		summarizeBy: sum
+		sourceColumn: Attribute number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location-based catch weight'
+		dataType: int64
+		formatString: 0
+		lineageTag: 80065abf-9820-4bd1-a47f-b1c2a5448d0c
+		summarizeBy: sum
+		sourceColumn: Location-based catch weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Catch weight unit of measure'
+		dataType: string
+		lineageTag: d7dc98b2-522c-4499-ae5d-43170c400c93
+		summarizeBy: none
+		sourceColumn: Catch weight unit of measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost unit of measure'
+		dataType: string
+		lineageTag: 2be6a0d9-a951-4b12-99e5-c2ecd6a33c1c
+		summarizeBy: none
+		sourceColumn: Cost unit of measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Length
+		dataType: double
+		lineageTag: ae027f1b-b409-4f78-8a78-54ca0785b7ec
+		summarizeBy: sum
+		sourceColumn: Length
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Width
+		dataType: double
+		lineageTag: 0ade733e-d4ac-4bf9-bf43-0d601dedc829
+		summarizeBy: sum
+		sourceColumn: Width
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Height
+		dataType: double
+		lineageTag: 770be041-4ef9-4feb-b85e-c32fa6b9f12b
+		summarizeBy: sum
+		sourceColumn: Height
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Returnable/non-returnable indicator'
+		dataType: int64
+		formatString: 0
+		lineageTag: c46041e0-f55d-49d3-a6d9-7e85a445f5fc
+		summarizeBy: sum
+		sourceColumn: Returnable/non-returnable indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier ABC code'
+		dataType: string
+		lineageTag: e96f1e11-df3b-4bb9-9b62-fc57d3b9b7fc
+		summarizeBy: none
+		sourceColumn: Supplier ABC code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quality group'
+		dataType: string
+		lineageTag: cee0656f-4aa4-4cef-b0b7-70e436fac86b
+		summarizeBy: none
+		sourceColumn: Quality group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Divisions =
+			IF('Item Master File'[User-defined accounting control object] = "DV1","Division A",
+			IF('Item Master File'[User-defined accounting control object] = "DV2","Division B",
+			IF('Item Master File'[User-defined accounting control object] = "PMA","Division D")))
+		lineageTag: e4799065-21d2-45b4-a8ce-56d0b5be1ae5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Item Master File' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "item_master.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Company", "Status", "Item number", "Name", "Description 2", "Drawing number", "Responsible", "Number of decimal places", "Basic unit of measure", "Item group", "Product group", "Business area", "Environment group", "Item type", "Item category", "Make/buy code", "Inventory accounting", "Lot numbering method", "Volume", "Net weight", "Gross weight", "Purchase price U/M", "By/co-product code", "Normal waste percentage", "Yield calculation", "Normal potency", "Hierarchy level 1", "Hierarchy level 2", "Hierarchy level 3", "Hierarchy level 4", "Hierarchy level 5", "Search group 1", "Search group 2", "Search group 3", "Search group 4", "Search group 5", "User-defined field 1 - item", "User-defined field 2 - item", "User-defined field 3 - item", "User-defined field 4 - item", "User-defined field 5 - item", "Revision number", "Engineering change order type", "Active engineering changes", "Costing model", "Procurement group", "User-defined accounting control object", "Lot control method", "Purchase order U/M", "Alternate U/M in use", "Number of price decimal places", "Item exists as alias identity", "Expiration date method", "Costing model - product costing", "Goods receiving method", "Sales item", "Attribute model", "Supplier", "Purchase price", "Purchase price quantity", "Currency", "Purchase price date", "Sales price", "Statistical U/M", "Sales price quantity", "Currency - sales price", "Sales price date", "Discount group - item", "Statistics identity 3 item", "Statistics identity 4 item", "Order total discount generating", "Sales price unit of measure", "Fixed or dynamic sales price U/M", "Alternate U/M", "Measurement 1", "Measurement 2", "Measurement 3", "Specification 1", "Specification 2", "Specification 3", "Specification 4", "Specification 5", "Lot restricted release", "Manufacturer", "Order type", "Planning policy", "Planner - maintenance", "Main product", "VAT code - purchase", "VAT code - sales", "Attribute number", "Location-based catch weight", "Catch weight unit of measure", "Cost unit of measure", "Length", "Width", "Height", "Returnable/non-returnable indicator", "Supplier ABC code", "Quality group"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Company", Int64.Type}, {"Status", type text}, {"Item number", type text}, {"Name", type text}, {"Description 2", type text}, {"Drawing number", type text}, {"Responsible", type text}, {"Number of decimal places", Int64.Type}, {"Basic unit of measure", type text}, {"Item group", type text}, {"Product group", type text}, {"Business area", type text}, {"Environment group", type text}, {"Item type", type text}, {"Item category", Int64.Type}, {"Make/buy code", Int64.Type}, {"Inventory accounting", Int64.Type}, {"Lot numbering method", Int64.Type}, {"Volume", type number}, {"Net weight", type number}, {"Gross weight", type number}, {"Purchase price U/M", type text}, {"By/co-product code", Int64.Type}, {"Normal waste percentage", type number}, {"Yield calculation", Int64.Type}, {"Normal potency", type number}, {"Hierarchy level 1", type text}, {"Hierarchy level 2", type text}, {"Hierarchy level 3", type text}, {"Hierarchy level 4", type text}, {"Hierarchy level 5", type text}, {"Search group 1", type text}, {"Search group 2", type text}, {"Search group 3", type text}, {"Search group 4", type text}, {"Search group 5", type text}, {"User-defined field 1 - item", type text}, {"User-defined field 2 - item", type number}, {"User-defined field 3 - item", type text}, {"User-defined field 4 - item", type text}, {"User-defined field 5 - item", type text}, {"Revision number", type text}, {"Engineering change order type", type text}, {"Active engineering changes", Int64.Type}, {"Costing model", type text}, {"Procurement group", type text}, {"User-defined accounting control object", type text}, {"Lot control method", Int64.Type}, {"Purchase order U/M", type text}, {"Alternate U/M in use", Int64.Type}, {"Number of price decimal places", Int64.Type}, {"Item exists as alias identity", Int64.Type}, {"Expiration date method", Int64.Type}, {"Costing model - product costing", type text}, {"Goods receiving method", type text}, {"Sales item", Int64.Type}, {"Attribute model", type text}, {"Supplier", type text}, {"Purchase price", type number}, {"Purchase price quantity", Int64.Type}, {"Currency", type text}, {"Purchase price date", type date}, {"Sales price", type number}, {"Statistical U/M", type text}, {"Sales price quantity", Int64.Type}, {"Currency - sales price", type text}, {"Sales price date", type date}, {"Discount group - item", type text}, {"Statistics identity 3 item", type text}, {"Statistics identity 4 item", type text}, {"Order total discount generating", Int64.Type}, {"Sales price unit of measure", type text}, {"Fixed or dynamic sales price U/M", Int64.Type}, {"Alternate U/M", type text}, {"Measurement 1", type text}, {"Measurement 2", type text}, {"Measurement 3", type text}, {"Specification 1", type text}, {"Specification 2", type text}, {"Specification 3", type text}, {"Specification 4", type text}, {"Specification 5", type text}, {"Lot restricted release", type text}, {"Manufacturer", type text}, {"Order type", type text}, {"Planning policy", type text}, {"Planner - maintenance", type text}, {"Main product", type text}, {"VAT code - purchase", Int64.Type}, {"VAT code - sales", Int64.Type}, {"Attribute number", Int64.Type}, {"Location-based catch weight", Int64.Type}, {"Catch weight unit of measure", type text}, {"Cost unit of measure", type text}, {"Length", type number}, {"Width", type number}, {"Height", type number}, {"Returnable/non-returnable indicator", Int64.Type}, {"Supplier ABC code", type text}, {"Quality group", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

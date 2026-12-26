@@ -1,0 +1,34 @@
+table 'Dim Division'
+	lineageTag: 02fae52c-e456-4cc3-990e-a5445313a325
+
+	column Division
+		dataType: string
+		lineageTag: cff02fb4-8a65-4815-824a-3036f93cd4e8
+		summarizeBy: none
+		sourceColumn: Division
+		sortByColumn: Index
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: d0e433ce-2792-46c6-9538-ed35bf141f99
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Division' = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Division", "Index"}, {{"Division A", 1}, {"Division B", 2}, {"Division C", 3}, {"Division D", 4}}),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"Division", type text}, {"Index", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

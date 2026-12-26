@@ -1,0 +1,235 @@
+table 'BC Division Data'
+	lineageTag: 2e223f85-e82c-4902-a7cb-5006a03d39d4
+
+	column BU
+		dataType: string
+		lineageTag: 07515134-4d89-4b7f-a2a2-b8b3f63d30c0
+		summarizeBy: none
+		sourceColumn: BU
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Currency Code'
+		dataType: string
+		lineageTag: 6000e141-bf0c-4b12-9f5b-f455ecba4a1c
+		summarizeBy: none
+		sourceColumn: Currency Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Group'
+		dataType: string
+		lineageTag: 64770fcc-e5a5-482b-86dc-a77686307106
+		summarizeBy: none
+		sourceColumn: Item Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Type'
+		dataType: string
+		lineageTag: 8ab6c54a-9594-43b0-a4b8-3bca59848cb3
+		summarizeBy: none
+		sourceColumn: Item Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Code'
+		dataType: string
+		lineageTag: 0b9201a7-ad39-4a18-8fff-e1fe4165089d
+		summarizeBy: none
+		sourceColumn: Item Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detail Description'
+		dataType: string
+		lineageTag: e91568d7-9212-49e7-9343-8e01edab0ae5
+		summarizeBy: none
+		sourceColumn: Detail Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Debtor Code'
+		dataType: string
+		lineageTag: 3bcb4921-26df-4f6d-bf4a-6583235ed689
+		summarizeBy: none
+		sourceColumn: Debtor Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Debtor Name'
+		dataType: string
+		lineageTag: 716b4e1a-7134-4f12-9295-2de9f5fce1f3
+		summarizeBy: none
+		sourceColumn: Debtor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Doc No'
+		dataType: string
+		lineageTag: 0c1004b6-f3d7-4dc0-a7e2-e40508c830b8
+		summarizeBy: none
+		sourceColumn: Doc No
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1d71c23f-1a0c-44be-9e0a-f80245079dcf
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UOM
+		dataType: string
+		lineageTag: 196e2d7b-8cad-4d9e-a057-65f464e5c1df
+		summarizeBy: none
+		sourceColumn: UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: double
+		lineageTag: 214595f7-f7a2-4bb6-8ee1-781aee34ce00
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: 62f5a135-dd64-4e8c-b4b2-f7fb6ec26d2f
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sub Total'
+		dataType: double
+		lineageTag: 3ebfcfbf-e33f-4522-b51a-f4f7c7446340
+		summarizeBy: sum
+		sourceColumn: Sub Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Currency Rate'
+		dataType: double
+		lineageTag: 96cff040-a77f-441d-b1c7-30a4feb4a3ee
+		summarizeBy: sum
+		sourceColumn: Currency Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Local Amount'
+		dataType: double
+		lineageTag: d73359b6-75d1-4802-bf50-6e5434f629b0
+		summarizeBy: sum
+		sourceColumn: Local Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SST  Rate'
+		dataType: int64
+		formatString: 0
+		lineageTag: 68eeed74-affc-4d6c-afc4-f7a51a945ced
+		summarizeBy: sum
+		sourceColumn: SST  Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tariff Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 33d7d858-6bea-414a-ba0d-9269c4e3d44e
+		summarizeBy: count
+		sourceColumn: Tariff Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External/ Inetrco'
+		dataType: string
+		lineageTag: 4ab90fb7-554e-45a1-81b7-495e9b5ca402
+		summarizeBy: none
+		sourceColumn: External/ Inetrco
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'External/ Inetrco2'
+		dataType: string
+		lineageTag: 27d4db62-d9d2-483d-a13d-40c650e5bcc8
+		summarizeBy: none
+		sourceColumn: External/ Inetrco2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: f46a8e51-f43b-426e-9875-56d360cb541a
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: dc7d66f6-5d2f-4650-9bcf-aeb5c9554ff0
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Division' = IF('BC Division Data'[BU] = "BCM" || 'BC Division Data'[BU] = "BCMFG" , "Division C", BLANK())
+		lineageTag: afa317f6-ce47-41c7-ad3c-f7226ce8c339
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sale Type' = IF('BC Division Data'[External/ Inetrco] = "External (R04)","External Sales",BLANK())
+		lineageTag: b9dca1fe-c382-4287-8dc9-167dc32f2424
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_ = ```
+			YEAR('BC Division Data'[Invoice Date]) 
+			```
+		formatString: 0
+		lineageTag: 10bf6a0a-8d02-4555-aaa8-6598a0aeaf99
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT('BC Division Data'[Invoice Date],"mmm")
+		lineageTag: 8bdbec71-939b-4eba-b676-763869cc4af0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'BC Division Data' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "bc_division_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"BU", "Currency Code", "Item Group", "Item Type", "Item Code", "Detail Description", "Debtor Code", "Debtor Name", "Doc No", "Invoice Date", "UOM", "Qty", "Unit Price", "Sub Total", "Currency Rate", "Local Amount", "SST  Rate", "Tariff Code", "External/ Inetrco", "External/ Inetrco2", "Year", "Period"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"BU", type text}, {"Currency Code", type text}, {"Item Group", type text}, {"Item Type", type text}, {"Item Code", type text}, {"Detail Description", type text}, {"Debtor Code", type text}, {"Debtor Name", type text}, {"Doc No", type text}, {"Invoice Date", type date}, {"UOM", type text}, {"Qty", type number}, {"Unit Price", type number}, {"Sub Total", type number}, {"Currency Rate", type number}, {"Local Amount", type number}, {"SST  Rate", Int64.Type}, {"Tariff Code", Int64.Type}, {"External/ Inetrco", type text}, {"External/ Inetrco2", type text}, {"Year", type text}, {"Period", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

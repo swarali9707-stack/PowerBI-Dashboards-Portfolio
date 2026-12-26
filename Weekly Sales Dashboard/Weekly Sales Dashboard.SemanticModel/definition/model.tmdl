@@ -1,0 +1,43 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["SampleDataPath","Weekly Sales Region A","Weekly Sales Region B","Dim InterCo/Ex Sales","Region B Budget","Dim Division","Exchange Rates","General ledger","Item Master File","Region A Budget","BC Division Data"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Weekly Sales Region A'
+ref table DateTableTemplate_dd775809-8f8d-4b62-9514-73756d3ec6a6
+ref table 'Weekly Sales Region B'
+ref table LocalDateTable_518c9030-4364-46d2-81a6-7220c5d3ed80
+ref table LocalDateTable_5a0c475e-d9e7-4483-b1b4-91b833f8cf55
+ref table LocalDateTable_cab9e56a-fcee-42a8-a194-3b627165b48d
+ref table LocalDateTable_4c0c8d2b-d1e4-471f-8f30-bb8306410edd
+ref table LocalDateTable_cd13ecb1-35a0-4afd-9132-0dd2fc2ab445
+ref table LocalDateTable_d0107d3f-84ae-4ec5-98d1-83812128ae25
+ref table LocalDateTable_7b938a18-1eea-46be-a405-b88d2fa8a9b7
+ref table 'Dim Calender'
+ref table 'Measures Table'
+ref table 'Dim InterCo/Ex Sales'
+ref table 'Region B Budget'
+ref table 'Dim Division'
+ref table 'Exchange Rates'
+ref table 'General ledger'
+ref table LocalDateTable_1db5e6f2-c899-43fe-bc77-e23ba7eb37c0
+ref table 'Item Master File'
+ref table LocalDateTable_ea9e4af1-e853-4f56-a968-9f22ea3cfca7
+ref table LocalDateTable_ba74c45c-5fe5-47e8-abb5-0d1b67fa9554
+ref table 'Region A Budget'
+ref table 'BC Division Data'
+ref table LocalDateTable_1ae35938-3eac-49fc-b25a-11a516bcfa17
+ref table LocalDateTable_d027f855-1ddb-4e54-9889-41e5eea69b2f
+
+ref cultureInfo en-US
+

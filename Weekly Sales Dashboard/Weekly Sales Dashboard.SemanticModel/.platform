@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Weekly Sales Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "86ee1d8c-3e9c-4e23-b9c1-c7cd2da38cf3"
+  }
+}

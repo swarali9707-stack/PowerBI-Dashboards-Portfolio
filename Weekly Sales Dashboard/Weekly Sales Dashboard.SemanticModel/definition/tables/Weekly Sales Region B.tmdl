@@ -1,0 +1,2045 @@
+table 'Weekly Sales Region B'
+	lineageTag: 454d675e-8379-47f1-9bee-24373ccf6e95
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: c84c6ee0-f527-454f-887f-0275447b267e
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: 54af06c2-c2d9-4581-875f-4ea7ec7cd8c6
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility
+		dataType: string
+		lineageTag: aacda44e-4825-4db3-82c2-83dd301afbdc
+		summarizeBy: none
+		sourceColumn: Facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer order number'
+		dataType: string
+		lineageTag: a0ac4e70-c603-48d2-a3bb-0542ceb3bbc8
+		summarizeBy: none
+		sourceColumn: Customer order number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery number'
+		dataType: int64
+		formatString: 0
+		lineageTag: a76bd629-aca9-4287-8c47-54f8a5ff8452
+		summarizeBy: sum
+		sourceColumn: Delivery number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order line number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 99c49a0a-9758-4e74-af23-98d7eeae1f2e
+		summarizeBy: sum
+		sourceColumn: Order line number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line suffix'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ce238ad-3a12-4e12-bc28-66bf06055639
+		summarizeBy: sum
+		sourceColumn: Line suffix
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 540385e8-044f-4009-9976-5ba6b23235a8
+		summarizeBy: sum
+		sourceColumn: Invoice number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 38df177b-367c-44f2-ac4e-0ccca1471f6b
+		summarizeBy: none
+		sourceColumn: Order date
+
+		variation Variation
+			isDefault
+			relationship: 69e7aa36-ffdc-4875-9bf2-d1bc81c4dccf
+			defaultHierarchy: LocalDateTable_518c9030-4364-46d2-81a6-7220c5d3ed80.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Requested delivery date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a8068662-87cb-408b-b509-4ea537c6213d
+		summarizeBy: none
+		sourceColumn: Requested delivery date
+
+		variation Variation
+			isDefault
+			relationship: e63a7bb3-c33f-4ce1-9599-04ac8a9cecf8
+			defaultHierarchy: LocalDateTable_5a0c475e-d9e7-4483-b1b4-91b833f8cf55.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Confirmed delivery date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 62096eb3-88e8-4bef-9c60-1987dc822282
+		summarizeBy: none
+		sourceColumn: Confirmed delivery date
+
+		variation Variation
+			isDefault
+			relationship: ed197a52-b890-4939-8572-09ba6c289ca7
+			defaultHierarchy: LocalDateTable_cab9e56a-fcee-42a8-a194-3b627165b48d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Planned delivery date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dd0a40db-af38-45fa-b4e0-70b73c0b58b5
+		summarizeBy: none
+		sourceColumn: Planned delivery date
+
+		variation Variation
+			isDefault
+			relationship: fcb77662-8982-48e9-8a3a-b20e20b0b104
+			defaultHierarchy: LocalDateTable_4c0c8d2b-d1e4-471f-8f30-bb8306410edd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Invoice date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d3c986a9-bde3-4142-ace4-d0ebab4f2a89
+		summarizeBy: none
+		sourceColumn: Invoice date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 96069a0b-5fc5-4f96-89c0-887561519da0
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c69a008-8d8c-4b3f-8329-806f6c25ac10
+		summarizeBy: none
+		sourceColumn: Accounting date
+
+		variation Variation
+			isDefault
+			relationship: 9783e51e-11b8-4cf2-8f66-1577d9cfbf86
+			defaultHierarchy: LocalDateTable_cd13ecb1-35a0-4afd-9132-0dd2fc2ab445.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Customer
+		dataType: string
+		lineageTag: b207ffbe-3b74-4fd1-9692-d480d231a336
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer group'
+		dataType: string
+		lineageTag: 75f54345-356a-4e91-8c48-7831cf535321
+		summarizeBy: none
+		sourceColumn: Customer group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 222183d3-88da-46c5-af8d-56609869698f
+		summarizeBy: sum
+		sourceColumn: Customer type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statistics customer'
+		dataType: string
+		lineageTag: c75ce4e6-44eb-4b82-9a0a-66622917a723
+		summarizeBy: none
+		sourceColumn: Statistics customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer order type'
+		dataType: string
+		lineageTag: c56321b9-7b07-4bf4-b6c7-f3e0523746ee
+		summarizeBy: none
+		sourceColumn: Customer order type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recipient agreement type 1 - commission'
+		dataType: string
+		lineageTag: c5dde747-a4a9-4e86-b070-fe706ef34d4a
+		summarizeBy: none
+		sourceColumn: Recipient agreement type 1 - commission
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payer
+		dataType: string
+		lineageTag: eccbddf1-2bf4-4ba3-b08c-21aa4213a1d4
+		summarizeBy: none
+		sourceColumn: Payer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business chain - level 1'
+		dataType: string
+		lineageTag: bf6daa17-88ac-47c1-bdcb-0008187f2339
+		summarizeBy: none
+		sourceColumn: Business chain - level 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business chain - level 2'
+		dataType: string
+		lineageTag: c0278dd1-5ae7-4aa7-836e-42c2b38272e8
+		summarizeBy: none
+		sourceColumn: Business chain - level 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business chain - level 3'
+		dataType: string
+		lineageTag: 94cf4ede-3aea-45c0-b5c8-ae256d2f4b04
+		summarizeBy: none
+		sourceColumn: Business chain - level 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business chain - level 4'
+		dataType: string
+		lineageTag: 44344445-953e-42c1-b684-695bf16783f3
+		summarizeBy: none
+		sourceColumn: Business chain - level 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 17d450d7-4c94-41bb-88c5-2cd0c40ab7b9
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice rate'
+		dataType: double
+		lineageTag: a99599ca-735b-4632-b156-214527edf224
+		summarizeBy: sum
+		sourceColumn: Invoice rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Currency conversion method'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c8871ef-b2f8-4324-bb8b-a98ec2728da2
+		summarizeBy: sum
+		sourceColumn: Currency conversion method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: c0036da0-5a76-4038-9467-7b3ba58b4d7f
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column District
+		dataType: string
+		lineageTag: 8ade43d4-4431-45d3-aa28-f8b3857994a0
+		summarizeBy: none
+		sourceColumn: District
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: b6589222-05fa-444b-98b1-ac658118f5de
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statistics identity 1 customer'
+		dataType: string
+		lineageTag: c48799d0-bbdd-4b25-b704-1a093822029f
+		summarizeBy: none
+		sourceColumn: Statistics identity 1 customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statistics identity 2 customer'
+		dataType: string
+		lineageTag: 70c86df8-4159-4876-aada-710959edb190
+		summarizeBy: none
+		sourceColumn: Statistics identity 2 customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contact method'
+		dataType: string
+		lineageTag: d4081fdf-9fdc-490c-9d72-98b07580fd95
+		summarizeBy: none
+		sourceColumn: Contact method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buying pattern'
+		dataType: string
+		lineageTag: dbd21a98-0346-4fe2-bbc3-ff6f27fcf513
+		summarizeBy: none
+		sourceColumn: Buying pattern
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		lineageTag: 1a0cfd4e-d0d2-4244-ba07-3c5acfa77718
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item number'
+		dataType: string
+		lineageTag: ecf5ac58-f309-4362-b300-d3bdd63f83bd
+		summarizeBy: none
+		sourceColumn: Item number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item group - UCITGR'
+		dataType: string
+		lineageTag: 041ed9c0-5000-451e-a446-6e59e665e721
+		summarizeBy: none
+		sourceColumn: Item group - UCITGR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item type'
+		dataType: string
+		lineageTag: 2f275ad9-9937-4b8b-9e87-9b2b7d7fc9b4
+		summarizeBy: none
+		sourceColumn: Item type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product group'
+		dataType: string
+		lineageTag: 42601672-8f64-40e2-836e-23b164c080dd
+		summarizeBy: none
+		sourceColumn: Product group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplier
+		dataType: string
+		lineageTag: 16ac56a2-ff00-4017-82c4-db663e7fb4fa
+		summarizeBy: none
+		sourceColumn: Supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statistics identity 3 item'
+		dataType: string
+		lineageTag: 9c7b3210-c72b-40d3-ac43-d498e9e1a0ed
+		summarizeBy: none
+		sourceColumn: Statistics identity 3 item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statistics identity 4 item'
+		dataType: string
+		lineageTag: 7904e9a0-a034-447d-93e8-0bfd0ecf9434
+		summarizeBy: none
+		sourceColumn: Statistics identity 4 item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Replaced item number'
+		dataType: string
+		lineageTag: e0adbde5-c6b7-455b-bc28-512b598aa3e3
+		summarizeBy: none
+		sourceColumn: Replaced item number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line type'
+		dataType: string
+		lineageTag: 38c29a27-c278-4543-83d5-efa1c539a44c
+		summarizeBy: none
+		sourceColumn: Line type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MUC trigger'
+		dataType: int64
+		formatString: 0
+		lineageTag: e2af9253-1525-45ac-a978-ff4111383348
+		summarizeBy: sum
+		sourceColumn: MUC trigger
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statistical U/M'
+		dataType: string
+		lineageTag: 0eb190e3-a217-43a0-ad2e-d8e32964a747
+		summarizeBy: none
+		sourceColumn: Statistical U/M
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alternate U/M'
+		dataType: string
+		lineageTag: c1277298-b5e1-4ff9-aced-bea4ecf502f3
+		summarizeBy: none
+		sourceColumn: Alternate U/M
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales price unit of measure'
+		dataType: string
+		lineageTag: b5f15898-8496-426b-9765-a57a23ef7dee
+		summarizeBy: none
+		sourceColumn: Sales price unit of measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price origin'
+		dataType: string
+		lineageTag: 9bbd210c-0c5a-4a78-9cde-b16479a89750
+		summarizeBy: none
+		sourceColumn: Price origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount model'
+		dataType: string
+		lineageTag: bba7bed7-55e8-432c-896b-7a0ca8ef94c8
+		summarizeBy: none
+		sourceColumn: Discount model
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount campaign - UCCMP1'
+		dataType: string
+		lineageTag: 4e2f1af6-88b3-4ee1-8c74-f95c3419acce
+		summarizeBy: none
+		sourceColumn: Discount campaign - UCCMP1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount campaign - UCCMP2'
+		dataType: string
+		lineageTag: b443324e-c9c3-403b-b01d-ec62dddd9721
+		summarizeBy: none
+		sourceColumn: Discount campaign - UCCMP2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount campaign - UCCMP3'
+		dataType: string
+		lineageTag: 07cf8719-536a-4f07-9db2-7e673a72e2f2
+		summarizeBy: none
+		sourceColumn: Discount campaign - UCCMP3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount campaign - UCCMP4'
+		dataType: string
+		lineageTag: 3e29dff9-1284-495d-b58f-d1917bbec03b
+		summarizeBy: none
+		sourceColumn: Discount campaign - UCCMP4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount campaign - UCCMP5'
+		dataType: string
+		lineageTag: 3894a696-90b0-41ba-8a3a-12e8618db711
+		summarizeBy: none
+		sourceColumn: Discount campaign - UCCMP5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount campaign - UCCMP6'
+		dataType: string
+		lineageTag: ff27e9db-4519-466d-b7a6-4cf6a752256c
+		summarizeBy: none
+		sourceColumn: Discount campaign - UCCMP6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price adjustment line'
+		dataType: int64
+		formatString: 0
+		lineageTag: ba875440-d55c-42d6-be38-e0925eee450c
+		summarizeBy: sum
+		sourceColumn: Price adjustment line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Standard cost code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 582aff24-be54-4cc7-b79f-c6532fd36d2b
+		summarizeBy: sum
+		sourceColumn: Standard cost code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contribution margin check'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d78efdc-fe2d-4f03-a2fb-18eb67deabd3
+		summarizeBy: sum
+		sourceColumn: Contribution margin check
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales campaign'
+		dataType: string
+		lineageTag: 736c4485-d565-4172-9820-df429e788d57
+		summarizeBy: none
+		sourceColumn: Sales campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product variant'
+		dataType: string
+		lineageTag: d933e413-1bed-438f-8574-579e7546ed44
+		summarizeBy: none
+		sourceColumn: Product variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Configuration number'
+		dataType: int64
+		formatString: 0
+		lineageTag: fd609b1c-353c-42cc-bf2d-c30a777de9c4
+		summarizeBy: sum
+		sourceColumn: Configuration number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer order category'
+		dataType: string
+		lineageTag: d7778137-34c5-4a85-af57-118b10b915ca
+		summarizeBy: none
+		sourceColumn: Customer order category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address number'
+		dataType: string
+		lineageTag: b58ed21f-db40-4b60-8b53-f935fa530e41
+		summarizeBy: none
+		sourceColumn: Address number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Future rate agreement number'
+		dataType: string
+		lineageTag: b9b7a4c5-90ba-40e4-aa94-be8cb60c3a84
+		summarizeBy: none
+		sourceColumn: Future rate agreement number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Blanket agreement number'
+		dataType: string
+		lineageTag: 96264ed7-a3d2-484d-a5ad-75c246918698
+		summarizeBy: none
+		sourceColumn: Blanket agreement number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery schedule'
+		dataType: string
+		lineageTag: 69ac672d-fff3-46b2-a435-ab0ab6270633
+		summarizeBy: none
+		sourceColumn: Delivery schedule
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: int64
+		formatString: 0
+		lineageTag: e2e8b537-3e81-4626-b02e-8f027db3dcf8
+		summarizeBy: sum
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Identity type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 910a75d9-aa55-402a-b751-838fa69965b2
+		summarizeBy: sum
+		sourceColumn: Identity type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assignment
+		dataType: int64
+		formatString: 0
+		lineageTag: f0647674-19cf-4268-8c09-957b70079867
+		summarizeBy: sum
+		sourceColumn: Assignment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assignment suffix'
+		dataType: int64
+		formatString: 0
+		lineageTag: 207575ff-7a9b-4f7d-9115-f2a86e70872b
+		summarizeBy: sum
+		sourceColumn: Assignment suffix
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service expense type'
+		dataType: string
+		lineageTag: bcf12e3c-4a5d-4e60-9f5b-14647db560ef
+		summarizeBy: none
+		sourceColumn: Service expense type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Individual item number'
+		dataType: string
+		lineageTag: 2637533d-f618-4647-96e7-aa6971b2fa5f
+		summarizeBy: none
+		sourceColumn: Individual item number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item number - individual item'
+		dataType: string
+		lineageTag: 2f4e14f1-b4cb-4e8b-a951-668daa4c5239
+		summarizeBy: none
+		sourceColumn: Item number - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Individual item group'
+		dataType: string
+		lineageTag: e50d189a-3546-44fb-a09a-9ce988ee38e9
+		summarizeBy: none
+		sourceColumn: Individual item group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Service manager'
+		dataType: string
+		lineageTag: 64e14e51-3a04-4661-86fa-a8b3b38b7462
+		summarizeBy: none
+		sourceColumn: Service manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Technician
+		dataType: string
+		lineageTag: 0484a2c5-6ee5-455a-b714-223e707fbe56
+		summarizeBy: none
+		sourceColumn: Technician
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Error symptom'
+		dataType: string
+		lineageTag: e3b0eff5-8ed1-4383-8802-3cf7ac30d1fd
+		summarizeBy: none
+		sourceColumn: Error symptom
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Error cause'
+		dataType: string
+		lineageTag: cb8644cc-6ff8-487c-82f3-5c906d11c1cb
+		summarizeBy: none
+		sourceColumn: Error cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Error class'
+		dataType: string
+		lineageTag: c8332fea-88c0-4b84-bd9b-a80c974c2e2b
+		summarizeBy: none
+		sourceColumn: Error class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		dataType: string
+		lineageTag: d63267b2-3785-41a6-a315-b51716a9f35e
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Action class'
+		dataType: string
+		lineageTag: c182b5df-9301-4ee0-84dd-139c4fbc479b
+		summarizeBy: none
+		sourceColumn: Action class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agreement number'
+		dataType: string
+		lineageTag: 70ca2c3f-9228-45be-8a61-ae14b9a0b378
+		summarizeBy: none
+		sourceColumn: Agreement number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agreement type'
+		dataType: string
+		lineageTag: c3267c01-3b75-49db-a1d5-9b96d310fd91
+		summarizeBy: none
+		sourceColumn: Agreement type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipment
+		dataType: string
+		lineageTag: 66ad30d9-ef24-4ff7-8630-67681ae642c4
+		summarizeBy: none
+		sourceColumn: Equipment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main individual item'
+		dataType: string
+		lineageTag: 9e0df82e-50a4-4713-9e9d-a2ed4d911955
+		summarizeBy: none
+		sourceColumn: Main individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction reason'
+		dataType: string
+		lineageTag: ef93dcc0-b696-4116-a80b-a49063842de2
+		summarizeBy: none
+		sourceColumn: Transaction reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project number'
+		dataType: string
+		lineageTag: d37644b4-85fd-4f38-b9bf-50710d8f4e40
+		summarizeBy: none
+		sourceColumn: Project number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project element'
+		dataType: string
+		lineageTag: c0ed6f33-122b-41fe-93fc-229d83abd737
+		summarizeBy: none
+		sourceColumn: Project element
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoiced quantity - basic U/M'
+		dataType: double
+		lineageTag: 5993103b-3f15-4171-888e-2c2e7ea514ba
+		summarizeBy: sum
+		sourceColumn: Invoiced quantity - basic U/M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoiced quantity - statistical U/M'
+		dataType: double
+		lineageTag: 4d4ba387-2d9c-45bf-a801-cc620d94dbe8
+		summarizeBy: sum
+		sourceColumn: Invoiced quantity - statistical U/M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoiced quantity - alternate U/M'
+		dataType: double
+		lineageTag: 867f766a-df54-43a3-b1f5-bb37f19bfdbb
+		summarizeBy: sum
+		sourceColumn: Invoiced quantity - alternate U/M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoiced quantity - sales price U/M'
+		dataType: double
+		lineageTag: 9acf40a4-704e-4119-879b-53d1f385f9cd
+		summarizeBy: sum
+		sourceColumn: Invoiced quantity - sales price U/M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ordered quantity - basic U/M'
+		dataType: double
+		lineageTag: b2a84526-2cca-481a-9615-3c23fd871c95
+		summarizeBy: sum
+		sourceColumn: Ordered quantity - basic U/M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ordered quantity - sales price U/M'
+		dataType: double
+		lineageTag: e1a2e7f9-3e9a-4d55-b399-d2cf1ce49274
+		summarizeBy: sum
+		sourceColumn: Ordered quantity - sales price U/M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ordered quantity - alternate U/M'
+		dataType: double
+		lineageTag: bce083b6-9ce6-4410-b92a-2045ac2a27d3
+		summarizeBy: sum
+		sourceColumn: Ordered quantity - alternate U/M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ordered quantity - statistical U/M'
+		dataType: double
+		lineageTag: d102e1b0-dd1a-4bf7-9461-a7b1d16a398e
+		summarizeBy: sum
+		sourceColumn: Ordered quantity - statistical U/M
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross weight'
+		dataType: double
+		lineageTag: ab456c6e-364c-42fe-8175-6e0951033930
+		summarizeBy: sum
+		sourceColumn: Gross weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net weight'
+		dataType: double
+		lineageTag: 6b630a3a-2db2-40de-a55b-ad698400f725
+		summarizeBy: sum
+		sourceColumn: Net weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Volume
+		dataType: double
+		lineageTag: 0f274c79-2a05-4015-8f70-444fde2af8d2
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Line amount - local currency'
+		dataType: double
+		lineageTag: 31218f15-29a5-41e6-84f8-3837e44db9d7
+		summarizeBy: sum
+		sourceColumn: Line amount - local currency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Amount based on sales price in item file'
+		dataType: double
+		lineageTag: 1b4b9a54-c863-41bc-81e7-774e3bbeacd3
+		summarizeBy: sum
+		sourceColumn: Amount based on sales price in item file
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Foreign currency amount'
+		dataType: double
+		lineageTag: 260029be-f97f-4a77-9d6f-382e9d129f07
+		summarizeBy: sum
+		sourceColumn: Foreign currency amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount amount 1'
+		dataType: double
+		lineageTag: 4e9aa2ae-59d9-4d3b-b2c0-76407b204409
+		summarizeBy: sum
+		sourceColumn: Discount amount 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount amount 2'
+		dataType: double
+		lineageTag: c2058fc0-f85c-4434-add2-4b8a0ef78965
+		summarizeBy: sum
+		sourceColumn: Discount amount 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount amount 3'
+		dataType: double
+		lineageTag: 6178d1f0-ce8e-494e-ba5a-3527f834fb41
+		summarizeBy: sum
+		sourceColumn: Discount amount 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount amount 4'
+		dataType: double
+		lineageTag: 3bd8499c-8c17-4536-b210-4e16a795e1b9
+		summarizeBy: sum
+		sourceColumn: Discount amount 4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount amount 5'
+		dataType: double
+		lineageTag: ef5fdd5e-e400-44c5-88d9-330931ddaa8d
+		summarizeBy: sum
+		sourceColumn: Discount amount 5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount amount 6'
+		dataType: double
+		lineageTag: 6ca05bcc-4e6d-42f5-8866-445c5559a4b1
+		summarizeBy: sum
+		sourceColumn: Discount amount 6
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total discount amount'
+		dataType: double
+		lineageTag: da405a67-c1e1-4afd-b826-5a556d071c28
+		summarizeBy: sum
+		sourceColumn: Total discount amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost price'
+		dataType: double
+		lineageTag: 8fe1267a-b3a5-4201-b52f-93ec250224e0
+		summarizeBy: sum
+		sourceColumn: Cost price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Issued cost amount'
+		dataType: double
+		lineageTag: da5e0ba0-4644-4958-8ccd-1e8094a81085
+		summarizeBy: sum
+		sourceColumn: Issued cost amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Manufactoring cost amount'
+		dataType: double
+		lineageTag: dcd2f2f8-cf47-48e5-954f-fcfafba4ffcc
+		summarizeBy: sum
+		sourceColumn: Manufactoring cost amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net cost 1'
+		dataType: double
+		lineageTag: 5ab26c8f-9762-4457-be8b-c5cdc825dbd4
+		summarizeBy: sum
+		sourceColumn: Net cost 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net cost 2'
+		dataType: double
+		lineageTag: 38897794-7103-4a78-a931-afc033939cc8
+		summarizeBy: sum
+		sourceColumn: Net cost 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net cost 3'
+		dataType: double
+		lineageTag: 671399de-32a0-4081-ac15-7fbb037cd937
+		summarizeBy: sum
+		sourceColumn: Net cost 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net cost 4'
+		dataType: double
+		lineageTag: 3a380c94-35a0-4859-ae02-9be1936eaba5
+		summarizeBy: sum
+		sourceColumn: Net cost 4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net cost 5'
+		dataType: double
+		lineageTag: bbfebd28-112e-475a-8342-886431ff02b0
+		summarizeBy: sum
+		sourceColumn: Net cost 5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Reserved bonus/commission amount'
+		dataType: double
+		lineageTag: 1bf1fa02-879e-4eb5-bf6c-db5be706dc93
+		summarizeBy: sum
+		sourceColumn: Reserved bonus/commission amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Days betw actual/planned departure date'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b0270e8-f5fb-4703-9450-370fc746ce04
+		summarizeBy: sum
+		sourceColumn: Days betw actual/planned departure date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days between actual and required del dt'
+		dataType: int64
+		formatString: 0
+		lineageTag: ea3fa7b3-a98e-46e7-b6d8-366e12b13da3
+		summarizeBy: sum
+		sourceColumn: Days between actual and required del dt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days between actual dely dt and order dt'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ff52475-29fa-4bdd-972a-7a4f583d4e6e
+		summarizeBy: sum
+		sourceColumn: Days between actual dely dt and order dt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days between conf and required dely date'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e6b2e33-65d0-47c3-ac9a-65cbc6814f86
+		summarizeBy: sum
+		sourceColumn: Days between conf and required dely date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days between delivery and invoice date'
+		dataType: int64
+		formatString: 0
+		lineageTag: a302d9f1-a104-4966-98a3-ad8204198154
+		summarizeBy: sum
+		sourceColumn: Days between delivery and invoice date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of delivery lines'
+		dataType: int64
+		formatString: 0
+		lineageTag: d1792c85-aa3d-4cd8-9344-a7bac808c051
+		summarizeBy: sum
+		sourceColumn: Number of delivery lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of order lines'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f58daf6-32ae-4dd7-b31e-b9cfafa77529
+		summarizeBy: sum
+		sourceColumn: Number of order lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lines with correct quantity and time'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ab1cf9f-1914-4258-9bd4-a914f55ca7a0
+		summarizeBy: sum
+		sourceColumn: Lines with correct quantity and time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lines with correct quantity- wrong date'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f30db60-85a2-4ad4-8c00-d137ece66824
+		summarizeBy: sum
+		sourceColumn: Lines with correct quantity- wrong date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lines on time- wrong quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b25c103-ba28-42a8-972c-fcc1d3c74a91
+		summarizeBy: sum
+		sourceColumn: Lines on time- wrong quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of lines with too low margin'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f93d139-728f-4cb1-9c09-237d33785164
+		summarizeBy: sum
+		sourceColumn: Number of lines with too low margin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of manually priced orderlines'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a992b5d-dfa1-4006-b1ab-2d3bdc081308
+		summarizeBy: sum
+		sourceColumn: Number of manually priced orderlines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of bonus generating order lines'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b25bcee-80b4-4f88-93f8-dd025958a43f
+		summarizeBy: sum
+		sourceColumn: Number of bonus generating order lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of bonus paying order lines'
+		dataType: int64
+		formatString: 0
+		lineageTag: ec38695f-bacc-40ac-9249-7d3065221709
+		summarizeBy: sum
+		sourceColumn: Number of bonus paying order lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of commission generating lines'
+		dataType: int64
+		formatString: 0
+		lineageTag: e7c881fa-d51e-4076-af24-75c1d5bd6863
+		summarizeBy: sum
+		sourceColumn: Number of commission generating lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of commission paying lines'
+		dataType: int64
+		formatString: 0
+		lineageTag: a1fb2f4d-6e06-47d6-87e3-f6909e87dca8
+		summarizeBy: sum
+		sourceColumn: Number of commission paying lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice recipient'
+		dataType: string
+		lineageTag: dd722cdc-3dd4-4b91-970d-d2b2df6c3d59
+		summarizeBy: none
+		sourceColumn: Invoice recipient
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item group - UCIITG'
+		dataType: string
+		lineageTag: 554e7d3e-7ec3-4205-953d-296abb75ceab
+		summarizeBy: none
+		sourceColumn: Item group - UCIITG
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Function area'
+		dataType: string
+		lineageTag: b058b104-fa0e-4d18-9b8f-ab60a1661b5e
+		summarizeBy: none
+		sourceColumn: Function area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assignment type'
+		dataType: string
+		lineageTag: 114045e8-47fc-4ae7-903e-575de3beb7e1
+		summarizeBy: none
+		sourceColumn: Assignment type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Main product'
+		dataType: string
+		lineageTag: 484d949f-74fc-4b3f-8346-1e81f9d42151
+		summarizeBy: none
+		sourceColumn: Main product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales department'
+		dataType: string
+		lineageTag: 94c058e9-c788-4e8d-bf5f-d5ac5fceb0ff
+		summarizeBy: none
+		sourceColumn: Sales department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business area'
+		dataType: string
+		lineageTag: 047b1849-bdc0-41b2-88d4-86a6bf7a1bb8
+		summarizeBy: none
+		sourceColumn: Business area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product structure type'
+		dataType: string
+		lineageTag: 17595439-04ef-4ba8-afce-0f09d8c8cb3c
+		summarizeBy: none
+		sourceColumn: Product structure type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: 2bcfe447-603e-4b0e-9864-c5711b3c8b78
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Route
+		dataType: string
+		lineageTag: ed0c59de-8ceb-4f61-8520-b166cb04108f
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Route departure'
+		dataType: int64
+		formatString: 0
+		lineageTag: b270a1df-8eae-413e-b5b2-179370e22808
+		summarizeBy: sum
+		sourceColumn: Route departure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demand
+		dataType: double
+		lineageTag: a1624151-51d6-4a10-a9fc-c80b0c31e7cb
+		summarizeBy: sum
+		sourceColumn: Demand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Attribute value - UCATV1'
+		dataType: string
+		lineageTag: 38559971-31fa-4fec-a399-a6b6f5e536b0
+		summarizeBy: none
+		sourceColumn: Attribute value - UCATV1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute value - UCATV2'
+		dataType: string
+		lineageTag: 286b018b-1561-4288-acd0-be24ea220c40
+		summarizeBy: none
+		sourceColumn: Attribute value - UCATV2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute value - UCATV3'
+		dataType: string
+		lineageTag: 6e44c721-375f-4f93-b355-002735732728
+		summarizeBy: none
+		sourceColumn: Attribute value - UCATV3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute value - UCATV4'
+		dataType: string
+		lineageTag: 630faf59-db3b-417c-9277-54f3072726b2
+		summarizeBy: none
+		sourceColumn: Attribute value - UCATV4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute value - UCATV5'
+		dataType: string
+		lineageTag: 6d40d943-2a2d-4cec-8c68-e09bf80be7db
+		summarizeBy: none
+		sourceColumn: Attribute value - UCATV5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attribute value - UCAAV1'
+		dataType: double
+		lineageTag: 290365a9-833c-4913-83af-95050e148ba2
+		summarizeBy: sum
+		sourceColumn: Attribute value - UCAAV1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Attribute value - UCAAV2'
+		dataType: double
+		lineageTag: ae8610c0-222b-49f3-85ad-66c06ab09bc2
+		summarizeBy: sum
+		sourceColumn: Attribute value - UCAAV2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Attribute value - UCAAV3'
+		dataType: double
+		lineageTag: 58706a59-67e7-47ad-b0d0-30a7059d9dcc
+		summarizeBy: sum
+		sourceColumn: Attribute value - UCAAV3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Attribute value - UCAAV4'
+		dataType: double
+		lineageTag: fb081cf5-d4d3-46a3-8979-e71a7aa471d9
+		summarizeBy: sum
+		sourceColumn: Attribute value - UCAAV4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Attribute value - UCAAV5'
+		dataType: double
+		lineageTag: 40010706-1354-42b3-bf35-ed17d6c9148c
+		summarizeBy: sum
+		sourceColumn: Attribute value - UCAAV5
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Attribute model'
+		dataType: string
+		lineageTag: 9b60e736-89bd-401f-a78a-232292f5f285
+		summarizeBy: none
+		sourceColumn: Attribute model
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Action text'
+		dataType: string
+		lineageTag: 6d40a932-6d16-4350-8ac0-e4bac3588a93
+		summarizeBy: none
+		sourceColumn: Action text
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Text - UCMTX1'
+		dataType: string
+		lineageTag: 686ea2e3-b870-4ed8-b39b-4a6ed5faba35
+		summarizeBy: none
+		sourceColumn: Text - UCMTX1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Text - UCMTX2'
+		dataType: string
+		lineageTag: 70fc7199-4e94-4416-bb30-521fd2058cfe
+		summarizeBy: none
+		sourceColumn: Text - UCMTX2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer information'
+		dataType: string
+		lineageTag: a0b0ee3d-e70a-4e40-9420-e5c4d2eff615
+		summarizeBy: none
+		sourceColumn: Customer information
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cash code'
+		dataType: string
+		lineageTag: 2f6041df-7ec6-41ad-993b-8170725effc3
+		summarizeBy: none
+		sourceColumn: Cash code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agreement order type'
+		dataType: string
+		lineageTag: 11c06f24-cc84-4907-89a6-e621d73a7110
+		summarizeBy: none
+		sourceColumn: Agreement order type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assignment class'
+		dataType: string
+		lineageTag: 48e55cbf-6ef9-4ed0-99b4-0ea08b5fd25a
+		summarizeBy: none
+		sourceColumn: Assignment class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assignment category'
+		dataType: int64
+		formatString: 0
+		lineageTag: bf3578cc-528e-49c0-b8d9-bfea7e766f74
+		summarizeBy: sum
+		sourceColumn: Assignment category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual start date - assignment'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c5c62b3-efeb-4f57-8b06-375c4c8cd8fc
+		summarizeBy: none
+		sourceColumn: Actual start date - assignment
+
+		variation Variation
+			isDefault
+			relationship: d8027a84-9683-4e62-a99e-7c678273291b
+			defaultHierarchy: LocalDateTable_d0107d3f-84ae-4ec5-98d1-83812128ae25.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Actual finish date - assignment'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 67b69e6c-15a6-4988-9d0a-671551879d1b
+		summarizeBy: none
+		sourceColumn: Actual finish date - assignment
+
+		variation Variation
+			isDefault
+			relationship: 46fdd4cc-54ea-4309-9be8-620bb6827ce6
+			defaultHierarchy: LocalDateTable_7b938a18-1eea-46be-a405-b88d2fa8a9b7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Service expense category'
+		dataType: int64
+		formatString: 0
+		lineageTag: 644c9cde-47b0-4367-9875-eecd1526ca8e
+		summarizeBy: sum
+		sourceColumn: Service expense category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price list'
+		dataType: string
+		lineageTag: ee8dbe0d-ed8a-4259-a88f-bd03301fe7fb
+		summarizeBy: none
+		sourceColumn: Price list
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Individual item type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d83d54a-cb72-4622-9459-7e01a7e1bad6
+		summarizeBy: sum
+		sourceColumn: Individual item type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 6aa86aa1-0658-4438-81a0-fc71cbda8586
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 8f76ed84-96f8-483a-b76e-f3c175661cd6
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 1 - individual item'
+		dataType: string
+		lineageTag: a2b1bff0-61fa-4a53-af02-441b7f2934fe
+		summarizeBy: none
+		sourceColumn: User-defined field 1 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 2 - individual item'
+		dataType: double
+		lineageTag: 758dac28-0f95-4e40-8fb3-a70ec84d2b3c
+		summarizeBy: sum
+		sourceColumn: User-defined field 2 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'User-defined field 3 - individual item'
+		dataType: string
+		lineageTag: 74110840-d831-4abc-8686-8d69ec713617
+		summarizeBy: none
+		sourceColumn: User-defined field 3 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 4 - individual item'
+		dataType: string
+		lineageTag: b25842f3-bc07-4a03-bdbe-7caa5a55ce31
+		summarizeBy: none
+		sourceColumn: User-defined field 4 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 5 - individual item'
+		dataType: string
+		lineageTag: 68e8b13e-8f70-4025-9b99-0ed7f06b67d4
+		summarizeBy: none
+		sourceColumn: User-defined field 5 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 6 - individual item'
+		dataType: string
+		lineageTag: 77f4a550-a363-4998-a032-248eaa391ad3
+		summarizeBy: none
+		sourceColumn: User-defined field 6 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 7 - individual item'
+		dataType: double
+		lineageTag: 70353b2f-f49b-49c9-a9a5-3305a0c4bfdb
+		summarizeBy: sum
+		sourceColumn: User-defined field 7 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'User-defined field 8 - individual item'
+		dataType: string
+		lineageTag: 6cbb8e09-f638-4ca8-b3fc-e2916f0f88c9
+		summarizeBy: none
+		sourceColumn: User-defined field 8 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User-defined field 9 - individual item'
+		dataType: string
+		lineageTag: 01ecd2e9-0002-4077-bf43-2624a6675c59
+		summarizeBy: none
+		sourceColumn: User-defined field 9 - individual item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivered/not invoiced statistics'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cf6392c-a35e-46f6-8264-0fffab2c21f3
+		summarizeBy: sum
+		sourceColumn: Delivered/not invoiced statistics
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product number highest level - UCPRHL'
+		dataType: string
+		lineageTag: 6f893a9e-05de-4142-b379-04fbd3bb7347
+		summarizeBy: none
+		sourceColumn: Product number highest level - UCPRHL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serial number - UCSERN'
+		dataType: string
+		lineageTag: 8a989819-c8fd-419d-995b-de02d212e9c9
+		summarizeBy: none
+		sourceColumn: Serial number - UCSERN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material price method'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d5c810c-0aa0-4dc2-be17-60c61df9514b
+		summarizeBy: sum
+		sourceColumn: Material price method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: string
+		lineageTag: 7978c93e-724b-4632-b329-a12d2a9f4b7b
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Warranty type'
+		dataType: string
+		lineageTag: e2081317-89d4-40f8-ab99-2d4f565a2e84
+		summarizeBy: none
+		sourceColumn: Warranty type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Granted warranty type'
+		dataType: string
+		lineageTag: c358fa73-fded-43b3-982a-977b26fe3f3b
+		summarizeBy: none
+		sourceColumn: Granted warranty type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product number highest level - UCPRHW'
+		dataType: string
+		lineageTag: 4cac0e56-4e72-475b-bce6-8737cb986fef
+		summarizeBy: none
+		sourceColumn: Product number highest level - UCPRHW
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serial number - UCSERW'
+		dataType: string
+		lineageTag: 5fecc30c-4bf3-4aed-8cf8-2e048a5bce36
+		summarizeBy: none
+		sourceColumn: Serial number - UCSERW
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice prefix'
+		dataType: string
+		lineageTag: 24449bfa-d3af-477e-ae59-041d1a1e47cb
+		summarizeBy: none
+		sourceColumn: Invoice prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Extended invoice number'
+		dataType: string
+		lineageTag: 992874fc-31f1-48c1-ae14-6a28f5fc20c6
+		summarizeBy: none
+		sourceColumn: Extended invoice number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand 2'
+		dataType: double
+		lineageTag: b9cf328d-bbc3-4b8e-8639-239e4119a0f1
+		summarizeBy: sum
+		sourceColumn: Demand 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Catch weight'
+		dataType: double
+		lineageTag: c6f4cbc0-12a3-44cf-8719-277a9b6dbcfb
+		summarizeBy: sum
+		sourceColumn: Catch weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tax exemption contract number'
+		dataType: string
+		lineageTag: 8b0c124c-d9d2-4d23-aa7d-964c5a92a0db
+		summarizeBy: none
+		sourceColumn: Tax exemption contract number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Industry application'
+		dataType: string
+		lineageTag: 223cfd08-acd9-437f-9ca0-7151d31415a7
+		summarizeBy: none
+		sourceColumn: Industry application
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC0'
+		dataType: string
+		lineageTag: fda4fd95-1f47-4d09-864a-4d44b33e629f
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC0
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC1'
+		dataType: string
+		lineageTag: ce44cd32-94c1-46f2-ae03-bb9d880cbd8f
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC2'
+		dataType: string
+		lineageTag: 4d9673d6-aae1-4b14-b812-f4a136c0ec52
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC3'
+		dataType: string
+		lineageTag: ba9013e3-5ffe-4add-9e0b-e135dc93ab63
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC4'
+		dataType: string
+		lineageTag: 5b4cd20f-616d-469e-9632-186caf1b6709
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC5'
+		dataType: string
+		lineageTag: 91fef8c2-620b-48c8-bb98-5e7d3f911628
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC6'
+		dataType: string
+		lineageTag: adfbb83a-fd6d-4833-aa2d-3030b127f7da
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC7'
+		dataType: string
+		lineageTag: 96affa8c-cc9f-41eb-b634-831ac8af5711
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC7
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC8'
+		dataType: string
+		lineageTag: 70efcbed-9c40-46a4-bbe5-3fde6002befc
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC8
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OEM code - UCSMC9'
+		dataType: string
+		lineageTag: 364318ba-239c-48e2-aa7a-f94528c72238
+		summarizeBy: none
+		sourceColumn: OEM code - UCSMC9
+
+		annotation SummarizationSetBy = Automatic
+
+	column Promotion
+		dataType: string
+		lineageTag: 22b42033-2f05-41e5-aba6-a0606412182b
+		summarizeBy: none
+		sourceColumn: Promotion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier rebate'
+		dataType: double
+		lineageTag: 4f498bf7-b0c6-491c-8202-ddcccb13d0ef
+		summarizeBy: sum
+		sourceColumn: Supplier rebate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Adjusted cost'
+		dataType: double
+		lineageTag: 393b6696-ac0a-4481-8090-567dc1806a6c
+		summarizeBy: sum
+		sourceColumn: Adjusted cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Automatic closing'
+		dataType: int64
+		formatString: 0
+		lineageTag: 95422598-3702-4dab-aa6a-9a85420fbd79
+		summarizeBy: sum
+		sourceColumn: Automatic closing
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment terms'
+		dataType: string
+		lineageTag: 77e89d25-04e9-4468-8b32-f9dd8d541cdc
+		summarizeBy: none
+		sourceColumn: Payment terms
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Action reason'
+		dataType: string
+		lineageTag: 3e0d1fcd-353d-4485-8097-1dbceb53522e
+		summarizeBy: none
+		sourceColumn: Action reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery customer'
+		dataType: string
+		lineageTag: 0748289f-85d1-4a99-9317-8cfc7e1182d9
+		summarizeBy: none
+		sourceColumn: Delivery customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pending rebate claim amount'
+		dataType: double
+		lineageTag: 09fe6f5c-f7cb-42f8-b9bb-e4341c5c3700
+		summarizeBy: sum
+		sourceColumn: Pending rebate claim amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Entitlement number'
+		dataType: string
+		lineageTag: 877e419c-2d44-44ee-9f3c-08e5738adade
+		summarizeBy: none
+		sourceColumn: Entitlement number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line classification'
+		dataType: int64
+		formatString: 0
+		lineageTag: d9499884-15ef-4853-9f1d-8d9c4bfd8459
+		summarizeBy: sum
+		sourceColumn: Line classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price model'
+		dataType: string
+		lineageTag: 6ad530f2-844b-4152-98d8-21db1c5a9df8
+		summarizeBy: none
+		sourceColumn: Price model
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Requested warehouse'
+		dataType: string
+		lineageTag: 92fceffb-2cf8-44b3-9196-f2b909b077c2
+		summarizeBy: none
+		sourceColumn: Requested warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier rebate on sales agreement'
+		dataType: string
+		lineageTag: 497c4e8d-dc2b-47c4-966f-3e004a0cbfcf
+		summarizeBy: none
+		sourceColumn: Supplier rebate on sales agreement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier rebate reference type'
+		dataType: string
+		lineageTag: 3667d673-d09a-4a5f-a81b-cc566f726a1f
+		summarizeBy: none
+		sourceColumn: Supplier rebate reference type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internal migration status'
+		dataType: string
+		lineageTag: ed0e395c-ca66-4886-81c2-dd1fee6708f6
+		summarizeBy: none
+		sourceColumn: Internal migration status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New Group Code' =
+			
+			IF('Weekly Sales Region B'[Customer group] = "G01","External Sales",
+			IF('Weekly Sales Region B'[Customer group] = "G02","External Sales",
+			IF('Weekly Sales Region B'[Customer group] = "P01","External Sales", "Internal Sales")))
+		lineageTag: af246af8-41e5-4a61-adbe-3c5de3fc8754
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rate date' = EOMONTH('Weekly Sales Region B'[Invoice date],-1)+1
+		formatString: Short Date
+		lineageTag: e47f4737-6ff2-44df-876f-a2207a2823cf
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Exchange Rates' = RELATED('Exchange Rates'[Exchange rate])
+		formatString: 0.0000
+		lineageTag: 235610ab-2b81-48b5-a2eb-111dd33e9708
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updates Division' = IF('Weekly Sales Region B'[Division] = "D2B" , "D2C")
+		lineageTag: 805bb25d-6d16-4536-98c7-f63b1ada34f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Obj Acc details' = RELATED('Item Master File'[User-defined accounting control object])
+		lineageTag: 14a11410-15f7-45a6-983e-d7c62d6d9811
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Division' =
+			IF('Weekly Sales Region B'[Obj Acc details] = "DV1","Division A",
+			IF('Weekly Sales Region B'[Obj Acc details] = "DV2","Division B",
+			IF('Weekly Sales Region B'[Obj Acc details] = "PMA","Division D")))
+		lineageTag: d43dbb9a-bb48-4830-a611-272deef22930
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Weekly Sales Region B' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "weekly_sales_region_b.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Company", "Division", "Facility", "Customer order number", "Delivery number", "Order line number", "Line suffix", "Invoice number", "Order date", "Requested delivery date", "Confirmed delivery date", "Planned delivery date", "Invoice date", "Year", "Accounting date", "Customer", "Customer group", "Customer type", "Statistics customer", "Customer order type", "Recipient agreement type 1 - commission", "Payer", "Business chain - level 1", "Business chain - level 2", "Business chain - level 3", "Business chain - level 4", "Currency", "Invoice rate", "Currency conversion method", "Salesperson", "District", "Country", "Statistics identity 1 customer", "Statistics identity 2 customer", "Contact method", "Buying pattern", "Warehouse", "Item number", "Item group - UCITGR", "Item type", "Product group", "Supplier", "Statistics identity 3 item", "Statistics identity 4 item", "Replaced item number", "Line type", "MUC trigger", "Statistical U/M", "Alternate U/M", "Sales price unit of measure", "Price origin", "Discount model", "Discount campaign - UCCMP1", "Discount campaign - UCCMP2", "Discount campaign - UCCMP3", "Discount campaign - UCCMP4", "Discount campaign - UCCMP5", "Discount campaign - UCCMP6", "Price adjustment line", "Standard cost code", "Contribution margin check", "Sales campaign", "Product variant", "Configuration number", "Customer order category", "Address number", "Future rate agreement number", "Blanket agreement number", "Delivery schedule", "Origin", "Identity type", "Assignment", "Assignment suffix", "Service expense type", "Individual item number", "Item number - individual item", "Individual item group", "Service manager", "Technician", "Error symptom", "Error cause", "Error class", "Action", "Action class", "Agreement number", "Agreement type", "Equipment", "Main individual item", "Transaction reason", "Project number", "Project element", "Invoiced quantity - basic U/M", "Invoiced quantity - statistical U/M", "Invoiced quantity - alternate U/M", "Invoiced quantity - sales price U/M", "Ordered quantity - basic U/M", "Ordered quantity - sales price U/M", "Ordered quantity - alternate U/M", "Ordered quantity - statistical U/M", "Gross weight", "Net weight", "Volume", "Line amount - local currency", "Amount based on sales price in item file", "Foreign currency amount", "Discount amount 1", "Discount amount 2", "Discount amount 3", "Discount amount 4", "Discount amount 5", "Discount amount 6", "Total discount amount", "Cost price", "Issued cost amount", "Manufactoring cost amount", "Net cost 1", "Net cost 2", "Net cost 3", "Net cost 4", "Net cost 5", "Reserved bonus/commission amount", "Days betw actual/planned departure date", "Days between actual and required del dt", "Days between actual dely dt and order dt", "Days between conf and required dely date", "Days between delivery and invoice date", "Number of delivery lines", "Number of order lines", "Lines with correct quantity and time", "Lines with correct quantity- wrong date", "Lines on time- wrong quantity", "Number of lines with too low margin", "Number of manually priced orderlines", "Number of bonus generating order lines", "Number of bonus paying order lines", "Number of commission generating lines", "Number of commission paying lines", "Invoice recipient", "Item group - UCIITG", "Function area", "Assignment type", "Main product", "Sales department", "Business area", "Product structure type", "Service", "Route", "Route departure", "Demand", "Attribute value - UCATV1", "Attribute value - UCATV2", "Attribute value - UCATV3", "Attribute value - UCATV4", "Attribute value - UCATV5", "Attribute value - UCAAV1", "Attribute value - UCAAV2", "Attribute value - UCAAV3", "Attribute value - UCAAV4", "Attribute value - UCAAV5", "Attribute model", "Action text", "Text - UCMTX1", "Text - UCMTX2", "Customer information", "Cash code", "Agreement order type", "Assignment class", "Assignment category", "Actual start date - assignment", "Actual finish date - assignment", "Service expense category", "Price list", "Individual item type", "Owner", "Brand", "User-defined field 1 - individual item", "User-defined field 2 - individual item", "User-defined field 3 - individual item", "User-defined field 4 - individual item", "User-defined field 5 - individual item", "User-defined field 6 - individual item", "User-defined field 7 - individual item", "User-defined field 8 - individual item", "User-defined field 9 - individual item", "Delivered/not invoiced statistics", "Product number highest level - UCPRHL", "Serial number - UCSERN", "Material price method", "Position", "Warranty type", "Granted warranty type", "Product number highest level - UCPRHW", "Serial number - UCSERW", "Invoice prefix", "Extended invoice number", "Demand 2", "Catch weight", "Tax exemption contract number", "Industry application", "OEM code - UCSMC0", "OEM code - UCSMC1", "OEM code - UCSMC2", "OEM code - UCSMC3", "OEM code - UCSMC4", "OEM code - UCSMC5", "OEM code - UCSMC6", "OEM code - UCSMC7", "OEM code - UCSMC8", "OEM code - UCSMC9", "Promotion", "Supplier rebate", "Adjusted cost", "Automatic closing", "Payment terms", "Action reason", "Delivery customer", "Pending rebate claim amount", "Entitlement number", "Line classification", "Price model", "Requested warehouse", "Supplier rebate on sales agreement", "Supplier rebate reference type", "Internal migration status"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Company", Int64.Type}, {"Division", type text}, {"Facility", type text}, {"Customer order number", type text}, {"Delivery number", Int64.Type}, {"Order line number", Int64.Type}, {"Line suffix", Int64.Type}, {"Invoice number", Int64.Type}, {"Order date", type date}, {"Requested delivery date", type date}, {"Confirmed delivery date", type date}, {"Planned delivery date", type date}, {"Invoice date", type date}, {"Year", Int64.Type}, {"Accounting date", type date}, {"Customer", type text}, {"Customer group", type text}, {"Customer type", Int64.Type}, {"Statistics customer", type text}, {"Customer order type", type text}, {"Recipient agreement type 1 - commission", type text}, {"Payer", type text}, {"Business chain - level 1", type text}, {"Business chain - level 2", type text}, {"Business chain - level 3", type text}, {"Business chain - level 4", type text}, {"Currency", type text}, {"Invoice rate", type number}, {"Currency conversion method", Int64.Type}, {"Salesperson", type text}, {"District", type text}, {"Country", type text}, {"Statistics identity 1 customer", type text}, {"Statistics identity 2 customer", type text}, {"Contact method", type text}, {"Buying pattern", type text}, {"Warehouse", type text}, {"Item number", type text}, {"Item group - UCITGR", type text}, {"Item type", type text}, {"Product group", type text}, {"Supplier", type text}, {"Statistics identity 3 item", type text}, {"Statistics identity 4 item", type text}, {"Replaced item number", type text}, {"Line type", type text}, {"MUC trigger", Int64.Type}, {"Statistical U/M", type text}, {"Alternate U/M", type text}, {"Sales price unit of measure", type text}, {"Price origin", type text}, {"Discount model", type text}, {"Discount campaign - UCCMP1", type text}, {"Discount campaign - UCCMP2", type text}, {"Discount campaign - UCCMP3", type text}, {"Discount campaign - UCCMP4", type text}, {"Discount campaign - UCCMP5", type text}, {"Discount campaign - UCCMP6", type text}, {"Price adjustment line", Int64.Type}, {"Standard cost code", Int64.Type}, {"Contribution margin check", Int64.Type}, {"Sales campaign", type text}, {"Product variant", type text}, {"Configuration number", Int64.Type}, {"Customer order category", type text}, {"Address number", type text}, {"Future rate agreement number", type text}, {"Blanket agreement number", type text}, {"Delivery schedule", type text}, {"Origin", Int64.Type}, {"Identity type", Int64.Type}, {"Assignment", Int64.Type}, {"Assignment suffix", Int64.Type}, {"Service expense type", type text}, {"Individual item number", type text}, {"Item number - individual item", type text}, {"Individual item group", type text}, {"Service manager", type text}, {"Technician", type text}, {"Error symptom", type text}, {"Error cause", type text}, {"Error class", type text}, {"Action", type text}, {"Action class", type text}, {"Agreement number", type text}, {"Agreement type", type text}, {"Equipment", type text}, {"Main individual item", type text}, {"Transaction reason", type text}, {"Project number", type text}, {"Project element", type text}, {"Invoiced quantity - basic U/M", type number}, {"Invoiced quantity - statistical U/M", type number}, {"Invoiced quantity - alternate U/M", type number}, {"Invoiced quantity - sales price U/M", type number}, {"Ordered quantity - basic U/M", type number}, {"Ordered quantity - sales price U/M", type number}, {"Ordered quantity - alternate U/M", type number}, {"Ordered quantity - statistical U/M", type number}, {"Gross weight", type number}, {"Net weight", type number}, {"Volume", type number}, {"Line amount - local currency", type number}, {"Amount based on sales price in item file", type number}, {"Foreign currency amount", type number}, {"Discount amount 1", type number}, {"Discount amount 2", type number}, {"Discount amount 3", type number}, {"Discount amount 4", type number}, {"Discount amount 5", type number}, {"Discount amount 6", type number}, {"Total discount amount", type number}, {"Cost price", type number}, {"Issued cost amount", type number}, {"Manufactoring cost amount", type number}, {"Net cost 1", type number}, {"Net cost 2", type number}, {"Net cost 3", type number}, {"Net cost 4", type number}, {"Net cost 5", type number}, {"Reserved bonus/commission amount", type number}, {"Days betw actual/planned departure date", Int64.Type}, {"Days between actual and required del dt", Int64.Type}, {"Days between actual dely dt and order dt", Int64.Type}, {"Days between conf and required dely date", Int64.Type}, {"Days between delivery and invoice date", Int64.Type}, {"Number of delivery lines", Int64.Type}, {"Number of order lines", Int64.Type}, {"Lines with correct quantity and time", Int64.Type}, {"Lines with correct quantity- wrong date", Int64.Type}, {"Lines on time- wrong quantity", Int64.Type}, {"Number of lines with too low margin", Int64.Type}, {"Number of manually priced orderlines", Int64.Type}, {"Number of bonus generating order lines", Int64.Type}, {"Number of bonus paying order lines", Int64.Type}, {"Number of commission generating lines", Int64.Type}, {"Number of commission paying lines", Int64.Type}, {"Invoice recipient", type text}, {"Item group - UCIITG", type text}, {"Function area", type text}, {"Assignment type", type text}, {"Main product", type text}, {"Sales department", type text}, {"Business area", type text}, {"Product structure type", type text}, {"Service", type text}, {"Route", type text}, {"Route departure", Int64.Type}, {"Demand", type number}, {"Attribute value - UCATV1", type text}, {"Attribute value - UCATV2", type text}, {"Attribute value - UCATV3", type text}, {"Attribute value - UCATV4", type text}, {"Attribute value - UCATV5", type text}, {"Attribute value - UCAAV1", type number}, {"Attribute value - UCAAV2", type number}, {"Attribute value - UCAAV3", type number}, {"Attribute value - UCAAV4", type number}, {"Attribute value - UCAAV5", type number}, {"Attribute model", type text}, {"Action text", type text}, {"Text - UCMTX1", type text}, {"Text - UCMTX2", type text}, {"Customer information", type text}, {"Cash code", type text}, {"Agreement order type", type text}, {"Assignment class", type text}, {"Assignment category", Int64.Type}, {"Actual start date - assignment", type date}, {"Actual finish date - assignment", type date}, {"Service expense category", Int64.Type}, {"Price list", type text}, {"Individual item type", Int64.Type}, {"Owner", type text}, {"Brand", type text}, {"User-defined field 1 - individual item", type text}, {"User-defined field 2 - individual item", type number}, {"User-defined field 3 - individual item", type text}, {"User-defined field 4 - individual item", type text}, {"User-defined field 5 - individual item", type text}, {"User-defined field 6 - individual item", type text}, {"User-defined field 7 - individual item", type number}, {"User-defined field 8 - individual item", type text}, {"User-defined field 9 - individual item", type text}, {"Delivered/not invoiced statistics", Int64.Type}, {"Product number highest level - UCPRHL", type text}, {"Serial number - UCSERN", type text}, {"Material price method", Int64.Type}, {"Position", type text}, {"Warranty type", type text}, {"Granted warranty type", type text}, {"Product number highest level - UCPRHW", type text}, {"Serial number - UCSERW", type text}, {"Invoice prefix", type text}, {"Extended invoice number", type text}, {"Demand 2", type number}, {"Catch weight", type number}, {"Tax exemption contract number", type text}, {"Industry application", type text}, {"OEM code - UCSMC0", type text}, {"OEM code - UCSMC1", type text}, {"OEM code - UCSMC2", type text}, {"OEM code - UCSMC3", type text}, {"OEM code - UCSMC4", type text}, {"OEM code - UCSMC5", type text}, {"OEM code - UCSMC6", type text}, {"OEM code - UCSMC7", type text}, {"OEM code - UCSMC8", type text}, {"OEM code - UCSMC9", type text}, {"Promotion", type text}, {"Supplier rebate", type number}, {"Adjusted cost", type number}, {"Automatic closing", Int64.Type}, {"Payment terms", type text}, {"Action reason", type text}, {"Delivery customer", type text}, {"Pending rebate claim amount", type number}, {"Entitlement number", type text}, {"Line classification", Int64.Type}, {"Price model", type text}, {"Requested warehouse", type text}, {"Supplier rebate on sales agreement", type text}, {"Supplier rebate reference type", type text}, {"Internal migration status", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

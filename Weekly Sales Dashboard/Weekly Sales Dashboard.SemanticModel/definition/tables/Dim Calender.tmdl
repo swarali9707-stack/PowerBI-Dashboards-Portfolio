@@ -1,0 +1,80 @@
+table 'Dim Calender'
+	lineageTag: ff733f6f-d55c-4169-89a9-c5e5d72163ac
+
+	column Date
+		formatString: Short Date
+		lineageTag: eb76dbe6-96b3-40b5-86a2-d11cbdb4bbd6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 3e186c4f-fa63-41c7-82c5-a504bac056f5
+			defaultHierarchy: LocalDateTable_d027f855-1ddb-4e54-9889-41e5eea69b2f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year = YEAR('Dim Calender'[Date])
+		formatString: 0
+		lineageTag: d4b561ff-cd3a-4021-ba69-60102e27851e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH('Dim Calender'[Date])
+		formatString: 0
+		lineageTag: 72328c59-75b5-4c9f-b92a-481f3967c0f0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT('Dim Calender'[Date],"mmm")
+		lineageTag: 5d3df1c2-10ef-4159-9c53-6b99b2795091
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfMonth =
+			
+			VAR FirstDayOfMonth = DATE(YEAR('Dim Calender'[Date]), MONTH('Dim Calender'[Date]), 1)
+			VAR DayOfWeek = WEEKDAY(FirstDayOfMonth, 2)
+			VAR AdjustedFirstDay = FirstDayOfMonth - (DayOfWeek - 1)
+			VAR DaysSinceAdjustedFirstDay = 'Dim Calender'[Date] - AdjustedFirstDay
+			RETURN INT(DaysSinceAdjustedFirstDay / 7) + 1
+		dataType: int64
+		lineageTag: 1769cffe-e3fe-4b20-9dd3-5b38f11d2b1e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Week Name' = CONCATENATE("Week ",'Dim Calender'[WeekOfMonth])
+		lineageTag: e0ba1612-25d1-4c01-833b-8159e3dcdf74
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Yr' = FORMAT('Dim Calender'[Date],"mmm yy")
+		lineageTag: 28f4d8b5-36ea-4200-adb3-b4b0994bbb20
+		summarizeBy: none
+		sortByColumn: 'Month yr sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month yr sort' = FORMAT('Dim Calender'[Date],"mmyy")
+		lineageTag: a4d7eb2e-9085-4a6c-9372-4baec276ddd6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Calender' = calculated
+		mode: import
+		source = CALENDAR(MIN('Region A Budget'[Date]),MAX('Region A Budget'[Date]))
+
+	annotation PBI_Id = a157a07491044095a76c0a0ba61ce95d
+

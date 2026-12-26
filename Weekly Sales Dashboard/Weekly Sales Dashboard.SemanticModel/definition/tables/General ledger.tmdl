@@ -1,0 +1,538 @@
+table 'General ledger'
+	lineageTag: a10bef2f-c4fb-4fd1-88a2-7245c55f09f5
+
+	column Company
+		dataType: int64
+		formatString: 0
+		lineageTag: 63b5e207-2125-4ae9-b9e6-f32f96ffd5db
+		summarizeBy: sum
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: 14b8ae0b-f64a-4dea-940d-4d836f0334a1
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 46fbf45d-1a6f-4867-8d12-3e2d4b3a83fb
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Journal number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4755f738-46ea-41ec-b302-3f002083567c
+		summarizeBy: sum
+		sourceColumn: Journal number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Journal sequence number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a1df5f1-7d22-4ac4-b542-1776179e3502
+		summarizeBy: sum
+		sourceColumn: Journal sequence number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction code'
+		dataType: int64
+		formatString: 0
+		lineageTag: c535bc58-a132-4c6e-bee8-ccdb78233635
+		summarizeBy: sum
+		sourceColumn: Transaction code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Voucher number series'
+		dataType: string
+		lineageTag: 2d72c8ea-d263-47c5-a691-15edf42e9b48
+		summarizeBy: none
+		sourceColumn: Voucher number series
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Voucher number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f44f13d-647c-49e5-8619-87142901c593
+		summarizeBy: sum
+		sourceColumn: Voucher number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FAM function - EGFEID'
+		dataType: string
+		lineageTag: 29bad790-2945-4621-bfd0-a67cff22b0f5
+		summarizeBy: none
+		sourceColumn: FAM function - EGFEID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FAM function - EGFNCN'
+		dataType: int64
+		formatString: 0
+		lineageTag: 888ee8f8-c35a-4bbc-bf8c-1b92e365396d
+		summarizeBy: sum
+		sourceColumn: FAM function - EGFNCN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction description'
+		dataType: string
+		lineageTag: be701b64-5610-4836-a5f4-5ca24ebb77d0
+		summarizeBy: none
+		sourceColumn: Transaction description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Voucher name'
+		dataType: string
+		lineageTag: bbd7e070-a543-48a8-997b-41d9837bb30d
+		summarizeBy: none
+		sourceColumn: Voucher name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ba7f5065-85f3-4218-b58e-88ae3939af60
+		summarizeBy: none
+		sourceColumn: Accounting date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Transaction date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b82bf967-711f-49a5-9325-c517b0d08c46
+		summarizeBy: none
+		sourceColumn: Transaction date
+
+		variation Variation
+			isDefault
+			relationship: ffce19c5-c4ac-4179-8020-301d61acfe82
+			defaultHierarchy: LocalDateTable_1db5e6f2-c899-43fe-bc77-e23ba7eb37c0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'VAT date'
+		dataType: string
+		lineageTag: e46161b3-2e02-405c-ac84-309f676a0864
+		summarizeBy: none
+		sourceColumn: VAT date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting dimension 1'
+		dataType: string
+		lineageTag: 3913d00b-ef9b-4836-ae7a-8de50f2bbcec
+		summarizeBy: none
+		sourceColumn: Accounting dimension 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting dimension 2'
+		dataType: string
+		lineageTag: e0fb803b-662a-4648-9fed-b191b7dfa527
+		summarizeBy: none
+		sourceColumn: Accounting dimension 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting dimension 3'
+		dataType: string
+		lineageTag: 74b7ed67-69b8-473c-8a5a-7e4a06bdd48c
+		summarizeBy: none
+		sourceColumn: Accounting dimension 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting dimension 4'
+		dataType: string
+		lineageTag: cf44f9dd-6925-42c4-8ee8-fa7258ca2f35
+		summarizeBy: none
+		sourceColumn: Accounting dimension 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting dimension 5'
+		dataType: string
+		lineageTag: 4385a6cc-b3db-400a-871c-8dca4416106f
+		summarizeBy: none
+		sourceColumn: Accounting dimension 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting dimension 6'
+		dataType: string
+		lineageTag: d71f9ad7-173f-4eaf-a121-44d18124991e
+		summarizeBy: none
+		sourceColumn: Accounting dimension 6
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accounting dimension 7'
+		dataType: string
+		lineageTag: 8cddcb1d-3705-45ce-b55d-f487705a3d9e
+		summarizeBy: none
+		sourceColumn: Accounting dimension 7
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Voucher text'
+		dataType: string
+		lineageTag: 9f98d8a1-2c21-4d01-accb-bbea1af1a52d
+		summarizeBy: none
+		sourceColumn: Voucher text
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 494002b9-d794-4ca2-a746-60ff5a2a9318
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Decimal places for quantities'
+		dataType: int64
+		formatString: 0
+		lineageTag: 51d13607-58fe-412d-b648-6d31f4e89663
+		summarizeBy: sum
+		sourceColumn: Decimal places for quantities
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit of measure'
+		dataType: string
+		lineageTag: e30661b0-9e0b-4652-96ec-65a3d32eb3f1
+		summarizeBy: none
+		sourceColumn: Unit of measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recorded amount'
+		dataType: double
+		lineageTag: 2caa4936-6433-4096-87dc-d2e8582b0a0e
+		summarizeBy: sum
+		sourceColumn: Recorded amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Decimal places for amount'
+		dataType: int64
+		formatString: 0
+		lineageTag: a18d1a5c-21e7-45d6-99ad-ddb13f4747ce
+		summarizeBy: sum
+		sourceColumn: Decimal places for amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Debit/credit code'
+		dataType: string
+		lineageTag: 4ec37312-4e17-44e7-85d2-ceaa65e276de
+		summarizeBy: none
+		sourceColumn: Debit/credit code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		lineageTag: 3145df57-f09b-4670-a439-92563b205bd7
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange rate type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5faebd79-7dc0-42e4-9976-32b20dd9f2a8
+		summarizeBy: sum
+		sourceColumn: Exchange rate type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange rate'
+		dataType: double
+		lineageTag: b1413f6b-e9c8-4232-9cf0-2550daf19313
+		summarizeBy: sum
+		sourceColumn: Exchange rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Foreign currency amount'
+		dataType: double
+		lineageTag: 47d67b6e-db33-49b5-8bcb-947592ad76f0
+		summarizeBy: sum
+		sourceColumn: Foreign currency amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'VAT account type'
+		dataType: int64
+		formatString: 0
+		lineageTag: e1866ddd-c7db-4b7e-ae21-b6cbfb90a35a
+		summarizeBy: sum
+		sourceColumn: VAT account type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VAT code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 59a0a4d4-2cff-4aeb-9128-45e0f3db73df
+		summarizeBy: sum
+		sourceColumn: VAT code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VAT rate 1'
+		dataType: double
+		lineageTag: a39f05a1-29f4-4d47-ac9d-b98b0f2ad6a5
+		summarizeBy: sum
+		sourceColumn: VAT rate 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Calculated VAT amount 1'
+		dataType: double
+		lineageTag: 2326728d-a072-4600-879c-2672a820a0d4
+		summarizeBy: sum
+		sourceColumn: Calculated VAT amount 1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'VAT rate 2'
+		dataType: double
+		lineageTag: ebc972fe-c129-4571-a989-83a606ed3b21
+		summarizeBy: sum
+		sourceColumn: VAT rate 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Calculated VAT amount 2'
+		dataType: double
+		lineageTag: 49c84e9f-6cd4-481b-b990-b6abe0351d18
+		summarizeBy: sum
+		sourceColumn: Calculated VAT amount 2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Calculated VAT amount 3'
+		dataType: double
+		lineageTag: ac52c23c-c3c7-48dd-9afd-a7c7085e083c
+		summarizeBy: sum
+		sourceColumn: Calculated VAT amount 3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Calculated VAT amount 4'
+		dataType: double
+		lineageTag: 06ddd205-5d51-4348-a2d1-bb989bf28749
+		summarizeBy: sum
+		sourceColumn: Calculated VAT amount 4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Base country'
+		dataType: string
+		lineageTag: 74ae520a-447d-438c-9b31-705de124745a
+		summarizeBy: none
+		sourceColumn: Base country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'From/to country'
+		dataType: string
+		lineageTag: 550b8c7f-f04d-48ea-b65c-54d738bf2e6d
+		summarizeBy: none
+		sourceColumn: From/to country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Text identity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 039f3232-8c0c-4064-87c6-b1f48e846da4
+		summarizeBy: sum
+		sourceColumn: Text identity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Authorized user'
+		dataType: string
+		lineageTag: be082e24-9b9a-4f58-b185-35aeb441b35d
+		summarizeBy: none
+		sourceColumn: Authorized user
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Approved for payment'
+		dataType: int64
+		formatString: 0
+		lineageTag: e070116b-731a-4bec-8ae7-9a481d045f60
+		summarizeBy: sum
+		sourceColumn: Approved for payment
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 769932d5-169c-42f6-aa68-13d5116c0eb8
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VAT registration number'
+		dataType: string
+		lineageTag: cccd4cb6-c03e-4269-9d57-5081f1b98c51
+		summarizeBy: none
+		sourceColumn: VAT registration number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Voucher sequence number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f70d270-d390-45e7-a810-7a505933b5c9
+		summarizeBy: sum
+		sourceColumn: Voucher sequence number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Group Name' =
+			
+			SWITCH(
+			    TRUE(),
+			    ('General ledger'[Accounting dimension 4]=="100"),"Dom Dist-Dealer",
+			    ('General ledger'[Accounting dimension 4]=="110"),"External-Trade",
+			    ('General ledger'[Accounting dimension 4]=="120") ,"External-Other",
+			    ('General ledger'[Accounting dimension 4]=="150"),"DOM-SUNDRY",
+			    ('General ledger'[Accounting dimension 4]=="1AP"),"Dom Direct-Applicator",
+			    ('General ledger'[Accounting dimension 4]=="1CO"),"Dom Direct-Contractor",
+			    ('General ledger'[Accounting dimension 4]=="210") ,"Interco-Trade",
+			    ('General ledger'[Accounting dimension 4]=="220") ,"Interco-Other-Recharges",
+			    ('General ledger'[Accounting dimension 4]=="290") ,"DOM-TRADE OTHER",
+			    ('General ledger'[Accounting dimension 4]=="2DE") ,"Dom Dist-Dealer",
+			    ('General ledger'[Accounting dimension 4]=="2HW") ,"Dom Dist-Hardware",
+			    ('General ledger'[Accounting dimension 4]=="2OE") ,"Dom Dist-Oem",
+			    ('General ledger'[Accounting dimension 4]=="2OT") ,"Dom Dist-Others",
+			    ('General ledger'[Accounting dimension 4]=="2TH") ,"Dom Dist-Trading House",
+			    ('General ledger'[Accounting dimension 4]=="300") ,"EXP-TRADE",
+			    ('General ledger'[Accounting dimension 4]=="3XP") ,"Export-Trade",
+			    ('General ledger'[Accounting dimension 4]=="4CE") ,"Interco-Trade Export",
+			    ('General ledger'[Accounting dimension 4]=="4CN") ,"Interco-Non Trade - Recharges",
+			    ('General ledger'[Accounting dimension 4]=="5DY") ,"Sundry",
+			    ('General ledger'[Accounting dimension 4]=="630") ,"DOM-INTER CO-RECHARGE",
+			    ('General ledger'[Accounting dimension 4]=="640") ,"DOM-INTERCO",
+			    ('General ledger'[Accounting dimension 4]=="650") ,"EXPORT-INTER CO-TRADE",
+			    ('General ledger'[Accounting dimension 4]=="660") ,"Dom Dist-Trading House",
+			    ('General ledger'[Accounting dimension 4]=="670") ,"Dom Direct-Applicator",
+			    ('General ledger'[Accounting dimension 4]=="MUC") ,"D1B to D1A,D1A to D1B,D2A to D1B/D1A(Ifany)",
+			    "-"
+			    )
+		lineageTag: af545273-1d07-462d-8d6f-995917e4c81c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New Group Name' =
+			
+			SWITCH(
+			    TRUE(),
+			    ('General ledger'[Customer Group Name]=="Dom Dist-Dealer"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="External-Trade"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="External-Other"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="DOM-SUNDRY"),"Other",
+			    ('General ledger'[Customer Group Name]=="Dom Direct-Applicator"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Dom Direct-Contractor"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Interco-Trade"),"Intercompany Sales",
+			    ('General ledger'[Customer Group Name]=="Interco-Other-Recharges"),"Recharge",
+			    ('General ledger'[Customer Group Name]=="DOM-TRADE OTHER"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Dom Dist-Dealer"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Dom Dist-Hardware"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Dom Dist-Oem"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Dom Dist-Others"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Dom Dist-Trading House"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="EXP-TRADE"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Export-Trade"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Interco-Trade Export"),"Intercompany Sales",
+			    ('General ledger'[Customer Group Name]=="Interco-Non Trade - Recharges"),"Recharge",
+			    ('General ledger'[Customer Group Name]=="Sundry"),"Other",
+			    ('General ledger'[Customer Group Name]=="DOM-INTER CO-RECHARGE"),"Recharge",
+			    ('General ledger'[Customer Group Name]=="DOM-INTERCO"),"Intercompany Sales",
+			    ('General ledger'[Customer Group Name]=="EXPORT-INTER CO-TRADE"),"Intercompany Sales",
+			    ('General ledger'[Customer Group Name]=="Dom Dist-Trading House"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="Dom Direct-Applicator"),"External Sales",
+			    ('General ledger'[Customer Group Name]=="D1B to D1A,D1A to D1B,D2A to D1B/D1A(Ifany)"),"Intercompany Sales",
+			    "-"
+			    )
+		lineageTag: 75357cfd-f852-4b70-9088-06520df0eddf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated Division' =
+			
+			
+			IF('General ledger'[Division] = "D1B" , "Division A",
+			IF('General ledger'[Division] = "D1A" , "Division A",
+			IF('General ledger'[Division] = "D2A" , "Division B",
+			IF('General ledger'[Division] = "PMA" , "Division D"))))
+		lineageTag: aa68de76-6ba9-4511-9018-6b14b3df7ec4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'General ledger' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "general_ledger.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Company", "Division", "Year", "Journal number", "Journal sequence number", "Transaction code", "Voucher number series", "Voucher number", "FAM function - EGFEID", "FAM function - EGFNCN", "Transaction description", "Voucher name", "Accounting date", "Transaction date", "VAT date", "Accounting dimension 1", "Accounting dimension 2", "Accounting dimension 3", "Accounting dimension 4", "Accounting dimension 5", "Accounting dimension 6", "Accounting dimension 7", "Voucher text", "Quantity", "Decimal places for quantities", "Unit of measure", "Recorded amount", "Decimal places for amount", "Debit/credit code", "Currency", "Exchange rate type", "Exchange rate", "Foreign currency amount", "VAT account type", "VAT code", "VAT rate 1", "Calculated VAT amount 1", "VAT rate 2", "Calculated VAT amount 2", "Calculated VAT amount 3", "Calculated VAT amount 4", "Base country", "From/to country", "Text identity", "Authorized user", "Approved for payment", "State", "VAT registration number", "Voucher sequence number"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Company", Int64.Type}, {"Division", type text}, {"Year", Int64.Type}, {"Journal number", Int64.Type}, {"Journal sequence number", Int64.Type}, {"Transaction code", Int64.Type}, {"Voucher number series", type text}, {"Voucher number", Int64.Type}, {"FAM function - EGFEID", type text}, {"FAM function - EGFNCN", Int64.Type}, {"Transaction description", type text}, {"Voucher name", type text}, {"Accounting date", type date}, {"Transaction date", type date}, {"VAT date", type text}, {"Accounting dimension 1", type text}, {"Accounting dimension 2", type text}, {"Accounting dimension 3", type text}, {"Accounting dimension 4", type text}, {"Accounting dimension 5", type text}, {"Accounting dimension 6", type text}, {"Accounting dimension 7", type text}, {"Voucher text", type text}, {"Quantity", type number}, {"Decimal places for quantities", Int64.Type}, {"Unit of measure", type text}, {"Recorded amount", type number}, {"Decimal places for amount", Int64.Type}, {"Debit/credit code", type text}, {"Currency", type text}, {"Exchange rate type", Int64.Type}, {"Exchange rate", type number}, {"Foreign currency amount", type number}, {"VAT account type", Int64.Type}, {"VAT code", Int64.Type}, {"VAT rate 1", type number}, {"Calculated VAT amount 1", type number}, {"VAT rate 2", type number}, {"Calculated VAT amount 2", type number}, {"Calculated VAT amount 3", type number}, {"Calculated VAT amount 4", type number}, {"Base country", type text}, {"From/to country", type text}, {"Text identity", Int64.Type}, {"Authorized user", type text}, {"Approved for payment", Int64.Type}, {"State", type text}, {"VAT registration number", type text}, {"Voucher sequence number", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,551 @@
+table 'Measures Table'
+	lineageTag: 82bb5d68-1ebc-46dc-be92-3f3979c5984c
+
+	measure 'Region A Total Sales' = SUM('Weekly Sales Region A'[Line amount - local currency]) + [CN MTD Sales D1A _EXE]+[CN MTD Sales D1B _EXE]+[CHG MTD Sales D1A]+[CHG MTD Sales D1B] + [Division C Sales]
+		lineageTag: 7badeb05-1f0f-450f-a8a3-08889f05ae86
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Sales_S' = SUM('Weekly Sales Region B'[Line amount - local currency])
+		lineageTag: f138b839-2788-4850-810d-dd6412db63cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region A Budget' = SUM('Region A Budget'[Amount])
+		lineageTag: 528d9f2f-f7d1-41a0-8c52-9cab0ce5a5a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Budget_S' = SUMX('Region B Budget','Region B Budget'[B2023 Amount])
+		formatString: #,0.00
+		lineageTag: 66a44deb-baba-47a7-9f5c-6b94eb3da7a5
+
+	measure 'Overall Budget' = ```
+			
+			[Region A Budget]+[Region B Budget conervted to CUR-A] 
+			```
+		lineageTag: 2994c9fc-0ba6-4542-a952-e68a9eff24ab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overall Sales' = [Region A Total Sales] + [Region B Total Sales]
+		lineageTag: e9a9fbd1-a02b-4118-841c-3f1367670f90
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Sales Converted to CUR-A' = ```
+			
+			//[Total Sales_S]/[Avg of exchange Rates]
+			
+			SUMX(
+			    'Weekly Sales Region B',
+			    DIVIDE('Weekly Sales Region B'[Line amount - local currency], RELATED('Exchange Rates'[Exchange rate])))
+			
+			```
+		lineageTag: 4aee3acf-541c-4324-9ab9-293154e0de4b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg of exchange Rates' = ```
+			AVERAGE('Exchange Rates'[Exchange rate])
+			
+			
+			
+			
+			```
+		formatString: 0.0000
+		lineageTag: bfed2499-f472-45c7-b48f-128673578ea8
+
+	measure 'Current Day' = ```
+			
+			 VAR result =FORMAT(TODAY(),"dd mmm yyyy")
+			RETURN
+			"Date : " & result
+			
+			```
+		lineageTag: f894fb00-d059-4036-aa0b-b77faa547e2d
+
+	measure 'Total D1A Act Grand Total' = [Sales Amount D1A Test demo]-[Region A Total Sales]
+		lineageTag: c305fd38-4ad2-418d-af3c-8d025585d16e
+
+	measure 'Sales Amount D1A Test demo' = [Item sales D1A]+[CHG MTD Sales D1B]+[CN MTD Sales D1A _EXE]
+		lineageTag: 4addd6c9-dbfe-42df-9ebb-9c0157f76968
+
+	measure 'Item sales D1A' = CALCULATE(SUM('Weekly Sales Region A'[Line amount - local currency]),NOT 'Weekly Sales Region A'[Payment terms] IN {"EXP"},'Weekly Sales Region A'[Division]="D1A")
+		lineageTag: afa2b8b9-c6ca-4514-baed-6ae16642fab1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CHG MTD Sales D1B' = ABS( CALCULATE(SUM('General ledger'[Recorded amount]),'General ledger'[Accounting dimension 5] IN {"CHG01","CHG02"},'General ledger'[FAM function - EGFEID] IN {"OI20","GL01"},'General ledger'[Division]="D1B"))
+		lineageTag: 017fc4a4-67c7-45de-aaf5-3d1fa2b43069
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CN MTD Sales D1A _EXE' = CALCULATE(SUM('General ledger'[Recorded amount]),'General ledger'[FAM function - EGFEID] IN {"AR20"},'General ledger'[Transaction code] IN {10,11},'General ledger'[Accounting dimension 1] IN {"7301020003","7411029001","8601020001","2025005","2025010","2025011","2025015","2025016","2025035","2030005"},NOT'General ledger'[Accounting dimension 4] IN{"120"},'General ledger'[Division]="D1A")
+		lineageTag: 158be708-4200-4979-b162-7b13db451b8c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'RegA.Sales + Other charges' = [Region A Total Sales] + [Total D1A Act Grand Total]
+		lineageTag: 4edb5660-9951-495a-87e6-97a8db862db0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CHG MTD Sales D1A' = ABS( CALCULATE(SUM('General ledger'[Recorded amount]),'General ledger'[Accounting dimension 1] IN {"1001020011","1001020016","6020055","9000000000"},'General ledger'[FAM function - EGFEID] IN {"AR10","OI20"},'General ledger'[Division]="D1A"))
+		lineageTag: e2c9140f-ed6d-4f54-99a6-aaae6559e45d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CN MTD Sales D1B _EXE' = CALCULATE(SUM('General ledger'[Recorded amount]),'General ledger'[FAM function - EGFEID] IN {"AR20"},'General ledger'[FAM function - EGFNCN] IN {110,120},'General ledger'[Transaction code] IN {10,11},'General ledger'[Accounting dimension 1] IN {"73010200","7301020003","8601020001"},'General ledger'[Division]="D1B")
+		lineageTag: 0c78b765-2e3f-4a25-90a8-82b0af8ea9ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Item sales D1B' = CALCULATE(SUM('Weekly Sales Region A'[Line amount - local currency]),NOT 'Weekly Sales Region A'[Customer order type] IN {"410","610"},'Weekly Sales Region A'[Division]="D1B")
+		lineageTag: dcaf4907-593e-4c61-8a5c-efe829796df2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Amount D1B Test demo' = [Item sales D1B]+[CHG MTD Sales D1B]+[CN MTD Sales D1B _EXE]
+		lineageTag: e21c51d0-454e-4848-817f-38fd7b420b84
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total D1A & D1B Demo' = [Sales Amount D1A Test demo]+[Sales Amount D1B Test demo]
+		lineageTag: 6df27ffe-1b51-4525-8a3d-0be1d404c2a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MTD Act B-S (KCUR-A)' = SUM('Weekly Sales Region A'[Line amount - local currency])
+		lineageTag: 80f9161e-3646-4180-9292-91565a4827f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total D1A & D1BMTD Act Grand Total' = [Sales Amount D1A Test demo]+[Sales Amount D1B Test demo]-[MTD Act B-S (KCUR-A)]
+		lineageTag: 19d42d4e-22bd-458d-ac21-a3ead58118e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region B Total Sales' = ```
+			
+			    var result_M = SUMX(
+			        SUMMARIZE(
+			            'Weekly Sales Region B',
+			             'Weekly Sales Region B'[Exchange rates],
+			             'Dim Division'[Division],
+			             'Weekly Sales Region B'[Line amount - local currency],
+			            "test",[Total Sales Converted to CUR-A]),[test])
+			   
+			    Return
+			    result_M
+			```
+		lineageTag: 1cffa469-309f-40f6-bb5b-36dd83e94dff
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Converted test' =
+			
+			SUM('Region B Budget'[B2023 Amount])/[Avg of exchange Rates]
+		lineageTag: b7a6c9f9-8fc4-4b26-b661-b1d10760d91b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Division C Sales' = SUM('BC Division Data'[Local Amount])
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: ce3e9b0c-1391-4bc3-b41d-e75d41acec18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region B Budget conervted to CUR-A' = ```
+			//[Total Budget_S]/[Avg of exchange Rates]
+			SUMX(
+			    'Region B Budget',
+			    DIVIDE('Region B Budget'[B2023 Amount], RELATED('Exchange Rates'[Exchange rate]))
+			)
+			
+			
+			```
+		lineageTag: c3c2c79a-adac-4d74-8cb3-b8013e40b7db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'D1B + D1A Sales' = CALCULATE([Region A Total Sales],FILTER('Dim Division','Dim Division'[Division] = "Division A"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 7a967631-1b8c-40d9-9efd-2470f6f9ec02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DV1 Sales(CUR-A)' = CALCULATE([Total Sales Converted to CUR-A],FILTER('Item Master File','Item Master File'[User-defined accounting control object]="DV1"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 84d5b3c4-a86d-4388-913c-ef8f597f1184
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Division A Sales' = [D1B + D1A Sales] + [DV1 Sales(CUR-A)]
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: e2899728-0854-4f82-86e0-059913457d98
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'D2A Sales' = CALCULATE([Region A Total Sales],FILTER('Dim Division','Dim Division'[Division] = "Division B"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 9751f0d9-4568-4412-87ce-6643dd9689de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DV2 Sales(CUR-A)' = CALCULATE([Total Sales Converted to CUR-A],FILTER('Item Master File','Item Master File'[User-defined accounting control object] = "DV2"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 390d086e-ee9a-4510-83c6-7bf6c2a94a0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Division B Sales' = [DV2 Sales(CUR-A)] + [D2A Sales]
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 3d38deba-0def-4bc3-ba8a-433387fc6695
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Sales(CUR-A)' = [Division A Sales] + [Division B Sales] + [Division C Sales]
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 9cfafa86-92a8-4f72-9a16-487a061b16c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DV1 + DV2' = CALCULATE([Total Sales Converted to CUR-A], FILTER('Item Master File','Item Master File'[User-defined accounting control object] in {"DV1","DV2"}))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: c564eb4c-1657-40e1-a485-ab3b500012a5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'D1B + D1A Budget' = CALCULATE([Region A Budget],FILTER('Dim Division','Dim Division'[Division] = "Division A"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 9f8b86ee-0d55-4286-9eae-9743776a6c2d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DV1 Budget(CUR-A)' = CALCULATE([Region B Budget conervted to CUR-A],KEEPFILTERS('Region B Budget'[Product Division] = "DV1"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: e7b58187-691e-444b-9209-060a3e8d0405
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Division A Budget' = [D1B + D1A Budget] + [DV1 Budget(CUR-A)]
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 2408fd32-52d0-47a8-a3bf-3b86fcfb2d48
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Division C Budget' = CALCULATE(SUM('Region A Budget'[Amount]),FILTER('Region A Budget','Region A Budget'[Product Division] = "Division C"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 3a6d5f04-fc53-4375-9751-28ccd07635f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'DV2 Budget(CUR-A)' = CALCULATE([Region B Budget conervted to CUR-A],KEEPFILTERS('Region B Budget'[Product Division] = "DV2"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: e2f9402f-8625-40b1-9dc8-94e514718921
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'D2A Budget' = CALCULATE([Region A Budget],FILTER('Dim Division','Dim Division'[Division] = "Division B"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: e2d7d066-7611-427e-8c38-f4a1210bd196
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Division B Budget' = [DV2 Budget(CUR-A)] + [D2A Budget]
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 1f9a6417-ac98-4150-b7f3-7b6b713ce79d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Budget(CUR-A)' = ```
+			[Division A Budget] + [Division B Budget] + [Division C Budget] + [PMA Budget(CUR-A)] 
+			```
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: b0396aad-60d7-4bc1-b854-80a5d683fec5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Sales' = ```
+			
+			VAR SelectedYear = YEAR(MAX('Dim Calender'[Date]))
+			VAR SelectedMonth = MONTH(MAX('Dim Calender'[Date]))
+			RETURN
+			CALCULATE(
+			    [Overall Sales],
+			    FILTER(
+			        ALL('Dim Calender'),
+			        'Dim Calender'[Year] = SelectedYear &&
+			        'Dim Calender'[Month Number] <= SelectedMonth
+			    )
+			)
+			
+			
+			
+			```
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 48afc932-9ed8-4ad1-99b8-a666cd739701
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Budget' = ```
+			
+			
+			VAR SelectedYear = YEAR(MAX('Dim Calender'[Date]))
+			VAR SelectedMonth = MONTH(MAX('Dim Calender'[Date]))
+			RETURN
+			CALCULATE(
+			    [Overall Budget],
+			    FILTER(
+			        ALL('Dim Calender'),
+			        'Dim Calender'[Year] = SelectedYear &&
+			        'Dim Calender'[Month Number] <= SelectedMonth
+			    )
+			)
+			
+			
+			```
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 0bcd4989-06d9-40f3-affd-a630a8bea08b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MTD Budget' =
+			
+			TOTALMTD([Overall Budget],'Dim Calender'[Date])
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: c1f73552-a5ba-445a-91a3-add4a74fdf15
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Base = ```
+			0
+			
+			```
+		formatString: 0
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 1bf35137-313e-4205-b819-821482e9332e
+
+	measure 'Overall Act vs Budget%' = ([Overall Sales]/[Overall Budget])-1
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 7b05acec-87f8-487a-b0e6-f78ccaab4130
+
+	measure 'Overall Budget Icon' = ```
+			
+			var Positiveicon=UNICHAR(9650)
+			var Negativeicon=UNICHAR(9660)
+			var Result= IF([Overall Sales]>[Overall Budget],
+			Positiveicon,
+			Negativeicon)
+			return Result 
+			```
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 80d8e8b9-c6a4-4f0c-9488-95e0ffb64c06
+
+	measure 'Overall act vs Budget labelcolor' = IF([Overall Budget]>[Overall Sales],"#DB1B13","#06D001")//"#06D001"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 315a77a9-36ce-48f9-8a1e-cb335b7d2010
+
+	measure 'Overall Gauge' = IF([Overall Sales] > [Overall Budget],[Overall Sales],[Overall Budget])
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 8b389d78-584f-41ac-866d-39e0132e532e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region A Gauge' =
+			
+			IF([Region A Total Sales]>[Region A Budget],[Region A Total Sales],[Region A Budget])
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 7f6b6405-238a-4a49-b34e-40a96135e7e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region B Gauge' = IF([Region B Total Sales] > [Region B Budget conervted to CUR-A],[Region B Total Sales],[Region B Budget conervted to CUR-A])
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 04607f7a-b5c1-47a0-8d18-f55d32091d34
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region A Act vs Budget%' = ([Region A Total Sales]/[Region A Budget])-1
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 66121226-ba79-4660-bc89-387740df5d5a
+
+	measure 'Region A Budget Icon' = ```
+			
+			var Positiveicon=UNICHAR(9650)
+			var Negativeicon=UNICHAR(9660)
+			var Result= IF([Region A Total Sales]>[Region A Budget],
+			Positiveicon,
+			Negativeicon)
+			return Result 
+			```
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: dae0f4fc-4414-44cf-ac39-81ec37a09055
+
+	measure 'Region A act vs Budget labelcolor' = IF([Region A Budget]>[Region A Total Sales],"#DB1B13","#06D001")
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: a00eee9e-77a1-4d74-af69-98653578ac06
+
+	measure 'Region B Act vs Budget%' = ([Region B Total Sales]/[Region B Budget conervted to CUR-A])-1
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: c5af33cd-9132-40f6-9786-fb9ab1b85cc4
+
+	measure 'Region B Budget Icon' = ```
+			
+			var Positiveicon=UNICHAR(9650)
+			var Negativeicon=UNICHAR(9660)
+			var Result= IF([Region B Total Sales]>[Region B Budget conervted to CUR-A],
+			Positiveicon,
+			Negativeicon)
+			return Result 
+			```
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: dfee184e-54c6-4d44-a5ef-4bee9ce1c8fc
+
+	measure 'Region B act vs Budget labelcolor' = IF([Region B Budget conervted to CUR-A]>[Region B Total Sales],"#DB1B13","#06D001")
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 96d85d66-7f5e-4234-aaee-65ca8657ed93
+
+	measure 'Region A Act vs Budget% Final' = ABS([Region A Act vs Budget%])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 59731afd-7561-4ed1-8839-f80bd1143147
+
+	measure 'Overall Act vs Budget% Final' = ABS([Overall Act vs Budget%])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 7374c2c2-0159-43f5-9fcf-c92875f1155e
+
+	measure 'Region B Act vs Budget% Final' = ABS([Region B Act vs Budget%])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 8b4367c6-9c2c-4d62-8653-3fc0ceecb41b
+
+	measure 'PMA Budget(CUR-A)' = CALCULATE([Region B Budget conervted to CUR-A],KEEPFILTERS('Region B Budget'[Product Division] = "PMA"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 36627710-6e92-4252-b444-e5cdf4cb538e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Sales/Budget %' = ([YTD Sales]/[YTD Budget])-1
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: e6612a1a-1c17-4d54-95b8-efe50d87b451
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Sales/YTD Budget % Final' = ABS([YTD Sales/Budget %])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 70f12351-a8c1-45d6-a288-082328afef46
+
+	measure 'Division Variance Icon' = ```
+			
+			 
+			IF([YTD Sales]>[YTD Budget], UNICHAR(9650), UNICHAR(9660))
+			```
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 6e378ea3-ce05-447d-94d5-edef52016f53
+
+	measure 'Division green red Triangle' = IF([Division Variance Icon]= UNICHAR(9650),"Green","Red")
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 53f7901f-9e1a-418a-a9fe-f4f5f20fade1
+
+	measure 'Region A YTD Sales' = ```
+			
+			VAR SelectedYear = YEAR(MAX('Dim Calender'[Date]))
+			VAR SelectedMonth = MONTH(MAX('Dim Calender'[Date]))
+			RETURN
+			CALCULATE(
+			    [Region A Total Sales],
+			    FILTER(
+			        ALL('Dim Calender'),
+			        'Dim Calender'[Year] = SelectedYear &&
+			        'Dim Calender'[Month Number] <= SelectedMonth
+			    )
+			)
+			
+			```
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 84ed6202-0ee1-432a-a0b5-02b451f50817
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region B YTD Sales' =
+			
+			VAR SelectedYear = YEAR(MAX('Dim Calender'[Date]))
+			VAR SelectedMonth = MONTH(MAX('Dim Calender'[Date]))
+			RETURN
+			CALCULATE(
+			    [Region B Total Sales],
+			    FILTER(
+			        ALL('Dim Calender'),
+			        'Dim Calender'[Year] = SelectedYear &&
+			        'Dim Calender'[Month Number] <= SelectedMonth
+			    )
+			)
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 4fb9b7d4-c68c-458d-b52d-264a0dea41cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total YTD sales' = [Region A YTD Sales] + [Region B YTD Sales]
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 68a1e048-ae30-4b07-8ae4-f847e996692e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region A Sales Contro' = DIVIDE([Region A YTD Sales],[Total YTD sales])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: de4259f0-67d8-4a1c-a633-fbc5ebda5aaa
+
+	measure 'Region B Sales Contro' = DIVIDE([Region B YTD Sales],[Total YTD sales])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 9b95d663-24ac-4fcc-8dc6-2b9f5323e81a
+
+	measure 'Total Sales Contro' = DIVIDE([Total YTD sales],[Total YTD sales])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: d81335a4-7236-43e6-aed5-d5d948f32cdb
+
+	measure 'Region A Division D budget' = CALCULATE(SUM('Region A Budget'[Amount]),FILTER('Region A Budget','Region A Budget'[Division] = "PMA"))
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: d7d27989-cb3d-43a4-a101-f8cc56467ca9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Budget CUR-A_Division D' = [Division A Budget] + [Division B Budget] + [Division C Budget] + [Region A Division D budget]
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 9e7e0ef2-322d-4a37-bf88-3038dfe0317c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Budget(CUR-A)_malay + Region B Budget' = [Division A Budget] + [Division B Budget] + [Division C Budget] + [PMA Budget(CUR-A)] + [Region A Division D budget]
+		displayFolder: Division C+ Division A+Division B
+		lineageTag: 23d7d300-aaa7-40f1-a414-e6de076a2334
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 0eaa2c09-fc5e-442b-93ad-c0a292ed9a31
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measures Table' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 4dce9665ad414aa7a2b401f837c39bd2
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

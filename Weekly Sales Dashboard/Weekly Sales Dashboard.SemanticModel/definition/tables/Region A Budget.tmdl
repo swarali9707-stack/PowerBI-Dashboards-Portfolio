@@ -1,0 +1,61 @@
+table 'Region A Budget'
+	lineageTag: cc4a9720-5a10-446f-baa6-fd52deba41d8
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: dd5e7960-47ad-4f6a-955e-1a6155897ab2
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Division
+		dataType: string
+		lineageTag: 51f053b3-05d4-4cff-a44f-aefa9bb17673
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Division'
+		dataType: string
+		lineageTag: b43dc724-1d92-45f3-9acf-29e7ae72c276
+		summarizeBy: none
+		sourceColumn: Product Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segment '
+		dataType: string
+		lineageTag: 1e6539b9-3d57-4f0c-96a6-c809d0c40cbc
+		summarizeBy: none
+		sourceColumn: "Segment "
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: d1d8ab1e-c961-4da3-92d1-8b42a7fc76e4
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Region A Budget' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SampleDataPath & "region_a_budget.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Selected Columns" = Table.SelectColumns(#"Promoted Headers", {"Date", "Division", "Product Division", "Segment ", "Amount"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Date", type date}, {"Division", type text}, {"Product Division", type text}, {"Segment ", type text}, {"Amount", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

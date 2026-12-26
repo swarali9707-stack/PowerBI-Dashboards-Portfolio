@@ -1,0 +1,22 @@
+table 'Dim InterCo/Ex Sales'
+	lineageTag: f389b966-5b37-4de8-8a3f-5e64c71d5aa3
+
+	column 'Sale Types'
+		dataType: string
+		lineageTag: c3a2d1ad-35ad-48f1-8961-fff67b00281c
+		summarizeBy: none
+		sourceColumn: Sale Types
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim InterCo/Ex Sales' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wcq0oSS3KS8xRCE7MSS1WitWJVvLMAwol5+cWJOZVIgn7l2SkFoFZQanJGYlF6alKsbEA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Sale Types" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Sale Types", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

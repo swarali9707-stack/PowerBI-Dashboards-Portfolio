@@ -47,3 +47,17 @@ A sleek **Data Team Performance & Delivery Dashboard** built from **SharePoint (
 [![Data Team Dashboard Preview](./IHM/docs/screenshots/01-weekly-report.png)](./IHM/README.md)
 
 **[Explore Data Team Dashboard documentation & screenshots →](./IHM/README.md)**
+
+---
+
+### 4. [Weekly Sales Dashboard — Budget vs. Actual & Multi-Currency Analytics](./Weekly%20Sales%20Dashboard/README.md)
+
+An executive **Regional Weekly Sales & Budget Variance Dashboard** (`2023–2024`) built from **SharePoint (Excel)** data sources *(substituted with synthetic CSV datasets in this public portfolio copy)*.
+
+- **Scale:** 4 report pages · 8 source tables + calculated tables · dynamic FX conversion (`CUR-B` → `CUR-A`)
+- **Tech Stack:** `Power BI` · `PBIP` · `TMDL` · `DAX` · `Power Query (M)` · `SharePoint`
+- **Highlights:** Actual vs. Budget gauges across `Region A` & `Region B`, comparative regional bars, division breakdowns (`Division A`–`Division D`), and external vs. intercompany analysis.
+
+[![Weekly Sales Dashboard Preview](./Weekly%20Sales%20Dashboard/docs/screenshots/01-sales-analysis.png)](./Weekly%20Sales%20Dashboard/README.md)
+
+**[Explore Weekly Sales Dashboard documentation & screenshots →](./Weekly%20Sales%20Dashboard/README.md)**

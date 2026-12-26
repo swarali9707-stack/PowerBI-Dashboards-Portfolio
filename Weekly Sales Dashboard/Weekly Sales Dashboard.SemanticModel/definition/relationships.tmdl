@@ -1,0 +1,141 @@
+relationship 69e7aa36-ffdc-4875-9bf2-d1bc81c4dccf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Weekly Sales Region B'.'Order date'
+	toColumn: LocalDateTable_518c9030-4364-46d2-81a6-7220c5d3ed80.Date
+
+relationship e63a7bb3-c33f-4ce1-9599-04ac8a9cecf8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Weekly Sales Region B'.'Requested delivery date'
+	toColumn: LocalDateTable_5a0c475e-d9e7-4483-b1b4-91b833f8cf55.Date
+
+relationship ed197a52-b890-4939-8572-09ba6c289ca7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Weekly Sales Region B'.'Confirmed delivery date'
+	toColumn: LocalDateTable_cab9e56a-fcee-42a8-a194-3b627165b48d.Date
+
+relationship fcb77662-8982-48e9-8a3a-b20e20b0b104
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Weekly Sales Region B'.'Planned delivery date'
+	toColumn: LocalDateTable_4c0c8d2b-d1e4-471f-8f30-bb8306410edd.Date
+
+relationship 9783e51e-11b8-4cf2-8f66-1577d9cfbf86
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Weekly Sales Region B'.'Accounting date'
+	toColumn: LocalDateTable_cd13ecb1-35a0-4afd-9132-0dd2fc2ab445.Date
+
+relationship d8027a84-9683-4e62-a99e-7c678273291b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Weekly Sales Region B'.'Actual start date - assignment'
+	toColumn: LocalDateTable_d0107d3f-84ae-4ec5-98d1-83812128ae25.Date
+
+relationship 46fdd4cc-54ea-4309-9be8-620bb6827ce6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Weekly Sales Region B'.'Actual finish date - assignment'
+	toColumn: LocalDateTable_7b938a18-1eea-46be-a405-b88d2fa8a9b7.Date
+
+relationship 8a6bc5f7-bd6b-46b4-a33d-f8772c992e4c
+	fromColumn: 'Weekly Sales Region A'.'New Group Name'
+	toColumn: 'Dim InterCo/Ex Sales'.'Sale Types'
+
+relationship fc3b257a-4151-481c-9b7a-7c94cf81303d
+	fromColumn: 'Weekly Sales Region B'.'New Group Code'
+	toColumn: 'Dim InterCo/Ex Sales'.'Sale Types'
+
+relationship 62e95fd6-25dd-4c33-b840-6925c1542590
+	fromColumn: 'Region B Budget'.'New Group'
+	toColumn: 'Dim InterCo/Ex Sales'.'Sale Types'
+
+relationship a2d3758a-4392-40c2-ab2f-8116ff3dfa0b
+	fromColumn: 'Weekly Sales Region B'.'Rate date'
+	toColumn: 'Exchange Rates'.'Rate date'
+
+relationship ffce19c5-c4ac-4179-8020-301d61acfe82
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'General ledger'.'Transaction date'
+	toColumn: LocalDateTable_1db5e6f2-c899-43fe-bc77-e23ba7eb37c0.Date
+
+relationship d1d76396-a9b3-429b-95ec-6e5b0fd013c2
+	fromColumn: 'General ledger'.'New Group Name'
+	toColumn: 'Dim InterCo/Ex Sales'.'Sale Types'
+
+relationship ef658f7d-9c0e-46e8-982e-8c495f502cbc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Item Master File'.'Purchase price date'
+	toColumn: LocalDateTable_ea9e4af1-e853-4f56-a968-9f22ea3cfca7.Date
+
+relationship ef3ebb29-1f89-40dd-9ecf-8844a4a89b9d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Item Master File'.'Sales price date'
+	toColumn: LocalDateTable_ba74c45c-5fe5-47e8-abb5-0d1b67fa9554.Date
+
+relationship e4e7bd80-f44f-4116-ad35-14fd002e8de5
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Weekly Sales Region B'.'Item number'
+	toColumn: 'Item Master File'.'Item number'
+
+relationship d6827cf9-7746-408d-9cbd-da047c607aff
+	fromColumn: 'Weekly Sales Region A'.'Updated Divisions'
+	toColumn: 'Dim Division'.Division
+
+relationship 5cfdec85-2dc0-4e87-8046-412623aff737
+	fromColumn: 'Region A Budget'.'Segment '
+	toColumn: 'Dim InterCo/Ex Sales'.'Sale Types'
+
+relationship 3d6c8209-25a8-44de-8622-beb5949cc191
+	fromColumn: 'Region A Budget'.'Product Division'
+	toColumn: 'Dim Division'.Division
+
+relationship 630f0ffd-3c57-4442-a837-d693283ed264
+	fromColumn: 'Region B Budget'.'Month Yr'
+	toColumn: 'Exchange Rates'.'Month Yr'
+
+relationship d06947fd-f6ca-4c58-9497-82759625cd2b
+	fromColumn: 'BC Division Data'.'Updated Division'
+	toColumn: 'Dim Division'.Division
+
+relationship 7f034ac0-0608-4835-a510-3ec7d88b2e2c
+	fromColumn: 'General ledger'.'Updated Division'
+	toColumn: 'Dim Division'.Division
+
+relationship 09ec06cc-fa68-4f62-b566-841431c358ff
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Exchange Rates'.'Rate date'
+	toColumn: LocalDateTable_1ae35938-3eac-49fc-b25a-11a516bcfa17.Date
+
+relationship 3e186c4f-fa63-41c7-82c5-a504bac056f5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dim Calender'.Date
+	toColumn: LocalDateTable_d027f855-1ddb-4e54-9889-41e5eea69b2f.Date
+
+relationship c660288d-ba0e-403d-94e2-d673d254564d
+	fromColumn: 'Weekly Sales Region A'.'Invoice date'
+	toColumn: 'Dim Calender'.Date
+
+relationship 39965839-e075-4b28-88d4-67faace97ce7
+	fromColumn: 'Weekly Sales Region B'.'Invoice date'
+	toColumn: 'Dim Calender'.Date
+
+relationship 7013ea39-82ef-4ce4-9215-c7f9e66cc070
+	fromColumn: 'Region B Budget'.Date
+	toColumn: 'Dim Calender'.Date
+
+relationship eb929d54-4a9d-48a7-8047-03135339d970
+	fromColumn: 'General ledger'.'Accounting date'
+	toColumn: 'Dim Calender'.Date
+
+relationship dcf01712-463d-44fc-88a0-29ce833a0442
+	fromColumn: 'Region A Budget'.Date
+	toColumn: 'Dim Calender'.Date
+
+relationship 29d7df54-5c2f-4834-a850-1163825e87ae
+	fromColumn: 'BC Division Data'.'Invoice Date'
+	toColumn: 'Dim Calender'.Date
+
+relationship 91f1e7fd-4a85-406c-ace9-eb6612771217
+	fromColumn: 'Weekly Sales Region B'.'Updated Division'
+	toColumn: 'Dim Division'.Division
+
+relationship d8e29edd-2709-41e1-a8e2-9430a77af301
+	fromColumn: 'Region B Budget'.'Updated Divisions'
+	toColumn: 'Dim Division'.Division
+
